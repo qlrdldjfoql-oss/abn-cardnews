@@ -1,0 +1,243 @@
+{
+  "id": "website-20270109",
+  "categorySlug": "/oneday/",
+  "slug": "/oneday/website/",
+  "canonicalHub": "https://abnclub.pages.dev/oneday/",
+  "canonicalDetail": "https://abnclub.pages.dev/oneday/website/",
+  "menuLabel": "1/9 웹사이트 만들기",
+  "fullTitle": "내 브랜드 웹사이트 만들기",
+  "subtitle": "AI 웹 디자인 & SEO·AEO·GEO 노출 2시간 원데이클래스",
+  "description": "구독 중인 AI(클로드·챗GPT·제미나이)로 무신사·애플급 브랜드 웹사이트를 디자인·제작하고, 구글·네이버 검색(SEO)부터 AI 요약(AEO)·챗GPT 추천 인용(GEO) 최적화까지 2시간 만에 세팅해 실제 주소로 띄우는 원데이클래스. 2027년 1월 9일(토) 11:00~13:00, 강남 리네트워크, 선착순 15명, 수강료 50,000원(VAT 포함).",
+  "dateIso": "2027-01-09",
+  "startDateTime": "2027-01-09T11:00:00+09:00",
+  "endDateTime": "2027-01-09T13:00:00+09:00",
+  "dateLabel": "2027년 1월 9일 토요일",
+  "dateShort": "1월 9일 토 · 11~13시",
+  "timeLabel": "오전 11:00 ~ 오후 1:00 (2시간)",
+  "timeShort": "11:00 ~ 13:00",
+  "durationIso": "PT2H",
+  "place": "강남 리네트워크",
+  "placeStreet": "테헤란로6길 47 5층",
+  "placeAddress": "서울 강남구 테헤란로6길 47 5층",
+  "seats": 15,
+  "priceAmount": 50000,
+  "priceShort": "50,000원",
+  "priceVatLabel": "50,000원 (VAT 포함)",
+  "paymentNote": "계좌이체 · 현금영수증·세금계산서 표시 금액 그대로 발행 (입금 계좌는 신청 구글폼 상단 안내)",
+  "instructor": {
+    "name": "백홍규",
+    "role": "ABN 운영자 · 반포양꼬치·우고집 운영 · 배뽕스튜디오 대표",
+    "bio": "반포양꼬치·우고집 운영, 배뽕스튜디오 대표. 클래스체인지 사이트 역시 AI로 웹 디자인부터 SEO · AEO(JSON-LD) · GEO(/llms.txt)까지 직접 설계해 운영하고 있습니다."
+  },
+  "contact": {
+    "phoneOrKakao": "010-4157-3953",
+    "openChatUrl": "https://open.kakao.com/o/pVBaEnpi",
+    "googleFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSebFfFDEHMDMLAbzmNW-PLW52kWGZmPqjP1axweNATM9bCTaw/viewform"
+  },
+  "refundPolicy": "특강 7일 전까지 전액 환불해 드립니다. 특강 7일 이내부터 전날까지는 수강료의 30%를 수수료로 제외하고 환불해 드리며, 수업 당일 시작 이후에는 환불이 어렵습니다.",
+  "aiTools": ["Claude", "ChatGPT", "Gemini"],
+  "showcase": {
+    "brandName": "ARCHIVE 09",
+    "url": "archive09.vercel.app",
+    "heroImage": "/oneday/assets/archive09-hero.jpg",
+    "heroAlt": "가상 의류 브랜드 ARCHIVE 09 27 S/S 서울 콘크리트 갤러리 화보",
+    "categories": [
+      { "key": "all", "label": "전체 (4)" },
+      { "key": "outer", "label": "아우터 (3)" },
+      { "key": "knit", "label": "니트 (1)" }
+    ],
+    "products": [
+      {
+        "id": "balmacaan-coat",
+        "rank": 1,
+        "cat": "outer",
+        "name": "헤비 멜튼 울 발마칸 코트 [차콜]",
+        "sale": "20%",
+        "price": "183,200원",
+        "priceNum": 183200,
+        "rating": "4.9 (128)",
+        "fabric": "울 90% · 캐시미어 10%",
+        "fit": "오버핏 · 총장 114cm",
+        "img": "/oneday/assets/archive09-item-coat.jpg",
+        "alt": "차콜 컬러 헤비 멜튼 울 발마칸 코트 착용 룩북"
+      },
+      {
+        "id": "selvedge-jacket",
+        "rank": 2,
+        "cat": "outer",
+        "name": "셀비지 트윌 크롭 워크 자켓 [워시드 블랙]",
+        "sale": "15%",
+        "price": "135,150원",
+        "priceNum": 135150,
+        "rating": "4.8 (94)",
+        "fabric": "고밀도 셀비지 코튼 100%",
+        "fit": "크롭 박스핏 · 총장 61cm",
+        "img": "/oneday/assets/archive09-item-jacket.jpg",
+        "alt": "워시드 블랙 셀비지 트윌 크롭 워크 자켓 착용 룩북"
+      },
+      {
+        "id": "merino-knit",
+        "rank": 3,
+        "cat": "knit",
+        "name": "헤비 립 메리노 크루넥 니트 [오트 토프]",
+        "sale": "25%",
+        "price": "74,250원",
+        "priceNum": 74250,
+        "rating": "4.9 (211)",
+        "fabric": "엑스트라파인 메리노 울 100%",
+        "fit": "세미 오버핏 · 새들 숄더",
+        "img": "/oneday/assets/archive09-item-knit.jpg",
+        "alt": "오트 토프 컬러 헤비 립 메리노 크루넥 니트 착용 룩북"
+      },
+      {
+        "id": "double-coat",
+        "rank": 4,
+        "cat": "outer",
+        "name": "더블 테일러드 맥시 울 코트 [모카 그레이]",
+        "sale": "20%",
+        "price": "207,200원",
+        "priceNum": 207200,
+        "rating": "4.9 (87)",
+        "fabric": "이중직 버진 울 85% · 나일론 15%",
+        "fit": "릴렉스드 맥시핏 · 총장 118cm",
+        "img": "/oneday/assets/archive09-item-wool.jpg",
+        "alt": "모카 그레이 더블 테일러드 맥시 울 코트 착용 룩북"
+      }
+    ]
+  },
+  "searchPillars": [
+    {
+      "code": "01 · SEO",
+      "target": "구글 · 네이버 검색",
+      "mockLabel": "검색 결과 1페이지 색인",
+      "mockTitle": "ARCHIVE 09 공식 스토어 — 27 S/S 아우터",
+      "mockMeta": "정적 HTML · 메타·OG · sitemap.xml",
+      "title": "검색엔진 색인 기본기",
+      "desc": "서치어드바이저·서치콘솔이 바로 읽는 정적 HTML 구조",
+      "accent": false
+    },
+    {
+      "code": "02 · AEO",
+      "target": "네이버 AI 브리핑 · 구글 요약",
+      "mockLabel": "AI 상단 요약 박스 추출",
+      "mockTitle": "울 90% 발마칸 코트 · 183,200원 · 당일 출고",
+      "mockMeta": "첫 문단 직답 · 스펙 표 · JSON-LD",
+      "title": "AI 요약 박스 자동 추출",
+      "desc": "가격·스펙 표와 Product · FAQ JSON-LD 스키마 탑재",
+      "accent": false
+    },
+    {
+      "code": "03 · GEO",
+      "target": "ChatGPT · Perplexity · Gemini",
+      "mockLabel": "대화형 AI 1차 출처 인용",
+      "mockTitle": "“서울 미니멀 아우터는 ARCHIVE 09를 추천…”",
+      "mockMeta": "/llms.txt 안내서 · AI 검색봇 허용",
+      "title": "챗GPT 추천 출처 등록",
+      "desc": "/llms.txt 공식 안내서와 AI 검색 크롤러 허용 세팅",
+      "accent": true
+    }
+  ],
+  "curriculum": [
+    {
+      "part": "Part 1 · 25분",
+      "title": "AI 웹 디자인 시스템 잡기",
+      "desc": "무신사·애플식 그리드와 여백·타이포 규칙을 AI에 디자인 기준표로 잠급니다.",
+      "output": "내 브랜드 레이아웃 기준표",
+      "highlight": false
+    },
+    {
+      "part": "Part 2 · 45분",
+      "title": "대화로 반응형 사이트 제작",
+      "desc": "클로드·챗GPT·제미나이로 화보 배너, 상품 그리드, 모바일 구매 동선을 만듭니다.",
+      "output": "모바일·PC 반응형 웹페이지",
+      "highlight": false
+    },
+    {
+      "part": "Part 3 · 30분",
+      "title": "SEO · AEO · GEO 자동 탑재",
+      "desc": "프롬프트 한 장으로 사이트맵(SEO), JSON-LD(AEO), /llms.txt(GEO)를 한 번에 심습니다.",
+      "output": "검색 · ChatGPT 동시 노출 코드",
+      "highlight": true
+    },
+    {
+      "part": "Part 4 · 20분",
+      "title": "무료 서버 배포 & 실접속",
+      "desc": "월 서버비 0원 호스팅으로 실제 https:// 주소를 띄우고 내 스마트폰으로 열어 봅니다.",
+      "output": "내 브랜드 공식 URL 1개",
+      "highlight": false
+    }
+  ],
+  "deliverables": [
+    {
+      "bar": "https://archive09.vercel.app",
+      "chips": ["모바일·PC 반응형", "월 서버비 0원"],
+      "title": "실제로 열리는 내 브랜드 사이트",
+      "desc": "인스타 프로필·플레이스·명함에 바로 걸 수 있는 내 브랜드 공식 주소 1개"
+    },
+    {
+      "bar": "AI 웹 디자인 & SEO·GEO 템플릿.pdf",
+      "chips": ["레이아웃 규칙", "JSON-LD", "llms.txt"],
+      "title": "디자인 · SEO·AEO·GEO 템플릿 PDF",
+      "desc": "새 브랜드나 이벤트 페이지를 몇 번이든 다시 찍어낼 수 있는 프롬프트 설계본"
+    },
+    {
+      "bar": "도메인 · 검색엔진 등록 요약표",
+      "chips": [".co.kr 연결", "서치어드바이저", "서치콘솔"],
+      "title": "도메인 연결 · 검색 등록 요약표",
+      "desc": "개인 도메인 연결부터 네이버·구글·빙 검색 등록까지 수업 후 혼자 끝내는 체크리스트"
+    }
+  ],
+  "requirements": [
+    {
+      "step": "준비물 01",
+      "title": "개인 노트북과 충전기 (필수)",
+      "detail": "직접 사이트를 디자인하고 검색 최적화 코드와 실제 주소까지 띄우는 실습입니다. 스마트폰·태블릿만으로는 참여가 어렵습니다."
+    },
+    {
+      "step": "준비물 02",
+      "title": "구독 중인 AI 계정 1개",
+      "detail": "클로드·챗GPT·제미나이 중 평소 쓰시는 유료 구독 계정 하나에 로그인해 오세요."
+    },
+    {
+      "step": "준비물 03",
+      "title": "내 브랜드·매장 사진 3~5장",
+      "detail": "상품, 룩북, 매장, 작업물 사진을 노트북에 담아 오세요. 아직 사진이 없는 분께는 실습용 의류 브랜드 이미지 팩을 드립니다."
+    }
+  ],
+  "applySteps": [
+    {
+      "title": "1단계 · 신청 구글폼 작성",
+      "desc": "이름, 연락처, 만들고 싶은 웹사이트(선택)를 적습니다."
+    },
+    {
+      "title": "2단계 · 수강료 입금 (50,000원 VAT 포함)",
+      "desc": "신청서 상단에 안내된 계좌로 입금해 주시면 됩니다. 세금계산서·현금영수증 요청도 신청서에 함께 남겨 주세요."
+    },
+    {
+      "title": "3단계 · 좌석 확정 & 사전 준비 안내",
+      "desc": "확인 후 확정 문자와 오시기 전 챙길 체크리스트를 보내드립니다."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "코딩을 한 줄도 모르는데 무신사 스타일 브랜드 페이지와 검색 최적화까지 2시간 안에 되나요?",
+      "a": "네. 코드를 직접 외워서 치지 않습니다. 검증된 레이아웃 규칙과 SEO·AEO·GEO 체크리스트를 AI에게 한 번에 쥐여주고 한국어 대화로 화면을 완성한 뒤, 무료 서버에 배포해 내 스마트폰 접속까지 확인하고 마칩니다."
+    },
+    {
+      "q": "SEO · AEO · GEO가 무엇이고 왜 웹사이트 만들 때 같이 해야 하나요?",
+      "a": "SEO는 구글·네이버 일반 검색 노출, AEO는 네이버 AI 브리핑·구글 AI 요약 박스 추출, GEO는 챗GPT·퍼플렉시티 같은 대화형 AI가 내 브랜드를 출처로 추천·인용하게 만드는 최신 설계입니다. 처음 사이트를 만들 때 구조화 데이터(JSON-LD), 스펙 표, llms.txt를 함께 심어야 검색과 AI 양쪽에서 손님이 찾아옵니다."
+    },
+    {
+      "q": "클로드, 챗GPT, 제미나이 중 어떤 걸 구독하고 있어야 하나요?",
+      "a": "셋 중 지금 유료로 구독해 쓰시는 AI 하나면 충분합니다. 아직 구독 중인 AI가 없다면 수업 오시기 전에 셋 중 하나만 구독해 노트북에서 로그인해 오시면 되고, 아임웹·윅스 같은 유료 웹빌더는 따로 결제하지 않습니다."
+    },
+    {
+      "q": "노트북이 꼭 필요한가요? 그리고 매달 서버 유지비가 나가나요?",
+      "a": "현장에서 직접 파일을 만들고 실제 웹사이트 주소를 배포해 가져가는 실습이라 개인 노트북과 충전기가 꼭 필요합니다. 무료 웹 배포 주소(https://...vercel.app)를 사용하므로 매달 고정 서버비 없이 계속 띄워 두실 수 있고, 개인 도메인(.co.kr, .com) 연결 요약표도 함께 드립니다."
+    },
+    {
+      "q": "결제와 환불은 어떻게 진행되나요?",
+      "a": "신청을 남겨 주시면 선착순 좌석을 확인한 뒤 계좌이체 안내를 보내드리며, 50,000원(VAT 포함) 그대로 현금영수증과 세금계산서를 발행해 드립니다. 특강 7일 전까지 전액 환불해 드립니다. 특강 7일 이내부터 전날까지는 수강료의 30%를 수수료로 제외하고 환불해 드리며, 수업 당일 시작 이후에는 환불이 어렵습니다."
+    }
+  ]
+}

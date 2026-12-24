@@ -1,0 +1,1 @@
+const o={title:"우리 가게 메뉴 한 장",detail:"/abn-cardnews/classes/food-design/",apply:"/abn-cardnews/classes/food-design/apply/",tuition:49e4,capacity:10,hero:"/abn-cardnews/images/food-cohort/egg-sando-hero.webp",detailImage:"/abn-cardnews/images/food-cohort/egg-sando-detail.webp"};export{o as c};
