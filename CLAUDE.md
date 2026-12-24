@@ -37,7 +37,8 @@ PDF·PNG는 Playwright의 Chromium으로 그린다.
 
 ## 함께 고치는 방식 (Git)
 
-- 원래 저장소는 `qlrdldjfoql-oss/abn-cardnews` (공개)이고 `main` 이 지금 쓰는 판이다. 쓰기 권한이 없는 사람은 자기 포크에서 고치고, 브랜치(`이름/무엇`, 예: `minsu/명함-전화번호`)로 올린 뒤 원래 저장소 `main` 으로 풀 리퀘스트를 연다. 저장소 주인이 보고 합친다.
+- 저장소는 `qlrdldjfoql-oss/abn-cardnews` 하나, 판은 `main` 하나다. 함께 고치는 사람은 모두 쓰기 권한이 있어 **`main` 에 바로 커밋하고 푸시한다. 풀 리퀘스트를 만들지 않는다.**
+- 고치기 전에 `git pull --rebase origin main` 으로 최신을 받고, 올리기 전에도 한 번 더 받는다. 충돌이 나면 남이 고친 것을 지우지 말고 양쪽을 살려 합친다. 강제 푸시(`--force`)는 하지 않는다.
 - 결과물 폴더 `output/` 은 `.gitignore` 가 막는다. 발행본 · 최종 명함처럼 남길 것만 `git add -f output/...` 로 올린다.
 - 올리지 않는 것: `.venv`, 10MB 넘는 파일, 비밀값(`.env`, API 키 · 토큰). 카드뉴스 자동 초안(`python -m abn run`)만 `ANTHROPIC_API_KEY` 가 필요하고, 키는 각자 환경에만 둔다.
 - 커밋 메시지는 한국어로, 무엇을 왜 바꿨는지 한 줄.
