@@ -13,6 +13,7 @@ ABN(AI Business Network, 사장님들의 AI 모임)의 콘텐츠를 만드는 �
 | 명함 (재단 90×50mm) | `namecard/build.py` 의 `PERSON`(백홍규) · `HYESOO`(심혜수) | 같은 파일의 `front1` · `back1` · `CSS` | `python namecard/build.py 최종` | `output/명함/최종_<이름>/` + `output/명함/ABN_명함_<이름>.zip` |
 | 홈페이지 주간 PDF 영역 | `output/abnclub/insight-section.html` | 같은 파일 | `python report/archive.py --public` (지난 호 모음 폴더) | `output/archive_public/` |
 | 홈페이지 원데이클래스 (1/9 웹사이트) | `output/abnclub/oneday/classData.json` | `output/abnclub/oneday/index.html`, `website/index.html` | 정적 HTML (이식 안내: `output/abnclub/oneday/넣는법.md`) | `output/abnclub/oneday/` |
+| **ABN 홈페이지 사본** (https://qlrdldjfoql-oss.github.io/abn-cardnews/) | `gh-pages` 가지 전체 — 그 가지의 `CLAUDE.md` 를 따른다 | 같은 가지 | 빌드 없음: `gh-pages` 에 푸시하면 1~2분 뒤 반영 | 위 주소 |
 
 자세한 규칙: 주간 PDF는 `report/WEEKLY.md`, 카드뉴스는 `DESIGN.md`, 프로젝트 전체는 `PROJECT_README.md`.
 
@@ -38,7 +39,7 @@ PDF·PNG는 Playwright의 Chromium으로 그린다.
 
 ## 함께 고치는 방식 (Git)
 
-- 저장소는 `qlrdldjfoql-oss/abn-cardnews` 하나, 판은 `main` 하나다. 함께 고치는 사람은 모두 쓰기 권한이 있어 **`main` 에 바로 커밋하고 푸시한다. 풀 리퀘스트를 만들지 않는다.**
+- 저장소는 `qlrdldjfoql-oss/abn-cardnews` 하나. 콘텐츠 코드는 `main`, 홈페이지 사본은 `gh-pages` 가지다. 함께 고치는 사람은 모두 쓰기 권한이 있어 **`main` 에 바로 커밋하고 푸시한다. 풀 리퀘스트를 만들지 않는다.**
 - 고치기 전에 `git pull --rebase origin main` 으로 최신을 받고, 올리기 전에도 한 번 더 받는다. 충돌이 나면 남이 고친 것을 지우지 말고 양쪽을 살려 합친다. 강제 푸시(`--force`)는 하지 않는다.
 - 결과물 폴더 `output/` 은 `.gitignore` 가 막는다. 발행본 · 최종 명함처럼 남길 것만 `git add -f output/...` 로 올린다.
 - 올리지 않는 것: `.venv`, 10MB 넘는 파일, 비밀값(`.env`, API 키 · 토큰). 카드뉴스 자동 초안(`python -m abn run`)만 `ANTHROPIC_API_KEY` 가 필요하고, 키는 각자 환경에만 둔다.

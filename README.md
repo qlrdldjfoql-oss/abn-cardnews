@@ -27,3 +27,7 @@ ABN(AI Business Network) 모임의 콘텐츠를 만드는 코드와 결과물이
 - 카드뉴스 배경 사진 묶음은 이 저장소에 없어요. 사진이 필요한 덱은 사진 자리가 어두운 빈 판으로 나와요.
 - 이 저장소는 공개예요. 명함 파일의 연락처도 누구나 볼 수 있어요.
 - 폰트는 모두 무료 상업용이에요. 출처와 라이선스는 `assets/fonts/LICENSES.md` 에 있어요.
+
+## ABN 홈페이지 고치기
+
+홈페이지 사본은 같은 저장소의 `gh-pages` 가지에 있어요. 주소는 https://qlrdldjfoql-oss.github.io/abn-cardnews/ 이고, 그 가지에서 고쳐 올리면 1~2분 뒤 반영돼요. 원래 주소(abnclub.pages.dev)는 그대로예요.
