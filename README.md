@@ -6,6 +6,7 @@ ABN(AI Business Network) 모임의 콘텐츠를 만드는 코드와 결과물이
 - **카드뉴스 덱**: 인스타용 1080×1350 카드 (`output/news-*`)
 - **명함**: 백홍규 · 심혜수 명함 인쇄 파일 (`output/명함/`)
 - **홈페이지 PDF 영역**: abnclub.pages.dev 에 넣을 "주간 AI 인사이트" 다운로드 칸 (`output/abnclub/`)
+- **홈페이지 원데이클래스**: abnclub.pages.dev 에 넣을 원데이클래스 허브 & 1/9 웹사이트 만들기 페이지 (`output/abnclub/oneday/`)
 
 ## Claude Code로 고치는 법
 

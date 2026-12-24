@@ -12,6 +12,7 @@ ABN(AI Business Network, 사장님들의 AI 모임)의 콘텐츠를 만드는 �
 | 카드뉴스 덱 (1080×1350, 최대 8장) | `issues/<날짜>-<종류>.json` | `templates/`, `abn/layouts.py`, `abn/render.py` | `python -m abn build issues/<파일>.json` | `output/<덱 id>/01.png…`, `preview.png` |
 | 명함 (재단 90×50mm) | `namecard/build.py` 의 `PERSON`(백홍규) · `HYESOO`(심혜수) | 같은 파일의 `front1` · `back1` · `CSS` | `python namecard/build.py 최종` | `output/명함/최종_<이름>/` + `output/명함/ABN_명함_<이름>.zip` |
 | 홈페이지 주간 PDF 영역 | `output/abnclub/insight-section.html` | 같은 파일 | `python report/archive.py --public` (지난 호 모음 폴더) | `output/archive_public/` |
+| 홈페이지 원데이클래스 (1/9 웹사이트) | `output/abnclub/oneday/classData.json` | `output/abnclub/oneday/index.html`, `website/index.html` | 정적 HTML (이식 안내: `output/abnclub/oneday/넣는법.md`) | `output/abnclub/oneday/` |
 
 자세한 규칙: 주간 PDF는 `report/WEEKLY.md`, 카드뉴스는 `DESIGN.md`, 프로젝트 전체는 `PROJECT_README.md`.
 

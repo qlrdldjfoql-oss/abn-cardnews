@@ -1,0 +1,48 @@
+<!-- ABN /classes/ 페이지용 원데이클래스 추천 카드 조각
+     넣는 자리: /classes/ 페이지의 .food-feature 카드 바로 아래(또는 바로 위)
+     필요한 파일: 사이트 루트의 oneday/ 폴더 (/oneday/assets/archive09-hero.jpg 포함)
+     색상: ABN 브랜드 9색만 사용 (#000000, #FFFFFF, #E70101, #7E0D12, #131313, #2E2E2E, #8C8C8C, #D9D9D9, #F2F2F2) -->
+<section class="abn-oneday-feature" aria-labelledby="abn-oneday-feature-title">
+  <div class="abn-oneday-feature__body">
+    <p class="abn-oneday-feature__eyebrow">원데이클래스 · 2027.01.09(토) 모집 중</p>
+    <h2 id="abn-oneday-feature-title">1/9 내 브랜드 웹사이트 만들기</h2>
+    <p class="abn-oneday-feature__desc">
+      구독 중인 AI로 무신사급 브랜드 웹페이지를 디자인하고, 구글·네이버·챗GPT 노출(SEO·AEO·GEO)까지 2시간 만에 띄웁니다.
+    </p>
+    <p class="abn-oneday-feature__meta">
+      1월 9일(토) 11:00–13:00 · 강남 리네트워크 · 선착순 15명 · 백홍규 직강 · <strong>50,000원 (VAT 포함)</strong>
+    </p>
+    <div class="abn-oneday-feature__actions">
+      <a class="abn-oneday-feature__btn abn-oneday-feature__btn--red" href="https://docs.google.com/forms/d/e/1FAIpQLSebFfFDEHMDMLAbzmNW-PLW52kWGZmPqjP1axweNATM9bCTaw/viewform" target="_blank" rel="noopener noreferrer">
+        신청하기 (구글폼) <span aria-hidden="true">↗</span>
+      </a>
+      <a class="abn-oneday-feature__btn abn-oneday-feature__btn--line" href="/oneday/website/">
+        커리큘럼 · 예시 사이트 보기 <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+  <a class="abn-oneday-feature__media" href="/oneday/website/" aria-label="1/9 내 브랜드 웹사이트 만들기 상세 페이지 보기">
+    <img src="/oneday/assets/archive09-hero.jpg" alt="가상 의류 브랜드 ARCHIVE 09 쇼케이스 화보" width="1200" height="675" loading="lazy">
+  </a>
+</section>
+<style>
+  .abn-oneday-feature{display:grid;grid-template-columns:1fr 38%;min-height:240px;margin:0 auto 32px;width:min(1200px,calc(100% - 96px));background:#131313;border:1px solid #2E2E2E;color:#FFFFFF;font-family:inherit;word-break:keep-all;transition:border-color .2s}
+  .abn-oneday-feature:hover{border-color:rgba(255,255,255,.48)}
+  .abn-oneday-feature__body{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,3vw,42px)}
+  .abn-oneday-feature__eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;color:#D9D9D9}
+  .abn-oneday-feature__body h2{margin:10px 0 10px;font-size:clamp(26px,3vw,40px);font-weight:800;line-height:1.15;letter-spacing:-.045em;color:#FFFFFF}
+  .abn-oneday-feature__desc{margin:0;font-size:15px;line-height:1.62;color:#D9D9D9;max-width:46ch}
+  .abn-oneday-feature__meta{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:#8C8C8C}
+  .abn-oneday-feature__meta strong{color:#FFFFFF;font-weight:700}
+  .abn-oneday-feature__actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+  .abn-oneday-feature__btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;font-size:14.5px;font-weight:700;color:#FFFFFF;text-decoration:none;transition:background-color .2s,border-color .2s}
+  .abn-oneday-feature__btn--red{background:#E70101;border:1px solid #E70101}
+  .abn-oneday-feature__btn--red:hover{background:#7E0D12;border-color:#7E0D12}
+  .abn-oneday-feature__btn--line{background:transparent;border:1px solid #2E2E2E}
+  .abn-oneday-feature__btn--line:hover{border-color:#FFFFFF}
+  .abn-oneday-feature__media{display:block;overflow:hidden;background:#000000;border-left:1px solid #2E2E2E}
+  .abn-oneday-feature__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform .35s}
+  .abn-oneday-feature:hover .abn-oneday-feature__media img{transform:scale(1.03)}
+  @media(max-width:1100px){.abn-oneday-feature{width:calc(100% - 64px)}}
+  @media(max-width:760px){.abn-oneday-feature{width:calc(100% - 40px);grid-template-columns:1fr;margin-bottom:24px}.abn-oneday-feature__media{grid-row:1;border-left:0;border-bottom:1px solid #2E2E2E;aspect-ratio:16/9}.abn-oneday-feature__body{padding:22px 20px 24px}.abn-oneday-feature__btn{flex:1 1 100%}}
+</style>
