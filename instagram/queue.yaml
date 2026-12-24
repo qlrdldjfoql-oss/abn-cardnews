@@ -1,0 +1,9 @@
+# 게시 대기열 — 날짜마다 덱 하나. 확인이 끝나면 approved: true 로 바꾸세요(그날 08:00 KST 에 올라감).
+# 덱 이미지·캡션은 docs/<덱>/ 에 있다 (본 프로젝트의 `python -m abn ig-queue` 가 채움).
+'2026-10-18': {deck: news-s3-20261018, approved: false}
+'2026-10-19': {deck: news-s1-20261019, approved: false}
+'2026-10-20': {deck: news-s2-20261020, approved: false}
+'2026-10-21': {deck: news-s3-20261021, approved: false}
+'2026-10-22': {deck: news-s1-20261022, approved: false}
+'2026-10-23': {deck: news-s2-20261023, approved: false}
+'2026-10-24': {deck: news-s3-20261024, approved: false}

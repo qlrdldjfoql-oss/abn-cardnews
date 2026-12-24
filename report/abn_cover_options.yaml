@@ -1,0 +1,27 @@
+# ABN-i 브랜드 표지 시안 3종(16:9) — 리포트 시리즈 맨 앞 또는 단독 소개용.
+#   python report/build.py report/abn_cover_options.yaml   →  output/_report/abn_cover_options/pages/01~03.png
+# 확정본은 report/abn_cover.yaml (검정 · 가운데)
+#   B1 mark(검정 · 큰 워드마크) · B2 center(레드 면 · 가운데) · B3 paper(흰 면 · 슬로건)
+# 레드는 워드마크의 ‘i’ 한 곳(레드 면에서는 검정 ‘i’).
+meta:
+  template: read
+  brand: ABN-i
+  title: Weekly AI Insight
+  issue: "2026. 10. 12 – 10. 18"
+
+slides:
+  - &brand
+    type: brand
+    series: "Weekly AI Insight"
+    issue: "2026. 10. 12 – 10. 18"
+    tagline: "당신이 한 말이,\n당신에게 돌아옵니다."
+    word: "ABN-**i**"
+    full: "AI Business\nNetwork Insight"
+
+  - <<: *brand
+    layout: center
+    tone: red
+
+  - <<: *brand
+    layout: paper
+    tone: paper

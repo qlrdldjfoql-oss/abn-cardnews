@@ -1,0 +1,169 @@
+{
+  "series": "news",
+  "segment": "S2",
+  "date": "2026-10-23",
+  "research_note": "WebSearch 교차검증(2026-10-16). 각 소식은 서로 다른 매체 2곳 이상에서 확인. 요약은 검색 결과 기준이며 원문 페이지는 이 환경에서 열 수 없었음. 발행일보다 앞서 미리 만든 덱 — 발행 전 최신 상황 재확인 필요.",
+  "stories": [
+    {
+      "id": "naveragent",
+      "title": "네이버 쇼핑 AI 에이전트 거래액 4배"
+    },
+    {
+      "id": "igedits",
+      "title": "인스타그램 Edits AI 비서"
+    }
+  ],
+  "sources": [
+    {
+      "story": "naveragent",
+      "publisher": "파이낸셜뉴스",
+      "trust": 4,
+      "published_at": "2026-09-27",
+      "url": "https://www.fnnews.com/news/202609270633124595",
+      "title": "네이버 AI 쇼핑 에이전트, 상품 추천부터 결제까지 간다",
+      "summary": "출시 초기인 3월과 비교해 월간 이용자(MAU)와 일평균 대화 수가 약 5배, 에이전트를 통한 일평균 거래액은 약 4배 증가. 거래액 비중은 디지털·가전이 40%로 가장 높음. 연내 PC 적용, 이용자 후기(UGC)를 활용해 추천 근거와 신뢰도를 높일 방침."
+    },
+    {
+      "story": "naveragent",
+      "publisher": "브릿지경제",
+      "trust": 3,
+      "published_at": "2026-09-27",
+      "url": "https://www.viva100.com/article/20260927500328",
+      "title": "탐색•추천 넘어 결제까지⋯ 네이버, ‘끊김 없는 AI 쇼핑’ 만든다",
+      "summary": "올해 일부 상품군을 대상으로 에이전트 안에서 결제하는 기능을 시범 적용할 계획. 지금은 추천 상품을 누르면 스마트스토어 상품 페이지로 이동."
+    },
+    {
+      "story": "igedits",
+      "publisher": "TechCrunch",
+      "trust": 4,
+      "published_at": "2026-09-30",
+      "url": "https://techcrunch.com/2026/09/30/instagram-rolls-out-an-ai-video-assistant-for-creators/",
+      "title": "Instagram rolls out an AI video assistant for creators",
+      "summary": "Edits Assistant launched 2026-09-30 (September 30) in Meta's Edits app: it analyzes creators' Reels performance and suggests what content to make next. Free within Edits with a daily limit on prompts; more access through a Meta One subscription."
+    },
+    {
+      "story": "igedits",
+      "publisher": "PetaPixel",
+      "trust": 3,
+      "published_at": "2026-10-01",
+      "url": "https://petapixel.com/2026/10/01/instagram-launches-ai-assistant-that-analyzes-your-reels-and-suggests-new-ideas/",
+      "title": "Instagram Launches AI Assistant That Analyzes Your Reels and Suggests New Ideas",
+      "summary": "The assistant reviews Reels performance and suggests new ideas."
+    }
+  ],
+  "deck": {
+    "hook_angle": "AI 쇼핑 비서가 실제로 팔기 시작 — 셀러·1인 브랜드가 챙길 후기와 콘텐츠",
+    "title": "AI 쇼핑 비서가\n**물건을 판다**",
+    "subtitle": "사장님판 · 네이버 AI 쇼핑 에이전트 거래액 4배",
+    "cover_stat": {
+      "value": "4배"
+    },
+    "caption": "손님이 검색 대신 AI 쇼핑 비서에게 묻고 사기 시작했어요 🛒\n\n· 네이버 쇼핑 AI 에이전트: 출시 초기(3월)보다 대화 약 5배, 일평균 거래액 약 4배. 디지털·가전이 40%\n· 연내 PC 적용 + 후기를 추천 근거로 활용, 일부 상품군은 에이전트 안 결제 시범 예정\n· 인스타그램 Edits AI 비서: 릴스 성과를 보고 다음 콘텐츠를 제안 (하루 한도 있음)\n\n후기 관리가 곧 AI 노출 관리예요.\n\n#스마트스토어 #AI쇼핑 #사장님AI #인스타마케팅 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H04",
+        "title": "손님이 상품을\n찾는 길이 바뀐다",
+        "steps": [
+          "AI에게 묻고",
+          "AI가 추천하고",
+          "후기로 확인"
+        ],
+        "icons": [
+          "chat",
+          "robot",
+          "search"
+        ],
+        "body": "네이버 쇼핑 AI 에이전트 · 대화로 추천",
+        "gain": "검색어 대신 대화가 노출 길이 된다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H02",
+        "icon": "bag",
+        "source": [
+          0,
+          1
+        ],
+        "stats": [
+          {
+            "value": "4배"
+          }
+        ],
+        "title": "에이전트로 산 금액,\n출시 초기보다",
+        "body": "일평균 거래액 · 3월과 비교",
+        "gain": "AI 추천이 실제 매출 통로가 됐다"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "source": [
+          0,
+          1
+        ],
+        "title": "숫자 뒤를\n**보면**",
+        "items": [
+          {
+            "head": "이용",
+            "text": "이용자·대화 수는 약 5배로 늘었어요"
+          },
+          {
+            "head": "많이 팔린 곳",
+            "text": "디지털·가전이 거래액의 40%"
+          },
+          {
+            "head": "다음 단계",
+            "text": "일부 상품군은 에이전트 안 결제 시범"
+          }
+        ]
+      },
+      {
+        "role": "evidence",
+        "layout": "H01",
+        "icon": "spark",
+        "source": [
+          2,
+          3
+        ],
+        "title": "인스타 Edits에\n**AI 비서**",
+        "body": "릴스 성과를 분석해 다음 콘텐츠 제안",
+        "gain": "다음에 뭘 찍을지 근거가 생긴다"
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "source": [
+          2
+        ],
+        "title": "무료지만\n하루 한도가 있다",
+        "body": "Edits 앱 안에서 무료로 쓰지만 **하루에 보낼 수 있는 질문 수**에 한도가 있어요. 더 쓰려면 메타 원(Meta One) 구독이 필요해요.\n9월 30일 공개됐어요."
+      },
+      {
+        "role": "turn",
+        "layout": "H01",
+        "icon": "search",
+        "source": [
+          0
+        ],
+        "title": "그런데 AI는\n**후기**를 근거로 고른다",
+        "body": "연내 PC 확대 · 후기로 추천 근거 강화",
+        "gain": "후기 관리가 곧 AI 노출 관리"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "AI 비서는\n후기를 읽고 판다",
+        "steps": [
+          "얻는 것|AI 추천이라는 새 매출 통로",
+          "바꿀 것|후기 관리를 매출 관리처럼"
+        ]
+      }
+    ],
+    "target_personas": [
+      "P04",
+      "P06"
+    ],
+    "cover_icon": "bag",
+    "point": "AI 비서는 후기를 읽고 판다"
+  }
+}

@@ -1,0 +1,39 @@
+<!-- ABN 홈 · 주간 AI 인사이트 PDF 받기 영역
+     넣는 자리: "참여 전 궁금한 것"(FAQ) 섹션이 끝난 바로 뒤, "다음 대화에 함께하세요." 섹션 바로 앞
+     필요한 파일: 사이트 맨 위에 insight/ 폴더(abnclub_insight_폴더.zip 을 푼 것) — 아래 주소가 /insight/... 로 시작한다
+     새 호가 나오면 아래 표시한 4곳(주소 2 · 제목 · 날짜)만 바꾼다 -->
+<section class="abn-insight" aria-labelledby="abn-insight-title">
+  <div class="abn-insight__head">
+    <h2 id="abn-insight-title">주간 AI 인사이트</h2>
+    <p>매주 금요일, 사장님이 바로 써먹을 AI 소식을<br>PDF 한 권으로 정리해 드려요.</p>
+  </div>
+  <div class="abn-insight__body">
+    <a class="abn-insight__cover" href="/insight/i/2026-10-w4/issue.pdf" download="ABN-i_Weekly-AI-Insight_2026.10_4주.pdf">
+      <img src="/insight/i/2026-10-w4/cover.jpg" alt="ABN-i Weekly AI Insight 2026년 10월 4주 표지" width="960" height="540" loading="lazy">
+    </a>
+    <p class="abn-insight__meta"><span>이번 호</span>2026.10 4주 · 10.17–10.23 · 11쪽</p>
+    <h3 class="abn-insight__title">AI 값 전쟁, 골라 쓰는 사장님이 이득 본다</h3>
+    <div class="abn-insight__actions">
+      <a class="abn-insight__btn abn-insight__btn--red" href="/insight/i/2026-10-w4/issue.pdf" download="ABN-i_Weekly-AI-Insight_2026.10_4주.pdf">PDF 다운로드 <span aria-hidden="true">↓</span></a>
+      <a class="abn-insight__btn abn-insight__btn--line" href="/insight/">지난 호 모두 보기 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<style>
+  .abn-insight{display:grid;grid-template-columns:minmax(0,.81fr) minmax(0,1fr);column-gap:0;padding:60px 0;border-top:1px solid rgba(255,255,255,.12);color:#fff;font-family:inherit}
+  .abn-insight__head h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+  .abn-insight__head p{margin:14px 0 0;font-size:14px;line-height:1.65;color:#9a9a9a}
+  .abn-insight__cover{display:block;border:1px solid rgba(255,255,255,.12);overflow:hidden;transition:border-color .2s}
+  .abn-insight__cover:hover{border-color:rgba(255,255,255,.4)}
+  .abn-insight__cover img{display:block;width:100%;height:auto}
+  .abn-insight__meta{margin:18px 0 0;font-size:13px;color:#9a9a9a;display:flex;align-items:center;gap:10px}
+  .abn-insight__meta span{background:#E70101;color:#fff;font-weight:700;font-size:12px;padding:3px 9px}
+  .abn-insight__title{margin:8px 0 0;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+  .abn-insight__actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+  .abn-insight__btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;font-size:15px;font-weight:700;color:#fff;text-decoration:none;transition:filter .2s,border-color .2s}
+  .abn-insight__btn--red{background:linear-gradient(90deg,#c80000,#a80000)}
+  .abn-insight__btn--red:hover{filter:brightness(1.12)}
+  .abn-insight__btn--line{border:1px solid rgba(255,255,255,.3)}
+  .abn-insight__btn--line:hover{border-color:#fff}
+  @media (max-width:760px){.abn-insight{grid-template-columns:1fr;row-gap:24px;padding:44px 0}.abn-insight__btn{flex:1 1 100%;justify-content:center}}
+</style>

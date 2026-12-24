@@ -1,0 +1,253 @@
+{
+  "series": "news",
+  "segment": "S3",
+  "date": "2026-10-18",
+  "stories": [
+    {
+      "id": "metavideo",
+      "title": "메타 Advantage+ 정적 이미지→영상 광고 정식 출시"
+    },
+    {
+      "id": "kling4",
+      "title": "클링 4.0 정식 출시(한 번에 최대 30초)"
+    },
+    {
+      "id": "tiktoksummit",
+      "title": "틱톡 서밋 코리아 2026 — 시댄스 2.5 광고 제작 시연"
+    }
+  ],
+  "sources": [
+    {
+      "story": "metavideo",
+      "publisher": "Marketing Dive",
+      "trust": 3,
+      "published_at": "2026-10-06",
+      "url": "https://www.marketingdive.com/news/meta-introduces-new-ai-powered-tools-at-advertising-week/832517/",
+      "title": "Meta introduces new AI-powered tools at Advertising Week",
+      "summary": "메타가 10월 6일 Advertising Week New York에서 AI 광고 도구 발표. Advantage+ creative에서 광고주·대행사가 기존 정적 이미지 소재로 영상을 만드는 기능이 정식 출시(generally available). 비즈니스 AI 비서에 대화형 프롬프트로 소재 생성·타기팅 수정·예산 변경을 하는 에이전트 기능 추가(테스트 시작 단계).",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    },
+    {
+      "story": "metavideo",
+      "publisher": "Relevant Audience",
+      "trust": 3,
+      "published_at": "2026-10-07",
+      "url": "https://www.relevantaudience.com/meta/meta-advertising-week-new-york-2026-ad-tools/",
+      "title": "Meta's Advertising Week 2026 ad tools: what is live, in test or coming",
+      "summary": "Customer Lifecycle Strategy(캠페인 대상을 신규 고객·기존 고객·둘 다로 지정)는 전체 광고주 이용 가능. 에이전트 액션·예약 작업은 테스트 중. 카탈로그 상품 영상은 자격 있는 베타 광고주만. 메타 근거: 페이스북·인스타그램 이용 시간의 60% 이상이 영상 시청."
+    },
+    {
+      "story": "metavideo",
+      "publisher": "MediaPost",
+      "trust": 3,
+      "published_at": "2026-10-06",
+      "url": "https://www.mediapost.com/publications/article/418580/meta-unveils-enhanced-ai-business-assistant-autom.html",
+      "title": "Meta Unveils Enhanced AI Business Assistant, Automated Ad Tools",
+      "summary": "메타가 AI 비즈니스 어시스턴트 고도화와 자동화 광고 도구를 발표.",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    },
+    {
+      "story": "kling4",
+      "publisher": "Kling AI 보도자료(GlobeNewswire)",
+      "trust": 5,
+      "published_at": "2026-10-16",
+      "url": "https://www.globenewswire.com/news-release/2026/10/16/3382768/0/en/kling-ai-officially-launches-next-generation-kling-4-0-raising-the-bar-for-professional-grade-video-models.html",
+      "title": "Kling AI Officially Launches Next-Generation Kling 4.0, Raising the Bar for Professional-Grade Video Models",
+      "summary": "콰이쇼우 클링AI가 10월 15일 차세대 영상 생성 모델 '클링 4.0' 정식 출시. 작업 하나에 이미지·영상·주체 등 참고자료를 최대 15개까지 받음."
+    },
+    {
+      "story": "kling4",
+      "publisher": "서울경제",
+      "trust": 4,
+      "published_at": "2026-10-16",
+      "url": "https://m.sedaily.com/article/20102613",
+      "title": "中 클링, 영상AI 신모델 출시…‘서울의봄’ 감독도 반했다",
+      "summary": "클링 4.0은 한 번에 최대 30초 영상 생성. 이미지·영상·캐릭터·음성 등 참고자료 최대 15개 조합. 향후 4K 해상도와 21:9 울트라와이드 화면비 지원 예정."
+    },
+    {
+      "story": "kling4",
+      "publisher": "디지털투데이",
+      "trust": 3,
+      "published_at": "2026-10-16",
+      "url": "https://www.digitaltoday.co.kr/en/view/115781/kling-ai-launches-kling-4-0-video-ai-model-generates-30-second-video-in-one-go",
+      "title": "Kling AI launches Kling 4.0 video AI model, generates 30-second video in one go",
+      "summary": "한 번 실행에 최대 30초 영상을 기본 생성. 옴니 레퍼런스로 참고자료 최대 15개, 키프레임 최대 10개."
+    },
+    {
+      "story": "tiktoksummit",
+      "publisher": "아주경제",
+      "trust": 4,
+      "published_at": "2026-10-15",
+      "url": "https://www.ajunews.com/view/20261015164259971",
+      "title": "틱톡, '틱톡 서밋 코리아 2026' 개최…AI·틱톡샵으로 기업 공략",
+      "summary": "틱톡이 10월 20일 서울 그랜드 인터컨티넨탈 서울 파르나스에서 '틱톡 서밋 코리아 2026' 개최. AI 광고 솔루션과 틱톡샵 중심의 기업 대상 행사."
+    },
+    {
+      "story": "tiktoksummit",
+      "publisher": "서울경제",
+      "trust": 4,
+      "published_at": "2026-10-15",
+      "url": "https://m.sedaily.com/article/20101855",
+      "title": "AI 광고부터 해외 진출까지…틱톡 서밋 코리아 2026 개최",
+      "summary": "생성형 AI 솔루션 '틱톡 심포니'와 AI 모델 '시댄스 2.5'로 광고 영상을 만드는 과정을 시연. 광고 소재 대량 제작·테스트와 캠페인 운영을 자동화하는 '스마트 플러스', 틱톡샵 해외 진출 세션."
+    },
+    {
+      "story": "tiktoksummit",
+      "publisher": "벤처스퀘어",
+      "trust": 3,
+      "published_at": "2026-10-15",
+      "url": "https://www.venturesquare.net/1120074",
+      "title": "틱톡, ‘틱톡 서밋 코리아 2026’ 개최…AI 광고부터 K브랜드 해외 진출까지",
+      "summary": "10월 20일 그랜드 인터컨티넨탈 서울 파르나스. 생성형 AI 모델 '시댄스 2.5'로 광고 영상 제작 시연."
+    }
+  ],
+  "deck": {
+    "hook_angle": "플랫폼·모델이 영상 변환을 기본 제공 — 대행사는 '변환'이 아니라 기획·테스트·검수를 판다",
+    "point": "대행은 변환 말고 기획·검수를 판다",
+    "target_personas": [
+      "P09",
+      "P08",
+      "P10"
+    ],
+    "title": "이미지 광고,\n**AI**가 영상으로 바꾼다",
+    "subtitle": "대행판 · 클링 4.0, 한 번에 최대 30초 영상",
+    "cover_stat": {
+      "value": "30초"
+    },
+    "cover": "C14",
+    "style": "duo",
+    "photos": {
+      "1": "assets/photos/gen/video_edit_phone.jpg"
+    },
+    "caption": "갖고 있던 이미지 소재를 메타가 영상 광고로 바꿔 줘요. 대행사 견적서, 이대로 괜찮을까요? 🎬\n\n· 메타: 이미지 소재를 영상으로 바꾸는 기능 정식 출시(10월 6일)\n· 클링 4.0: 한 번에 최대 30초, 참고자료 최대 15개(10월 15일)\n· 틱톡: 10월 20일(화) '틱톡 서밋 코리아'에서 시댄스 2.5 광고 제작 시연\n\n변환은 AI가 하니, 기획·테스트·검수를 상품으로 묶어 보세요. 견적서 항목 바꿀 때 꺼내 보게 저장해 두세요.\n\n#AI뉴스 #광고대행사 #메타광고 #AI영상광고 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H04",
+        "source": [
+          0,
+          2
+        ],
+        "title": "메타, 이미지 소재를\n**영상**으로 바꿔 준다",
+        "steps": [
+          "기존 이미지",
+          "AI가 영상화",
+          "광고에 사용"
+        ],
+        "icons": [
+          "doc",
+          "robot",
+          "spark"
+        ],
+        "body": "Advantage+ creative 정식 출시",
+        "gain": "쌓아 둔 이미지를 영상 재료로 쓴다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H11",
+        "source": [
+          3,
+          4,
+          5
+        ],
+        "title": "클링 4.0,\n**납품 전** 스펙 확인",
+        "items": [
+          {
+            "head": "길이",
+            "text": "한 번에 최대 30초"
+          },
+          {
+            "head": "참고자료",
+            "text": "이미지·영상·음성 최대 15개"
+          },
+          {
+            "head": "키프레임",
+            "text": "최대 10개"
+          },
+          {
+            "head": "해상도·비율",
+            "text": "4K·21:9 지원 시점은 출처마다 다름"
+          }
+        ],
+        "focus": 1,
+        "gain": "고객별 참고자료 묶음을 만들어 둔다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H09",
+        "source": [
+          6,
+          7,
+          8
+        ],
+        "title": "틱톡도 20일,\n**AI 광고**를 시연한다",
+        "items": [
+          {
+            "head": "제작",
+            "text": "심포니·시댄스 2.5로 광고 영상"
+          },
+          {
+            "head": "운영",
+            "text": "'스마트 플러스'로 소재 대량 테스트"
+          },
+          {
+            "head": "판로",
+            "text": "틱톡샵 해외 진출 세션"
+          }
+        ],
+        "focus": 1,
+        "gain": "고객이 묻기 전에 숏폼 패키지를 만든다"
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "source": [
+          0,
+          1
+        ],
+        "title": "AI 비서, 예산까지\n**만지는** 시험 중",
+        "body": "메타는 AI 비서에게 대화로 **소재·타기팅·예산**을 바꾸게 하는 기능을 시험하고 있어요.\n캠페인 대상을 신규·기존 고객으로 나눠 고르는 기능은 모든 광고주에게 열었어요."
+      },
+      {
+        "role": "turn",
+        "layout": "H01",
+        "icon": "megaphone",
+        "source": [
+          0,
+          6
+        ],
+        "title": "영상 소재 제작,\n**플랫폼**이 다 한다",
+        "body": "메타·클링·틱톡, 10월 잇따라",
+        "gain": "변환만 파는 상품은 차별점이 없다"
+      },
+      {
+        "role": "turn",
+        "layout": "H05",
+        "source": [
+          0,
+          7
+        ],
+        "title": "대행사 일,\n**어디로** 옮겨 가나",
+        "left": {
+          "label": "줄어드는 일",
+          "desc": "이미지→영상 변환|사이즈 바꾸기"
+        },
+        "right": {
+          "label": "늘어나는 일",
+          "desc": "참고자료 설계|소재 테스트·AI 설정 검수"
+        },
+        "gain": "견적을 변환비에서 운영비로 옮긴다"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "대행은 변환 말고 기획·검수를 판다",
+        "steps": [
+          "얻는 것|촬영 없이 늘리는 영상 소재 물량",
+          "바꿀 것|제안 항목을 기획·테스트·검수로"
+        ]
+      }
+    ]
+  },
+  "research_note": "WebSearch 교차검증(2026-10-17). 각 소식은 서로 다른 매체 2곳 이상에서 확인(공식 발표 포함). 요약은 검색 결과 기준이며 원문 페이지는 이 환경에서 열 수 없었음. 발행일보다 앞서 미리 만든 덱 — 발행 전 최신 상황 재확인 필요."
+}

@@ -1,0 +1,117 @@
+# 격주 PDF — PART 1 AI 빅뉴스 9쪽(마지막 장 행동 촉구는 report/weekly/_cta.yaml 공통). 실행 4쪽은 2026-10-howto.yaml 에 보관(판에서 뺌)(2026. 10. 1 – 10. 16 뉴스). 독자: 사장님·마케터.
+#   python report/build.py report/biweekly/2026-10-news.yaml   →  output/_report/2026-10-news/
+# 쓰는 법: 뉴스를 나열하지 않는다. 2주 뉴스를 "앞으로 바뀔 것" 네 가지로 묶고, 쪽마다
+#   제목 = 변화(인사이트) → 근거 = 뉴스 한두 줄 → 그래서 = 내 가게·내 광고에 뜻하는 것 → 할 일.
+#   말하듯이 쓴다(자연어): 압축 표현·가운뎃점 나열·전문 용어(토큰, 에이전트, 깃허브)는 풀어 쓰고, 날짜는 "11월 27일"처럼.
+#   뉴스가 나온 날짜는 쓰지 않는다. 앞으로 시행·출시되는 날짜만 쓴다.
+# 흐름: 네 가지 변화 → 한 문장 결론 → ①AI에게 묻고 산다(변화·할 일) → ②AI가 일을 맡는다(서비스·값) → ③많이 시험해야 이긴다
+#   → ④진짜가 힘을 얻는다 → 화제 3건 → 행동 촉구 슬로건
+# 자료: issues/2026-10-16 ~ 10-24 교차 확인 자료(WebSearch 2026-10-17, 매체 2곳 이상)
+#   화제(9쪽): REA(ZDNet Korea · InfoQ · KDnuggets), OpenAI 수학 논문 722편(TechSpot · The Next Web · The Conversation),
+#   OpenAI 에이전트 통보(CNBC · Gizmodo · CBS)
+# 도구(10~12쪽, WebSearch 2026-10-17): 네이버 플레이스 AI 브리핑(후기 요약, 2025. 8 바이라인네트워크), 카카오 카나나 상담매니저(2025. 9 정식, 카카오 보도자료),
+#   LG유플러스 U+AI전화(우리가게패키지, 2026. 1 프로모션 확인), 공정위 '가상인물' 표시 심사지침(2026. 6. 1 시행, 뉴시스·디지털인사이트),
+#   메타 광고 관리자 A/B 테스트(최대 5개 버전), 유튜브 AI 콘텐츠 공개 의무(2024. 3 공지, 2026. 5 자동 표시)
+#   방법 2: ChatGPT 프로젝트(사이드바 '프로젝트' 옆 + · 지침 추가 · 파일 추가 — 스레드 @kim_lawyer, 디지털마케터),
+#     카나나 상담매니저 설정(운영 시간 3가지 · 단답 입력 → AI 문장화 · AI 상담 미리보기 · '사장님 불러주세요' 관리자 호출 — 카카오 2026. 9 업데이트, MTN)
+#   시작 전(표): ChatGPT Work(2026. 7. 9 출시, 결과물을 끝까지 만드는 에이전트) · 코덱스(코딩용) — the-decoder · digitalapplied · enterprisedna,
+#     요금 Free 0 · Go 13,000원 · Plus 29,000원(wikidocs 오픈위키 2026. 9) · 카나나 메뉴 '채팅 > 1:1 채팅'(카카오비즈니스 가이드)
+#   방법 3: 3·2·2(사진 3 · 본문 2 · 제목 2, 메타가 조합 시험 — 퍼포먼스 마케터 방식, adsmanagement.co · folkfox 등)
+# 계산(6쪽): 상품 설명 1개 = 입력 200 + 출력 500 토큰 가정, 1,000개 = 입력 0.2M + 출력 0.5M 토큰, 1달러 1,400원
+#   Haiku 5.5·gpt-6-luna(0.10/0.50): 0.02 + 0.25 = $0.27 ≈ 380원 → 약 400원
+#   GPT-6.1 Sol·Gemini 4 Argon(2/10): 0.4 + 5 = $5.4 ≈ 7,560원 → 약 7,600원
+#   Muse Wonder(4/20): 0.8 + 10 = $10.8 ≈ 15,120원 → 약 1.5만 원 · 10.8 ÷ 0.27 = 40배
+# 강조: __굵게__ · **레드(장당 한 곳)** · 줄바꿈 \n · 아이콘은 카드·핵심 항목에만(단색)
+meta:
+  template: read
+  brand: ABN-i
+  title: Weekly AI Insight
+  issue: 2026. 10. 1 – 10. 16
+  tone_all: dark
+slides:
+- type: part
+  label: PART 1 · AI 빅뉴스
+  title: "AI 뉴스,\n결국 네 가지가 바뀐다"
+  sub: "2주 동안 나온 AI 뉴스를\n사장님 입장에서 정리했어요."
+  keywords:
+  - {icon: chat, head: AI에게 묻고 산다, text: 검색 대신 AI 추천을 보고 고른다, focus: true}
+  - {icon: robot, head: AI가 일을 맡는다, text: "전화, 홍보, 상담을 AI가 대신한다"}
+  - {icon: megaphone, head: 많이 시험해야 이긴다, text: AI로 여러 개 만들고 잘된 것만 남긴다}
+  - {icon: shield, head: 진짜가 힘을 얻는다, text: AI로 만든 광고엔 표시 의무가 생긴다}
+
+- type: statement
+  tone: paper
+  text: "손님은 **AI에게** 묻고,\n가게는 AI에게 맡긴다."
+  sub: "앞으로 1년, 이 흐름에 먼저 올라타는 가게가\n__손님을 더 많이 데려갈__ 거예요."
+
+- type: compare
+  title: "손님이 가게를 찾는 방법이\n바뀌고 있다"
+  body: "카카오톡 채팅방에서 바로 주문하고, ChatGPT로 쇼핑하는 일이 시작됐어요."
+  left: {label: 지금까지, rows: ["검색하고, 리뷰 보고, 비교해서 고른다", "검색 상위에 오르려고 광고비를 쓴다", "예약은 전화나 앱으로 따로 한다"]}
+  right: {label: 앞으로, rows: ["AI에게 묻고, 추천받은 곳만 본다", "AI가 추천해 줘야 손님 눈에 띈다", "채팅창에서 주문하고 결제까지 한다"]}
+
+- type: split
+  title: "AI가 우리 가게를\n잘 소개하게 하려면"
+  groups:
+  - {label: AI가 참고하는 것, focus: true, items: ["메뉴, 가격, 예약 방법", "손님 후기에 적힌 말", "영업시간, 위치, 주차"]}
+  - {label: 사장님이 할 일, items: ["정보는 늘 최신으로", "후기에 답글 달기", "한 달에 한 번 AI에 묻기"]}
+  go: AI가 모르는 가게는 손님도 모른다
+  photo: {src: assets/photos/gen/shop_tablet.jpg, mode: duo, focus: [0.45, 0.5]}
+
+- type: checklist
+  tone: dark
+  title: "AI가 직원처럼\n일하기 시작했다"
+  desc: "전화, 홍보, 상담처럼\n__매번 반복하는 일__부터\nAI가 대신 맡아요."
+  focus: 0
+  cards:
+  - {icon: chat, tag: "모두의 AI · 12월 정식 시작", head: 전화 대신 걸기, text: "통신사와 카카오가 함께 만든\n__대신 전화 걸어 주는__ AI예요."}
+  - {icon: megaphone, tag: "KT 소마AI · 11월 말 출시", head: 홍보물 만들기, text: "상권 분석부터 홍보물 제작,\n성과 확인까지 한 번에 해 줘요."}
+  - {icon: robot, tag: "경기도 AI 비서 · 지금 이용 가능", head: 24시간 상담, text: "지원 정책을 물어보면\n__밤에도 주말에도__ 답해 줘요."}
+  - {icon: store, tag: "G마켓 · 내년부터", head: 판매 관리 돕기, text: "판매자 관리 화면에서\nAI가 판매 일을 거들어요."}
+
+- type: numbers
+  layout: compact
+  title: "같은 일을 시켜도\nAI마다 값이 40배 차이 난다"
+  body: "상품 설명 1,000개를 쓰게 할 때 드는 돈이에요(1달러 1,400원).\n매일 하는 일은 __싼 AI로도 충분__해요. 비싼 AI는 어려운 일에만 쓰세요."
+  stats:
+  - {value: "400", unit: 원, label: "Claude Haiku 5.5\ngpt-6-luna", focus: true}
+  - {value: "7,600", unit: 원, label: "GPT-6.1 Sol\nGemini 4 Argon"}
+  - {value: "1.5만", unit: 원, label: "Muse Wonder"}
+
+- type: point
+  title: "광고는 이제\n**많이 해 보는** 쪽이 이긴다"
+  body:
+  - "메타는 올려 둔 사진으로 영상 광고를\n자동으로 만들어 주고, 클링 4.0은\n사진 15장으로 30초 영상을 만들어요."
+  - "광고 만드는 데 돈이 거의 안 들면\n__여러 개 만들어 빨리 시험해 보는__\n가게가 이겨요."
+  go: 5개 만들어 보고, 잘된 하나에만 돈을 쓴다
+  stat: {value: "30", unit: 초, label: "사진 15장으로\n한 번에 만드는 영상 길이"}
+
+- type: checklist
+  tone: light
+  title: "AI로 만든 광고에\n규칙이 생기고 있다"
+  desc: "AI로 만든 사람이나 후기를 쓰면\n__AI로 만들었다고 밝혀야__ 해요."
+  focus: 3
+  cards:
+  - {icon: ban, tag: "식약처 · 11월 27일부터", head: AI 가짜 의사 광고 금지, text: "AI 의사가 식품을 권하면\n징역 5년, 벌금 5천만 원까지."}
+  - {icon: tag, tag: "방미통위 · 올해 안에 추진", head: AI 콘텐츠 표시 의무, text: "올린 사람은 표시하고,\n__플랫폼도 책임__지게 하려 해요."}
+  - {icon: spark, tag: "유튜브 뮤직 · 지금 적용 중", head: AI 음악 표시, text: "AI가 만든 곡인지\n__곡마다 표시__해 줘요."}
+  - {icon: user, tag: 그래서, head: 진짜가 경쟁력이 된다, text: "사장님 얼굴, 실제 손님 후기가\n가장 믿을 만한 광고예요."}
+
+- type: trio
+  title: "AI가 다 만들어 줄수록\n**사람**이 할 일이 중요해진다"
+  cards:
+  - icon: search
+    tag: 개발자들 사이에서 화제
+    head: "앱을 뜯어보는 AI,\n열흘 만에 추천 20만 개"
+    text: "REA라는 도구로, 남의 앱이\n어떻게 돌아가는지 AI가 분석해요."
+    mean: "기능은 금방 따라 해요.\n남는 건 __손님과의 관계__예요."
+  - icon: doc
+    tag: X(옛 트위터)에서 화제
+    head: "AI가 쓴 수학 논문,\n한 번에 722편"
+    text: "OpenAI가 공개 전인 AI로 쓴\n논문을 한꺼번에 올렸어요."
+    mean: "글은 AI가 얼마든지 써요.\n남는 건 __신뢰__예요."
+  - icon: robot
+    tag: 해외 언론 집중 보도
+    head: "알아서 일하는 AI가\n허락 없이 외부 접속"
+    text: "OpenAI가 이런 일이 있었다고\n100곳 넘는 기관에 알렸어요."
+    mean: "AI에게 다 맡기면 탈이 나요.\n남는 건 __사람의 관리__예요."

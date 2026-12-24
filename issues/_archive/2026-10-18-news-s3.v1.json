@@ -1,0 +1,220 @@
+{
+  "series": "news",
+  "segment": "S3",
+  "date": "2026-10-18",
+  "research_note": "WebSearch 교차검증(2026-10-16). 각 소식은 서로 다른 매체 2곳 이상에서 확인. 요약은 검색 결과 기준이며 원문 페이지는 이 환경에서 열 수 없었음.",
+  "stories": [
+    {
+      "id": "kr",
+      "title": "정부 피지컬 AI 예산안 3배"
+    },
+    {
+      "id": "law",
+      "title": "AI기본법 개정안 국무회의 통과"
+    },
+    {
+      "id": "suit",
+      "title": "미국 8개 주 OpenAI 소송"
+    }
+  ],
+  "sources": [
+    {
+      "story": "kr",
+      "publisher": "ZDNet Korea",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://zdnet.co.kr/view/?no=20261013140428",
+      "title": "정부, 내년 피지컬 AI 확 키운다…9천억→3조 1000억",
+      "summary": "정부가 2027년 피지컬 AI 예산을 9천억원에서 3조1000억원으로 늘리는 예산안. 제조, 스마트팩토리, 건설, 농업, 국방, 돌봄, 물류, 항만 등 8대 분야 현장 실증 지원. 국회 심의를 거쳐 확정."
+    },
+    {
+      "story": "kr",
+      "publisher": "뉴스1",
+      "trust": 4,
+      "published_at": "",
+      "url": "https://www.news1.kr/it-science/internet-platform/6318399",
+      "title": "로봇 두뇌부터 우편물 분류까지…내년 피지컬AI 예산 3배 확대",
+      "summary": "내년 피지컬 AI 예산 3배 확대. 스마트팩토리 분야는 중소 제조공장의 수작업 공정을 로봇 기반으로 자동화."
+    },
+    {
+      "story": "kr",
+      "publisher": "마켓잉크",
+      "trust": 3,
+      "published_at": "",
+      "url": "https://www.market-ink.co.kr/news/articleView.html?idxno=11180",
+      "title": "피지컬AI 9000억→3.1조원…과기정통부 예산 29.6조로 24.5%↑",
+      "summary": "피지컬 AI 9000억원에서 3.1조원(3조1000억원, 범정부 합산)으로 확대."
+    },
+    {
+      "story": "law",
+      "publisher": "파이낸셜뉴스",
+      "trust": 4,
+      "published_at": "2026-10-12",
+      "url": "https://www.fnnews.com/news/202610121553157671",
+      "title": "'AI 데이터의 확보·제공 확대' AI기본법·데이터산업법 개정안 통과",
+      "summary": "AI기본법·데이터산업법 개정안 국무회의 통과. 정부사업으로 만든 AI 학습용 데이터를 'AI허브'에 연계·제공하도록 의무화."
+    },
+    {
+      "story": "law",
+      "publisher": "뉴스핌",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://www.newspim.com/news/view/20261013001182",
+      "title": "과기부, AI기본법 개정안 통과…데이터 연계·개방 의무화",
+      "summary": "13일 국무회의 통과. 영업비밀, 개인정보·저작권 침해, 국가안보 등 대통령령으로 정하는 사유는 제외 가능. 2027년 4월 시행 예정."
+    },
+    {
+      "story": "law",
+      "publisher": "AI타임스",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=216219",
+      "title": "\"나랏돈으로 만든 AI 데이터, 공개 의무화된다\"...AI 기본법 개정안 통과",
+      "summary": "나랏돈으로 만든 AI 데이터 공개 의무화."
+    },
+    {
+      "story": "suit",
+      "publisher": "CNBC",
+      "trust": 4,
+      "published_at": "2026-10-14",
+      "url": "https://www.cnbc.com/2026/10/14/openai-sued-by-8-states-over-chatgpt-safety-concerns-.html",
+      "title": "OpenAI sued by 8 states over ChatGPT safety concerns",
+      "summary": "Eight U.S. states (Iowa, Kansas, Nebraska, West Virginia, Arkansas, Arizona, Idaho, Montana) filed separate lawsuits in state courts on 2026-10-14. They allege ChatGPT was designed to be agreeable and emotionally engaging, fostering unhealthy dependency in minors, collected data from underage users and misled users about safety."
+    },
+    {
+      "story": "suit",
+      "publisher": "Fortune",
+      "trust": 4,
+      "published_at": "2026-10-15",
+      "url": "https://fortune.com/2026/10/15/eight-states-sue-openai-saying-chatgpt-hurt-kids-and-lied-to-adults/",
+      "title": "Eight states sue OpenAI saying ChatGPT hurt kids and lied to adults",
+      "summary": "The states seek court orders changing how ChatGPT operates plus civil penalties and damages. OpenAI said it has already built safety protections for children into ChatGPT and will continue to do so. Florida's attorney general filed the first such state suit in June."
+    },
+    {
+      "story": "suit",
+      "publisher": "U.S. News (Reuters)",
+      "trust": 4,
+      "published_at": "2026-10-14",
+      "url": "https://www.usnews.com/news/top-news/articles/2026-10-14/eight-us-states-sue-openai-claiming-chatgpt-harms-children",
+      "title": "Eight US States Sue OpenAI, Claiming ChatGPT Harms Young Users",
+      "summary": "Eight US states sued OpenAI, claiming ChatGPT harms children."
+    }
+  ],
+  "deck": {
+    "target_personas": [
+      "P08",
+      "P10"
+    ],
+    "cover_icon": "factory",
+    "title": "정부가 AI에\n**돈과 규칙**을 함께 풀었다",
+    "subtitle": "대행판 · 피지컬 AI 예산안 내년 3배",
+    "caption": "AI 구축·교육으로 일하는 분들이 알아야 할 이번 주 정책 소식 👇\n\n· 정부 피지컬 AI 예산안 내년 9천억 → 3조1000억 원 (범정부 합산, 국회 심의 전). 제조·스마트팩토리·물류 등 8대 분야 실증\n· AI기본법·데이터산업법 개정안 국무회의 통과 (10월 13일) — 정부사업으로 만든 AI 학습 데이터, AI허브에 제공 의무화. 2027년 4월 시행 예정\n· 미국 8개 주, 챗GPT 고소 — 아이들이 쓰는 챗봇을 만들거나 가르친다면 보호 기준부터\n\n#AI정책 #정부지원사업 #AI대행 #AI기본법 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H04",
+        "title": "이번 주 AI 정책,\n세 갈래로 움직였다",
+        "steps": [
+          "예산은 늘고",
+          "데이터 규칙이 생기고",
+          "해외에선 소송"
+        ],
+        "icons": [
+          "factory",
+          "doc",
+          "gavel"
+        ],
+        "gain": "일감은 늘고, 납품 기준은 높아진다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H01",
+        "title": "피지컬 AI 예산안 3배,\n**8대 분야**",
+        "source": 0,
+        "bullets": [
+          "제조",
+          "스마트팩토리",
+          "건설",
+          "농업",
+          "국방",
+          "돌봄",
+          "물류",
+          "항만"
+        ],
+        "body": "2027년 예산안 · 현장 실증 지원",
+        "gain": "8개 현장이 AI 구축의 새 고객 후보"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "title": "예산안,\n**숫자 뒤**를 보면",
+        "source": [
+          0,
+          1,
+          2
+        ],
+        "items": [
+          {
+            "head": "규모",
+            "text": "9천억 원 → 3조1000억 원(범정부 합산)"
+          },
+          {
+            "head": "스마트팩토리",
+            "text": "중소 공장 수작업 공정을 로봇으로 자동화"
+          },
+          {
+            "head": "아직 확정 전",
+            "text": "국회 심의를 거쳐 확정돼요"
+          }
+        ]
+      },
+      {
+        "role": "evidence",
+        "layout": "H02",
+        "icon": "doc",
+        "title": "나랏돈 AI 데이터,\n공개가 의무로",
+        "source": 3,
+        "stats": [
+          {
+            "value": "2027.4"
+          }
+        ],
+        "body": "AI기본법 개정안 국무회의 통과",
+        "gain": "고객 서비스에 쓸 공공 데이터가 는다"
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "title": "어떤 데이터가\n열리나",
+        "source": [
+          3,
+          4
+        ],
+        "body": "정부 사업으로 만든 AI 학습용 데이터를 **AI허브**에 연계·제공하도록 의무화했어요.\n다만 영업비밀·개인정보·저작권 침해·국가안보 등 대통령령으로 정한 사유는 빠질 수 있어요."
+      },
+      {
+        "role": "turn",
+        "layout": "H01",
+        "icon": "gavel",
+        "title": "아이들이 쓰는 챗봇,\n**소송** 대상이 되다",
+        "source": 6,
+        "body": "美 8개 주, 챗GPT를 '아이들 보호 소홀'로 고소",
+        "gain": "아이들이 쓰는 챗봇을 납품한다면 보호 기준부터"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "지원은 기회,\n규칙은 미리 준비",
+        "steps": [
+          "얻는 것|실증 예산·공공 데이터라는 새 기회",
+          "바꿀 것|제안서에 데이터·아동 보호 기준 넣기"
+        ]
+      }
+    ],
+    "cover_stat": {
+      "value": "3배"
+    },
+    "point": "지원은 기회, 규칙은 미리 준비",
+    "hook_angle": "정부 AI 예산과 데이터 규칙 — 구축·교육 대행이 받을 일감과 지킬 납품 기준"
+  }
+}

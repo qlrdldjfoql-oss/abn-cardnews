@@ -1,0 +1,13 @@
+# 이번 호 마지막 장 = 공통 report/weekly/_cta.yaml + 지난 호 정정 한 줄(foot). 다음 호부터는 공통 파일로 돌아간다.
+#   정정 근거: 카카오 '카나나 스페이스' 12월 이후 일부 이용자 비공개 시험, 주문·결제는 출시 전 — 한국일보 10/13 · 뉴스핌 10/13
+slides:
+- type: cta
+  layout: center
+  layout2: bare
+  tone: red
+  tone_lock: true
+  no_hd: true
+  emblem: assets/brand/abni_emblem_black.png
+  title: "손님이 AI에게 물을 때,\n**우리 가게**가 답이 되게."
+  note: ABN에 참여하면 더 많은 사업 지식과 업종별 노하우를 얻을 수 있어요.
+  foot: "바로잡습니다 · 지난 호 4쪽의 카카오톡 채팅방 주문은 아직 출시 전이에요(12월 이후 시범 운영 예정)."

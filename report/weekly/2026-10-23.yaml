@@ -1,0 +1,17 @@
+# Weekly AI Insight 한 권(2026. 10. 17 – 10. 23 · 발행 10월 23일 금요일) · 주제: AI 값 전쟁, 사장님 청구서가 바뀐다
+#   표지 1 + PART 1(주제) 9 + 마지막 장 1 = 11쪽 · 배경 전부 검정
+#   python report/build.py report/weekly/2026-10-23.yaml   →  output/_report/2026-10-23/{report.pdf, pages/*.png, preview.png}
+#   python report/publish.py report/weekly/2026-10-23.yaml →  output/발행/ (보낼 파일: 이름 붙인 PDF · 쪽별 이미지)
+meta:
+  template: read
+  brand: ABN-i
+  title: Weekly AI Insight
+  issue: "2026. 10. 17 – 10. 23"
+  published: 2026-10-23               # 발행일 → '2026.10 4주' (PDF 제목 · publish.py 파일 이름)
+  tone_all: dark
+
+slides:
+  - include: report/weekly/2026-10-23/cover.yaml
+  - include: report/weekly/2026-10-23/news.yaml
+  # - include: report/weekly/2026-10-23/insight.yaml      # PART 2 모임 인사이트가 있는 주만
+  - include: report/weekly/2026-10-23/cta.yaml   # 공통 _cta.yaml + 지난 호 정정 한 줄

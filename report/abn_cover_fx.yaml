@@ -1,0 +1,25 @@
+# ABN-i 로고 표지 T2(Weekly AI Insight 주인공) — 로고 효과 5종.
+#   python report/build.py report/abn_cover_fx.yaml   →  output/_report/abn_cover_fx/pages/01~05.png
+#   F1 fade(가장자리로 스며듦) · F2 glow(태양 뒤 레드 빛) · F3 tone(검정 톤온톤 양각) · F4 scan(가로 줄무늬) · F5 focus(태양만 또렷, 아래 흐림)
+meta:
+  template: read
+  brand: ABN-i
+  title: Weekly AI Insight
+  issue: "2026. 10. 12 – 10. 18"
+
+slides:
+  - &brand
+    type: brand
+    layout: bleed_b
+    fx: fade
+    tone: dark
+    emblem: assets/brand/abni_emblem.png
+    word: "ABN-i"
+    full: "AI Business Network Insight"
+    series: "Weekly AI Insight"
+    issue: "2026. 10. 12 – 10. 18"
+    title_en: "Weekly\nAI Insight"
+  - {<<: *brand, fx: glow}
+  - {<<: *brand, fx: tone}
+  - {<<: *brand, fx: scan}
+  - {<<: *brand, fx: focus}

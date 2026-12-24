@@ -1,0 +1,109 @@
+# PART 2 모임 인사이트 뼈대(12장) — 모임 녹음·메모가 있는 주에만 쓴다. report/new_week.py 가 만든 주 폴더에 insight.yaml 로 복사해 채운다.
+# 만드는 법·규칙: report/WEEKLY.md   (예시로 채운 판: report/topic.yaml)
+# 계산(숫자가 서로 맞는지 여기에 적는다):
+#   예) A × B% = C · C × 단가 = 주 D원 ≈ 월 E원
+# 강조: __굵게__ · **레드(장당 한 곳)** · 줄바꿈 \n (한 줄 30자 안팎, 한 단어만 넘어가지 않게)
+meta:
+  template: read
+  brand: ABN-i
+  title: Weekly AI Insight
+  issue: "YYYY. MM. DD – MM. DD"          # 이번 주(월–일)
+
+slides:
+  # ── ABN-i 표지는 보통 --cover report/abn_cover.yaml 로 붙인다. 이 파일 안에 직접 넣고 싶을 때만 주석을 푼다 ──
+  # - type: brand
+  #   layout: bleed_b
+  #   fx: scan
+  #   tone: dark
+  #   emblem: assets/brand/abni_emblem.png
+  #   word: "ABN-i"
+  #   full: "AI Business Network Insight"
+  #   series: "Weekly AI Insight"
+  #   title_en: "Weekly\nAI Insight"
+  #   topic: "상황 설명, __**핵심 단어**가 들어간 메시지__"
+  #   issue: "YYYY. MM. DD – MM. DD"
+
+  - type: cover                           # 01 표지
+    title: "제목 첫 줄,\n**핵심**이 들어간 둘째 줄"
+    subtitle: "누가 무엇을 해 본 이야기\n(가상 사례면 표시)"
+    facts:
+      - {label: "이번 주 인사이트", value: "YYYY. MM. DD – MM. DD"}
+      - {label: "조사·실험 기간", value: "YYYY. M. D – M. D"}
+    photo: {src: assets/photos/gen/____.jpg, mode: duo, focus: [0.5, 0.5]}
+
+  - type: statement                       # 02 결론부터
+    tone: paper
+    text: "결론 한 문장 첫 줄.\n둘째 줄에 **핵심**."
+    sub: "왜 그런지 한두 줄,\n보는 사람에게 무엇이 이득인지."
+
+  - type: funnel                          # 03 문제가 어디서 생기나
+    title: "두 줄 제목\n(구조·단계)"
+    body: "설명 한 줄.\n설명 둘째 줄."
+    steps:
+      - {head: "1단계", text: "짧은 설명"}
+      - {head: "2단계", text: "짧은 설명"}
+      - {head: "3단계", text: "새는 곳 설명", focus: true}
+      - {head: "4단계", text: "짧은 설명"}
+
+  - type: numbers                         # 04 숫자로 본 문제
+    title: "숫자가 말하는\n한 문장"
+    body: "기준 기간(YYYY. M. D~M. D)의 기록이에요.\n숫자가 왜 중요한지 한 줄."
+    stats:
+      - {value: "00", unit: "단위", label: "설명"}
+      - {value: "00", unit: "단위", label: "설명"}
+      - {value: "00", unit: "단위", label: "가장 중요한 숫자", focus: true}
+
+  - type: point                           # 05 얼마짜리 문제인가
+    title: "돈·시간으로 바꾼\n**핵심** 한 줄"
+    body:
+      - "계산 근거 한 줄,\n결과 한 줄."
+      - "한 달·한 해로 키우면\n얼마인지."
+    stat: {value: "000", unit: "만 원", label: "기간 동안\n무엇의 크기"}
+
+  - type: split                           # 06 해결
+    title: "해결책을 한 줄로\n이름 붙이기"
+    groups:
+      - {label: "맡기는 일", focus: true, items: ["항목", "항목", "항목"]}
+      - {label: "사람이 하는 일", items: ["항목", "항목", "항목"]}
+    go: "해결의 원칙 한 줄"
+    photo: {src: assets/photos/gen/____.jpg, mode: duo, focus: [0.5, 0.5]}
+
+  - type: steps                           # 07 방법 3단계
+    title: "이렇게 시작했다"
+    steps:
+      - {when: "1주 차", date: "M. D – M. D", head: "단계 이름", text: "무엇을 했는지 한두 줄."}
+      - {when: "2~3주 차", date: "M. D – M. D", head: "단계 이름", text: "무엇을 했는지 한두 줄."}
+      - {when: "4주 차", date: "M. D – M. D", head: "단계 이름", text: "무엇을 했는지 한두 줄."}
+    go: "방법의 핵심 한 줄"
+
+  - type: chart                           # 08 결과 전·후
+    tone: light
+    title: "결과를\n한 줄로"
+    body: "무엇을 하자\n숫자가 어떻게 바뀌었는지.\n덤으로 생긴 결과."
+    go: "한 달·한 해로 치면 무엇인지"
+    unit: 단위
+    bars:
+      - {label: "전", date: "M. D – M. D", value: 0}
+      - {label: "후", date: "M. D – M. D", value: 0, focus: true}
+
+  - type: compare                         # 09 하루가 어떻게 바뀌나
+    title: "누구의 하루가\n이렇게 바뀌었다"
+    left: {label: "전", rows: ["장면", "장면", "장면"]}
+    right: {label: "후", rows: ["장면", "장면", "장면"]}
+
+  - type: quote                           # 10 목소리 (레드 면)
+    text: "인용 첫 줄\n**핵심** 단어가 있는 둘째 줄."
+    by: "누구 · YYYY년 M월 D일 (가상이면 표시)"
+
+  - type: list                            # 11 이번 주 가져갈 세 가지
+    tone: light
+    title: "이번 주\n가져갈 세 가지"
+    rows:
+      - {head: "인사이트 한 줄", text: "설명 첫 줄,\n설명 둘째 줄."}
+      - {head: "인사이트 한 줄", text: "설명 첫 줄,\n설명 둘째 줄."}
+      - {head: "인사이트 한 줄", text: "설명 첫 줄,\n설명 둘째 줄."}
+
+  - type: closing                         # 12 오늘부터 할 일 + 다음 주
+    title: "오늘부터,\n**할 일**을 한 줄로"
+    lines: ["할 일을 쉽게 시작하는 방법 한 줄.", "다음 주에 또 하나의 인사이트로 찾아올게요."]
+    photo: {src: assets/photos/gen/____.jpg, mode: duo, focus: [0.5, 0.5]}

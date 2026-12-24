@@ -1,0 +1,6 @@
+<h2>{{ s.title_html|safe }}</h2>{% if s.kicker %}<div class="kick">{{ s.kicker }}</div>{% endif %}
+{% if v == 'F02' %}<div class="hflow">{% for t in s.steps[:4] %}<div class="hs"><div class="n">{{ loop.index }}</div><div class="t">{{ t }}</div></div>{% endfor %}</div>
+{% elif v == 'F03' %}<div class="zz">{% for t in s.steps[:5] %}<div class="z"><b>STEP {{ '%02d' % loop.index }}</b>{{ t }}</div>{% endfor %}</div>
+{% elif v == 'F04' %}<div class="stairs">{% for t in s.steps[:4] %}<div class="st"><b>{{ loop.index }}</b><span>{{ t }}</span></div>{% endfor %}</div>
+{% elif v == 'F05' %}<div class="cards">{% for t in s.steps[:4] %}<div class="cd" {% if loop.last %}style="border-color:var(--hot)"{% endif %}>{{ t }}</div>{% if not loop.last %}<div class="ar">↓</div>{% endif %}{% endfor %}</div>
+{% else %}<div class="flow">{% for t in s.steps %}<div class="step"><div class="n">{{ loop.index }}</div><div class="t">{{ t }}</div></div>{% endfor %}</div>{% endif %}

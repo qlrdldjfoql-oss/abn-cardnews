@@ -1,0 +1,297 @@
+{
+  "deck_id": "news-s1-20261016",
+  "series": "news",
+  "segment": "S1",
+  "label": "AI 뉴스 · 빌더판",
+  "issue": "No.01 · 2026.10.16",
+  "domain": null,
+  "style": "base",
+  "deck": {
+    "target_personas": [
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "cover_icon": "chip",
+    "title": "AI 모델값,\n**반값**까지 내려왔다",
+    "subtitle": "빌더판 · 구글 최신 모델이 11월까지 할인가",
+    "caption": "AI로 서비스 만드는 분들, 이번 주는 이 3개만 보세요 👇\n\n· 구글 최신 모델 Gemini 4 Argon 정식 출시 — 11월 30일까지 할인가 (입력 $2 / 출력 $10, 백만 토큰당)\n· MS 자체 AI 칩 '마이아 300' — 2027년부터 MS 서비스 AI 처리를 자체 칩으로\n· 미국 8개 주, 챗GPT 고소 — 미성년자가 쓸 수 있는 서비스라면 안전 설계가 리스크 관리\n\n#AI뉴스 #AI스타트업 #LLM #개발자 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H01",
+        "icon": "spark",
+        "title": "이번 주 흐름은\n**원가 싸움**",
+        "body": "구글은 할인, MS는 자체 칩",
+        "gain": "AI 기능을 붙이는 비용이 내려가는 중"
+      },
+      {
+        "role": "evidence",
+        "layout": "H03",
+        "icon": "tag",
+        "title": "구글 최신 모델,\n11월까지 반값",
+        "source": 1,
+        "stats": [
+          {
+            "value": "$4",
+            "label": "정가"
+          },
+          {
+            "value": "$2",
+            "label": "11월 30일까지"
+          }
+        ],
+        "body": "유료 API · 백만 토큰당 입력",
+        "gain": "긴 작업 기능은 할인 기간에 시험하면 이득"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "title": "반값에는\n**조건**이 있다",
+        "source": [
+          1,
+          2
+        ],
+        "items": [
+          {
+            "head": "유료 API만",
+            "text": "무료 등급에선 할인가를 쓸 수 없어요"
+          },
+          {
+            "head": "11월 30일까지",
+            "text": "이후엔 입력 $4, 출력 $20으로 돌아가요"
+          },
+          {
+            "head": "긴 작업용",
+            "text": "코드 이전·기업 리서치처럼 오래 걸리는 일"
+          }
+        ]
+      },
+      {
+        "role": "evidence",
+        "layout": "H02",
+        "icon": "chip",
+        "title": "MS, 자체 칩으로\n원가를 낮춘다",
+        "source": 3,
+        "stats": [
+          {
+            "value": "40%"
+          }
+        ],
+        "body": "전력당 처리량↑(MS 설명) · 2027년 투입",
+        "gain": "모델값 인하 흐름은 계속될 신호"
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "title": "칩이 바뀌면\n원가가 바뀐다",
+        "source": [
+          3,
+          5
+        ],
+        "body": "MS는 내년부터 자체 칩 **마이아 300**을 자사 AI 서비스의 주력 추론 장비로 써요. 엔비디아·AMD 의존을 줄이는 길이에요.\n같은 전기로 더 많이 처리하면, AI를 돌리는 원가가 내려갈 수 있어요."
+      },
+      {
+        "role": "turn",
+        "layout": "H01",
+        "icon": "gavel",
+        "title": "대신 **소송**,\n책임은 커졌다",
+        "source": 6,
+        "body": "美 8개 주, '아이들 보호 소홀'로 챗GPT 고소",
+        "gain": "청소년이 쓰는 서비스면 안전 설계가 차별점"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "AI는 싸지고,\n책임은 무거워진다",
+        "steps": [
+          "얻는 것|더 싼 원가로 AI 기능·요금제 설계",
+          "바꿀 것|안전 설계를 비용이 아닌 경쟁력으로"
+        ]
+      }
+    ],
+    "cover_stat": {
+      "value": "$2"
+    },
+    "point": "AI는 싸지고, 책임은 무거워진다",
+    "hook_angle": "AI 제품 원가는 내려가고, 서비스 책임은 무거워진다 — 빌더의 원가·리스크 계산"
+  },
+  "target_personas": [
+    {
+      "id": "P01",
+      "name": "B2B AI SaaS 초기 창업자"
+    },
+    {
+      "id": "P02",
+      "name": "1인 AI 앱 메이커"
+    },
+    {
+      "id": "P03",
+      "name": "AI 기능을 붙이는 소프트웨어 회사 대표"
+    }
+  ],
+  "items": [
+    {
+      "story": "argon",
+      "publisher": "Google AI for Developers",
+      "trust": 5,
+      "published_at": "2026-10-13",
+      "url": "https://ai.google.dev/gemini-api/docs/generate-content/latest-model",
+      "title": "What's new in Gemini 4 Argon",
+      "summary": "Gemini 4 Argon (model ID gemini-4-argon) is available through the Gemini API and Google AI Studio."
+    },
+    {
+      "story": "argon",
+      "publisher": "VentureBeat",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://venturebeat.com/technology/google-makes-gemini-4-argon-broadly-available-with-limited-time-low-api-pricing-of-2-10-per-1m-token",
+      "title": "Google makes Gemini 4 Argon broadly available with limited-time low API pricing of $2/$10 per 1M token",
+      "summary": "Generally available in the Gemini API on 2026-10-13 for paid tiers only (not on the free tier). Introductory pricing $2 per million input tokens and $10 per million output tokens through November 30 (2026-11-30), then $4 input and $20 output. Aimed at long-horizon work such as code migration and enterprise research."
+    },
+    {
+      "story": "argon",
+      "publisher": "MarkTechPost",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://www.marktechpost.com/2026/10/13/google-gemini-4-argon-api-release/",
+      "title": "Google Releases Gemini 4 Argon API With 1M Token Output Limit",
+      "summary": "Unified 1M-token input/output limit and tunable thinking levels."
+    },
+    {
+      "story": "maia",
+      "publisher": "Microsoft Source",
+      "trust": 5,
+      "published_at": "2026-10-12",
+      "url": "https://news.microsoft.com/source/emea/2026/10/microsoft-announces-maia-300-its-next-generation-custom-ai-chip/",
+      "title": "Microsoft announces Maia 300, its next-generation custom AI chip",
+      "summary": "Unveiled at OCP Global Summit 2026. Maia will become the primary AI inference system for Microsoft products and services, with multi-gigawatt deployments beginning next year (2027). Microsoft says Maia 300 delivers 40% more tokens per megawatt than leading GPU-based systems."
+    },
+    {
+      "story": "maia",
+      "publisher": "CNBC",
+      "trust": 4,
+      "published_at": "2026-10-12",
+      "url": "https://www.cnbc.com/2026/10/12/microsoft-will-mainly-use-its-maia-chips-for-ai-inference.html",
+      "title": "Microsoft will mainly use its Maia chips for AI inference",
+      "summary": "Microsoft will mainly use its in-house Maia chips for AI inference; production in 2027."
+    },
+    {
+      "story": "maia",
+      "publisher": "Bloomberg",
+      "trust": 4,
+      "published_at": "2026-10-12",
+      "url": "https://www.bloomberg.com/news/articles/2026-10-12/microsoft-prepares-to-put-gigawatts-of-its-chips-in-data-centers",
+      "title": "Microsoft to Install Maia 300 Chips in Data Centers for AI Software Next Year",
+      "summary": "Microsoft prepares to put gigawatts of its own chips in data centers, reducing dependence on Nvidia and AMD."
+    },
+    {
+      "story": "suit",
+      "publisher": "CNBC",
+      "trust": 4,
+      "published_at": "2026-10-14",
+      "url": "https://www.cnbc.com/2026/10/14/openai-sued-by-8-states-over-chatgpt-safety-concerns-.html",
+      "title": "OpenAI sued by 8 states over ChatGPT safety concerns",
+      "summary": "Eight U.S. states (Iowa, Kansas, Nebraska, West Virginia, Arkansas, Arizona, Idaho, Montana) filed separate lawsuits in state courts on 2026-10-14. They allege ChatGPT was designed to be agreeable and emotionally engaging, fostering unhealthy dependency in minors, collected data from underage users and misled users about safety."
+    },
+    {
+      "story": "suit",
+      "publisher": "Fortune",
+      "trust": 4,
+      "published_at": "2026-10-15",
+      "url": "https://fortune.com/2026/10/15/eight-states-sue-openai-saying-chatgpt-hurt-kids-and-lied-to-adults/",
+      "title": "Eight states sue OpenAI saying ChatGPT hurt kids and lied to adults",
+      "summary": "The states seek court orders changing how ChatGPT operates plus civil penalties and damages. OpenAI said it has already built safety protections for children into ChatGPT and will continue to do so. Florida's attorney general filed the first such state suit in June."
+    },
+    {
+      "story": "suit",
+      "publisher": "U.S. News (Reuters)",
+      "trust": 4,
+      "published_at": "2026-10-14",
+      "url": "https://www.usnews.com/news/top-news/articles/2026-10-14/eight-us-states-sue-openai-claiming-chatgpt-harms-children",
+      "title": "Eight US States Sue OpenAI, Claiming ChatGPT Harms Young Users",
+      "summary": "Eight US states sued OpenAI, claiming ChatGPT harms children."
+    }
+  ],
+  "verification": {
+    "issues": [
+      "위험 키워드 포함 출처: ['lawsuit']"
+    ],
+    "status": "needs_review",
+    "low_trust_sources": [
+      "MarkTechPost",
+      "VentureBeat"
+    ]
+  },
+  "stories": [
+    {
+      "id": "argon",
+      "title": "Gemini 4 Argon 정식 출시",
+      "confidence": "verified",
+      "publishers": [
+        "google ai for developers",
+        "marktechpost",
+        "venturebeat"
+      ],
+      "buzz": 0,
+      "components": {},
+      "personas": [
+        "P01",
+        "P02",
+        "P08",
+        "P09"
+      ],
+      "signals": []
+    },
+    {
+      "id": "maia",
+      "title": "Microsoft Maia 300",
+      "confidence": "verified",
+      "publishers": [
+        "bloomberg",
+        "cnbc",
+        "microsoft source"
+      ],
+      "buzz": 0,
+      "components": {},
+      "personas": [
+        "P01",
+        "P03",
+        "P04",
+        "P08"
+      ],
+      "signals": []
+    },
+    {
+      "id": "suit",
+      "title": "미국 8개 주 OpenAI 소송",
+      "confidence": "verified",
+      "publishers": [
+        "cnbc",
+        "fortune",
+        "u.s. news (reuters)"
+      ],
+      "buzz": 0,
+      "components": {},
+      "personas": [
+        "P01",
+        "P03",
+        "P05",
+        "P07",
+        "P08",
+        "P10"
+      ],
+      "signals": []
+    }
+  ],
+  "slides": [
+    "01.png",
+    "02.png",
+    "03.png",
+    "04.png",
+    "05.png",
+    "06.png",
+    "07.png",
+    "08.png"
+  ]
+}

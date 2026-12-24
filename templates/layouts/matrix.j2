@@ -1,0 +1,5 @@
+<h2>{{ s.title_html|safe }}</h2>{% if s.kicker %}<div class="kick">{{ s.kicker }}</div>{% endif %}
+{% if v == 'M02' %}<div class="spec"><i style="left:{{ s.pct }}%"></i><span style="left:0">{{ s.left.word }}</span><span style="right:0">{{ s.right.word }}</span></div>{% if s.body_html %}<div class="body" style="margin-top:100px">{{ s.body_html|safe }}</div>{% endif %}
+{% elif v == 'M03' %}<div class="pyr">{% for it in s['items'][:5] %}<div style="width:{{ 30 + loop.index0 * (70 // (s['items']|length if s['items']|length>1 else 2)) }}%">{{ it.head or it.text }}</div>{% endfor %}</div>
+{% elif v == 'M04' %}<div class="pyr">{% for it in s['items'][:5] %}<div style="width:{{ 100 - loop.index0 * (65 // (s['items']|length if s['items']|length>1 else 2)) }}%">{{ it.head or it.text }}</div>{% endfor %}</div>
+{% else %}<div class="mx">{% for c in s.cells[:4] %}<div>{{ c }}</div>{% endfor %}<span class="ax" style="left:0;bottom:-46px">{{ s.axis_x }} →</span><span class="ax" style="left:-44px;top:0;writing-mode:vertical-rl">{{ s.axis_y }} →</span></div>{% endif %}

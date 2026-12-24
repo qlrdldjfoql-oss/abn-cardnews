@@ -1,0 +1,19 @@
+# 격주판 마지막 장 — A 슬로건 확정 + ABN 참여 안내(작은 글) 레이아웃 2안
+#   python report/build.py report/biweekly/cta_options.yaml   →  output/_report/cta_options/
+meta:
+  template: read
+  brand: ABN-i
+  title: Weekly AI Insight
+  issue: 2026. 10. 1 – 10. 16
+  tone_all: dark
+
+slides:
+# 1안 · 슬로건 바로 아래 짧은 선 + 안내 한 줄(가운데)
+- {type: cta, layout: center, layout2: bare, tone: red, tone_lock: true, no_hd: true, emblem: assets/brand/abni_emblem_black.png,
+   title: "손님이 AI에게 물을 때,\n**우리 가게**가 답이 되게.",
+   note: "ABN에 참여하면 더 많은 사업 지식과 업종별 노하우를 얻을 수 있어요."}
+
+# 2안 · 맨 아래 가로 줄 — 왼쪽 안내, 오른쪽 ABN 이름
+- {type: cta, layout: center, layout2: bare, tone: red, tone_lock: true, no_hd: true, emblem: assets/brand/abni_emblem_black.png,
+   title: "손님이 AI에게 물을 때,\n**우리 가게**가 답이 되게.",
+   note: "ABN에 참여하고 더 많은 사업 지식과 업종별 노하우를 얻어 가세요.", note_style: bar, bar_right: "AI Business Network"}

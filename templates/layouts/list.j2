@@ -1,0 +1,6 @@
+<h2>{{ s.title_html|safe }}</h2>{% if s.kicker %}<div class="kick">{{ s.kicker }}</div>{% endif %}
+{% if v == 'L02' %}<div class="lst">{% for it in s['items'][:5] %}<div class="chk"><i></i><div><div class="hd">{{ it.head or it.text }}</div>{% if it.head %}<div class="tx">{{ it.text }}</div>{% endif %}</div></div>{% endfor %}</div>
+{% elif v == 'L03' %}<div class="grid4">{% for it in s['items'][:4] %}<div class="card"><div class="no">{{ loop.index }}</div><div class="hd">{{ it.head or it.text }}</div>{% if it.head %}<div class="tx">{{ it.text }}</div>{% endif %}</div>{% endfor %}</div>
+{% elif v == 'L04' %}<div class="grid3">{% for it in s['items'][:3] %}<div class="card {{ 'on' if loop.index0 == s.focus }}"><div class="no">0{{ loop.index }}</div><div class="hd">{{ it.head or it.text }}</div>{% if it.head %}<div class="tx">{{ it.text }}</div>{% endif %}</div>{% endfor %}</div>
+{% elif v == 'L05' %}<div class="lst">{% for it in s['items'][:5] %}<div class="acc"><div class="hd">{{ it.head or it.text }}</div>{% if it.head %}<div class="tx">{{ it.text }}</div>{% endif %}</div>{% endfor %}</div>
+{% else %}<div class="lst">{% for it in s['items'][:5] %}<div class="li1"><div class="no">{{ loop.index }}</div><div><div class="hd">{{ it.head }}</div><div class="tx">{{ it.text }}</div></div></div>{% endfor %}</div>{% endif %}

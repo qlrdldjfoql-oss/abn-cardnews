@@ -1,0 +1,11 @@
+OpenAI 구형 모델이 10월 23일(금) API에서 꺼져요. 내 서비스, 아직 gpt-3.5-turbo 쓰고 있지 않나요? ⚠️
+
+· 10월 23일(금): gpt-3.5-turbo-0125, gpt-4-0613, o1, o3-mini, gpt-image-1 등 종료(권장 대체 gpt-5.6-sol)
+· 10월 31일(토) Evals 읽기 전용 → 11월 30일(월) Agent Builder·Evals 종료
+· 2027년 1월 14일(목): GPT-4o·4.1 계열 스냅샷 5개 종료, 권장 대체 gpt-6-luna(입력 100만 토큰당 $0.10)
+
+LangChain·LlamaIndex 기본값도 같이 확인하세요. 10월 23일 전에 개발 담당자에게 보내 주세요.
+
+출처: OpenAI·OpenAI Developer Community | Digital Applied·FourWeekMBA | OpenAI·TheRouter.ai
+
+#AI뉴스 #OpenAI #GPT #AI개발자 #ABNi

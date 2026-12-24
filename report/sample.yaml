@@ -1,0 +1,121 @@
+# 인사이트 리포트(16:9 PDF) 레이아웃 초안 — 본문은 임시(10월 AI 뉴스). 녹음 인사이트가 오면 이 파일만 바꿔 다시 빌드한다.
+#   python report/build.py report/sample.yaml   →  output/_report/sample/{report.pdf, pages/*.png, preview.png}
+# **굵게** = 레드 강조(장당 한 곳). 줄바꿈은 \n.
+meta:
+  brand: ABN-i
+  title: AI Insight Report
+  issue: "2026.10"
+  tagline: AI Business Network Insight
+  draft: true          # 초안 표시(오른쪽 위 DRAFT)
+
+slides:
+  - type: cover
+    kicker: "(AI 비즈니스) (10월호) (인사이트)"
+    title: "AI로 돈 버는 방식이\n**바뀌고** 있다"
+    subtitle: "2026년 10월, 사업하는 사람이 알아야 할 AI 변화 다섯 가지"
+    word: INSIGHT
+    photo: {src: assets/photos/gen/coins_calculator.jpg, mode: duo}
+
+  - type: contents
+    title: Contents
+    intro: "이번 달 AI 소식 중 '버는 방식'을 바꾸는 흐름만 골라, 다섯 장면으로 정리했어요."
+    items:
+      - {title: "모델 가격 전쟁", desc: "AI 원가가 내려가는 속도", page: "03"}
+      - {title: "메신저 속 에이전트", desc: "손님이 들어오는 입구의 이동", page: "06"}
+      - {title: "광고의 자동화", desc: "사진 한 장이 광고가 되는 구조", page: "09"}
+      - {title: "규칙과 책임", desc: "돈과 규칙이 함께 풀리는 정책", page: "11"}
+      - {title: "다음 분기 체크리스트", desc: "이번 달 바로 할 일", page: "14"}
+
+  - type: section
+    num: "01"
+    word: Price
+    title: "모델 가격 전쟁"
+    desc: "같은 일을 시키는 데 드는 돈이 빠르게 줄고 있어요. 원가표를 다시 계산할 때예요."
+
+  - type: statement
+    text: "AI는 더 싸지고,\n손님과의 거리는\n더 가까워졌다."
+    note: "이번 리포트의 한 문장"
+
+  - type: numbers
+    title: "숫자로 본 10월"
+    stats:
+      - {value: "50", unit: "%", label: "구글 최신 모델\n11월까지 할인"}
+      - {value: "$1,000", unit: "", label: "앤트로픽\n스타트업 API 크레딧"}
+      - {value: "1000", unit: "만", label: "카카오 연말\nAI 이용자 목표"}
+      - {value: "2000", unit: "만", label: "네이버 AI 광고\nIPTV 가구"}
+      - {value: "3", unit: "배", label: "피지컬 AI\n예산안 증가"}
+
+  - type: milestones
+    title: "10월을 바꾼\n세 장면"
+    desc: "한 달 사이 원가·입구·광고 세 곳에서 동시에 변화가 시작됐어요."
+    blocks:
+      - {date: "10.06", head: "원가", text: "앤트로픽, 스타트업에 Team 1년 무료와 API 크레딧"}
+      - {date: "10.13", head: "입구", text: "카카오, 파트너 AI 에이전트를 카카오톡에 연결"}
+      - {date: "10.28", head: "광고", text: "메타, 기존 광고에 상품 둘러보기 기본 적용"}
+
+  - type: split
+    tags: ["(Agent)", "(Messenger)", "(Commerce)"]
+    title: "메신저가\n가게의 입구가 된다"
+    body:
+      - "손님은 이제 검색창보다 대화창에서 먼저 물어봐요. 카카오는 카톡 대화에서 바로 주문하는 흐름을 준비하고 있어요."
+      - "사장님에게는 새 주문 통로가, 만드는 사람에게는 새 판로가 열려요. 먼저 들어갈 자리를 확인해 두면 좋아요."
+    word: AGENT
+    photo: {src: assets/photos/gen/phone_order.jpg, mode: duo}
+
+  - type: timeline
+    title: "실행 타임라인"
+    desc: "AI 도입은 한 번에 크게보다, 작게 시작해 숫자로 확인하고 넓히는 쪽이 실패가 적어요."
+    note: "보통 첫 성과 확인까지 **4~6주**"
+    steps:
+      - {head: "현황 점검", time: "1주"}
+      - {head: "작게 시험", time: "2~3주"}
+      - {head: "숫자로 확인", time: "1주"}
+      - {head: "넓히기", time: "2개월차부터"}
+
+  - type: values
+    label: "[핵심 인사이트]"
+    title: "이번 달\n세 가지 결론"
+    items:
+      - "원가는 계속 내려간다 — 가격표를 다시 쓴다"
+      - "입구는 대화로 옮겨 간다 — 메신저 자리를 잡는다"
+      - "기본값을 먼저 아는 쪽이 이긴다"
+    photo: {src: assets/photos/gen/hands_handshake.jpg, mode: bw, focus: [0.5, 0.5]}
+
+  - type: tricolor
+    panels:
+      - {word: MODEL, lines: ["가격  11월까지 할인", "원가  자체 칩 경쟁", "책임  소송 늘어남"], photo: {src: assets/photos/gen/chip_macro.jpg, mode: bw}}
+      - {word: AGENT, lines: ["입구  카톡 대화창", "판로  파트너 연결", "공개  내년 상반기"], photo: {src: assets/photos/gen/phone_order_2.jpg, mode: duo}}
+      - {word: ADS, lines: ["제작  사진 → 영상", "지면  TV·생활 화면", "운영  자동이 기본"]}
+
+  - type: compare
+    title: "손님이 가게를 찾는 길"
+    left: {label: BEFORE, head: "검색해서 찾는 손님", rows: ["검색어 상위 노출 경쟁", "상세페이지로 설득", "전화·DM으로 문의", "광고는 사람이 세팅"]}
+    right: {label: AFTER, head: "AI에게 묻는 손님", rows: ["AI 답변 속 추천 경쟁", "정리된 정보로 선택", "대화창에서 바로 주문", "광고는 AI가 기본 운영"]}
+
+  - type: quote
+    text: "AI 기본값을\n먼저 아는 쪽이\n이긴다."
+    by: "ABN-i 인사이트 노트 · 2026년 10월"
+
+  - type: chart
+    label: "네이버 쇼핑 AI 에이전트"
+    value: "4"
+    unit: "배"
+    body: "에이전트로 산 금액이 출시 초기보다 4배로 늘었어요. 손님이 AI에게 '골라 줘'라고 맡기기 시작했다는 신호예요."
+    bars:
+      - {label: "출시 초기", value: 1}
+      - {label: "최근", value: 4, focus: true}
+    unit_note: "출시 초기 = 1 기준"
+
+  - type: takeaways
+    title: "다음 분기\n체크리스트"
+    focus: 1
+    cards:
+      - {head: "원가표 다시 계산", text: "모델 가격이 바뀐 만큼 AI 기능 마진을 다시 본다"}
+      - {head: "메신저 입구 점검", text: "카톡 채널·톡 주문에 들어갈 자리를 확인한다"}
+      - {head: "광고 기본값 확인", text: "자동 적용되는 AI 광고 설정을 미리 끄고 켠다"}
+      - {head: "납품 기준 업데이트", text: "AI 생성물 표시·데이터 규정을 계약서에 넣는다"}
+
+  - type: closing
+    title: "다음 리포트에서\n만나요"
+    lines: ["11월호 · 2026.11", "AI Business Network Insight", "당신이 한 말이, 당신에게 돌아옵니다."]
+    word: NEXT ISSUE

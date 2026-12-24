@@ -1,0 +1,99 @@
+# PART 1 뼈대(9장) — report/new_week.py 가 호 폴더에 news.yaml 로 복사한다. 채운 예: report/biweekly/2026-10-news.yaml
+# 쓰는 법: report/WEEKLY.md 9장. 핵심만:
+#   한 호 = 주제 하나(한 달에 4가지, 그때그때 맞게). 그 주에 나온 뉴스에 묶이지 않는다 — 주제에 맞는 최근 뉴스·화제를 근거로 쓴다.
+#   뉴스를 나열하지 않는다. 주제 안에서 "앞으로 바뀔 것" 3~4가지로 묶고, 쪽마다
+#   제목 = 변화(주장) → 근거 = 뉴스 한두 줄 → 그래서 = 내 가게·내 광고에 뜻하는 것.
+#   말하듯이 쓴다. 뉴스가 나온 날짜는 쓰지 않고, 앞으로 시행·출시되는 날짜만 쓴다.
+#   숫자·이름은 매체 2곳 이상(또는 공식 발표)에서 확인한 것만. 계산은 여기 주석에 남긴다.
+#   실행(방법) 쪽은 넣지 않는다.
+#   장 종류는 지난 호 틀을 따라 하지 말고 내용에 맞게 바꾼다(막대 chart · 표 table · 날짜 list · 흐름 funnel · 세 칸 steps) — WEEKLY.md 9장 6번, 예: report/weekly/2026-10-23/news.yaml
+# 자료: (new_week.py 가 최근 4주 issues/*.json 목록을 아래에 적는다)
+# 강조: __굵게__ · **레드(장당 한 곳)** · 줄바꿈 \n · 아이콘은 카드·핵심 항목에만(단색)
+slides:
+- type: part
+  label: PART 1 · ○○○○                      # 이번 호 주제
+  title: "○○○○,\n결국 ○ 가지가 바뀐다"
+  sub: "요즘 나온 AI 소식을\n사장님 입장에서 정리했어요."
+  keywords:                                  # 변화 3~4개: 머리말(짧은 주장) + 한 줄 설명, 첫째만 focus
+  - {icon: chat, head: ○○○○, text: ○○○○, focus: true}
+  - {icon: robot, head: ○○○○, text: ○○○○}
+  - {icon: megaphone, head: ○○○○, text: ○○○○}
+  - {icon: shield, head: ○○○○, text: ○○○○}
+
+- type: statement                            # 이번 주를 한 문장으로(가운데 정렬, 레드는 한 곳)
+  text: "○○은 **○○**,\n○○은 ○○."
+  sub: "앞으로 ○○, 이 흐름에 먼저 올라타는 가게가\n__○○○○__ 거예요."
+
+# --- 변화 ①~④ — 변화마다 1~2장. 내용에 맞는 장 종류를 고른다:
+#   compare(지금까지/앞으로) · split(사진 + 할 일 두 묶음) · checklist(카드 4장, 근거 3 + 그래서 1)
+#   numbers(숫자 3칸, 하나 focus) · point(글 + 큰 숫자 카드)
+- type: compare
+  title: "○○○○\n○○○○"
+  body: "○○○○ 일이 시작됐어요."
+  left: {label: 지금까지, rows: ["○○○○", "○○○○", "○○○○"]}
+  right: {label: 앞으로, rows: ["○○○○", "○○○○", "○○○○"]}
+
+- type: split
+  title: "○○○○\n○○○○"
+  photo: {src: assets/photos/gen/shop_tablet.jpg, mode: duo, focus: [0.45, 0.5]}   # 지난 판과 겹치지 않는 사진으로
+  groups:
+  - {label: ○○○○, focus: true, items: ["○○○○", "○○○○", "○○○○"]}
+  - {label: 사장님이 할 일, items: ["○○○○", "○○○○", "○○○○"]}
+  go: ○○○○
+
+- type: checklist
+  title: "○○○○\n○○○○"
+  desc: "○○○○\n__○○○○__\n○○○○."
+  focus: 0
+  cards:
+  - {icon: chat, tag: "○○ · ○월 ○일부터", head: ○○○○, text: "○○○○\n__○○○○__ ○○."}
+  - {icon: megaphone, tag: "○○ · ○○", head: ○○○○, text: "○○○○\n○○○○."}
+  - {icon: robot, tag: "○○ · ○○", head: ○○○○, text: "○○○○\n○○○○."}
+  - {icon: store, tag: "○○ · ○○", head: ○○○○, text: "○○○○\n○○○○."}
+
+- type: numbers
+  layout: compact
+  title: "○○○○\n○○○○"
+  body: "○○○○.\n○○○○ __○○○○__ ○○."
+  stats:
+  - {value: "○○", unit: 원, label: "○○○○", focus: true}
+  - {value: "○○", unit: 원, label: "○○○○"}
+  - {value: "○○", unit: 원, label: "○○○○"}
+
+- type: point
+  title: "○○○○\n**○○○○** ○○○○"
+  body:
+  - "○○○○\n○○○○\n○○○○."
+  - "○○○○\n__○○○○__\n○○○○."
+  stat: {value: "○○", unit: 초, label: "○○○○\n○○○○"}
+  go: ○○○○
+
+- type: checklist
+  title: "○○○○\n○○○○"
+  desc: "○○○○\n__○○○○__ ○○."
+  focus: 3
+  cards:
+  - {icon: ban, tag: "○○ · ○○", head: ○○○○, text: "○○○○\n○○○○."}
+  - {icon: tag, tag: "○○ · ○○", head: ○○○○, text: "○○○○\n__○○○○__ ○○."}
+  - {icon: spark, tag: "○○ · ○○", head: ○○○○, text: "○○○○\n__○○○○__ ○○."}
+  - {icon: user, tag: 그래서, head: ○○○○, text: "○○○○\n○○○○."}
+
+# --- 화제 3건(X·스레드·레딧·깃허브·해외 언론) — 끝줄은 '남는 건 ○○예요'처럼 사장님에게 뜻하는 것
+- type: trio
+  title: "○○○○\n**○○**○○○○"
+  cards:
+  - icon: search
+    tag: ○○에서 화제
+    head: "○○○○,\n○○○○"
+    text: "○○○○\n○○○○."
+    mean: "○○○○.\n남는 건 __○○__예요."
+  - icon: doc
+    tag: ○○에서 화제
+    head: "○○○○,\n○○○○"
+    text: "○○○○\n○○○○."
+    mean: "○○○○.\n남는 건 __○○__예요."
+  - icon: robot
+    tag: ○○ 보도
+    head: "○○○○\n○○○○"
+    text: "○○○○\n○○○○."
+    mean: "○○○○.\n남는 건 __○○__예요."

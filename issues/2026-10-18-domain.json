@@ -1,0 +1,183 @@
+{
+  "series": "domain",
+  "date": "2026-10-18",
+  "domain": "소매·커머스",
+  "research_note": "WebSearch 교차검증(2026-10-16). 업종 일반 지식(업무 흐름·영향 정도)은 편집부 판단이며 수치를 쓰지 않음.",
+  "stories": [
+    {
+      "id": "tryon",
+      "title": "ChatGPT 가상 착용·즐겨찾기"
+    },
+    {
+      "id": "meta",
+      "title": "Meta 대화 속 결제 테스트"
+    }
+  ],
+  "sources": [
+    {
+      "story": "tryon",
+      "publisher": "Android Authority",
+      "trust": 3,
+      "published_at": "2026-10-01",
+      "url": "https://www.androidauthority.com/chatgpt-virtual-try-on-shopping-feature-3718219/",
+      "title": "ChatGPT adds virtual try-ons for clothes and accessories",
+      "summary": "A Try On button appears on clothing and accessory listings in ChatGPT shopping results; users upload a selfie or full-body photo to see the item on them. OpenAI says it does not guarantee fit or size."
+    },
+    {
+      "story": "tryon",
+      "publisher": "TechBriefly",
+      "trust": 2,
+      "published_at": "2026-10-02",
+      "url": "https://techbriefly.com/2026/10/02/openai-chatgpt-virtual-try-on-favorites-shopping/",
+      "title": "OpenAI launches virtual try-on and Favorites for ChatGPT shopping",
+      "summary": "Launched 2026-10-01. Favorites lets users save products to a Library in the app, shown alongside try-on images."
+    },
+    {
+      "story": "tryon",
+      "publisher": "Adgully",
+      "trust": 3,
+      "published_at": "2026-10-01",
+      "url": "https://www.adgully.com/post/21646/openai-launches-ai-virtual-try-on-and-favorites-library-in-chatgpt-shopping-push",
+      "title": "OpenAI launches AI virtual try-on and 'Favorites' library in ChatGPT shopping push",
+      "summary": "Virtual try-on and Favorites library added to ChatGPT shopping."
+    },
+    {
+      "story": "meta",
+      "publisher": "Social Media Today",
+      "trust": 3,
+      "published_at": "2026-10-06",
+      "url": "https://www.socialmediatoday.com/news/meta-introduces-new-ai-powered-tools-at-ad-week-2026/832288/",
+      "title": "Meta introduces new AI-powered tools at Advertising Week",
+      "summary": "Announced at Advertising Week New York on 2026-10-06: Meta is testing direct purchases in Messenger with Shopify products through Meta Business Agent, and offers generative tools that turn product images into video."
+    },
+    {
+      "story": "meta",
+      "publisher": "Common Thread Co.",
+      "trust": 2,
+      "published_at": "2026-10-07",
+      "url": "https://commonthreadco.com/blogs/coachs-corner/meta-launches-generative-video-ads-and-in-conversation-checkout-at-advertising-week-ny-what-ecommerce-brands-must-do-now",
+      "title": "Meta Launches Generative Video Ads and In-Conversation Checkout at Advertising Week NY",
+      "summary": "In-conversation checkout and generative video ads; most features in testing or limited rollout."
+    }
+  ],
+  "deck": {
+    "hook_angle": "손님이 AI에게 묻는 시대 — 내 가게가 AI에게 읽히는 법",
+    "title": "손님은 이제\n**AI**에게 물어본다",
+    "subtitle": "온라인 가게가 알아야 할 AI 쇼핑의 변화",
+    "caption": "손님이 검색창 대신 AI에게 \"이거 추천해 줘\"라고 묻기 시작했어요 🛍\n\n챗GPT는 쇼핑 결과에서 '입어보기'(10월 1일), 메타는 메신저 대화 속 결제 테스트(10월 6일)를 시작했어요.\n\nAI가 고르는 가게가 되려면? 사진보다 '글'이 중요해요.\n상품 정보 정리할 때 꺼내 보세요. 저장해 두세요!\n\n#AI활용 #이커머스 #스마트스토어 #사장님AI #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H04",
+        "title": "쇼핑이 이렇게\n바뀌고 있어요",
+        "source": [
+          0,
+          3
+        ],
+        "steps": [
+          "AI에게 묻고",
+          "사진으로 입어보고",
+          "대화 안에서 산다"
+        ],
+        "icons": [
+          "chat",
+          "shirt",
+          "card"
+        ],
+        "body": "챗GPT·메타가 이번 달 시작",
+        "gain": "손님이 고르는 과정에 AI가 끼어든다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H01",
+        "icon": "shirt",
+        "title": "챗GPT 쇼핑에\n**입어보기** 버튼",
+        "source": 0,
+        "body": "옷·잡화 상품에 버튼 · 10월 1일 시작",
+        "gain": "옷·잡화는 AI가 입혀보고 고르는 시대"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "title": "입어보기,\n이렇게 **작동**한다",
+        "source": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "head": "사진 한 장",
+            "text": "셀카·전신 사진으로 착용 모습을 보여줘요"
+          },
+          {
+            "head": "즐겨찾기",
+            "text": "고른 상품을 앱 보관함에 모아 둬요"
+          },
+          {
+            "head": "한계",
+            "text": "핏·사이즈는 보장하지 않는다고 밝혔어요"
+          }
+        ]
+      },
+      {
+        "role": "evidence",
+        "layout": "G05",
+        "title": "메타는 메신저 안에서\n바로 **결제** 테스트",
+        "source": 3,
+        "nodes": [
+          "손님",
+          "메신저",
+          "가게"
+        ],
+        "icons": [
+          "user",
+          "chat",
+          "store"
+        ],
+        "steps": [],
+        "focus": 1,
+        "body": "쇼피파이 상품부터 시험 중",
+        "gain": "상담하던 대화창에서 바로 판다"
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "title": "사진 한 장이\n**영상 광고**로",
+        "source": [
+          3,
+          4
+        ],
+        "body": "메타는 상품 사진을 영상으로 바꿔 주는 생성 도구도 함께 내놨어요. 대화 속 결제와 함께 애드버타이징 위크(10월 6일)에서 발표됐어요.\n대부분은 아직 테스트나 일부 공개 단계예요."
+      },
+      {
+        "role": "turn",
+        "layout": "H01",
+        "icon": "search",
+        "title": "그런데 AI는 **사진**보다\n글을 읽어요",
+        "bullets": [
+          "사이즈",
+          "소재",
+          "용도",
+          "추천 대상"
+        ],
+        "gain": "글로 적힌 정보가 AI 비교의 재료가 된다"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "AI가 고르는 가게는\n정보가 정리된 가게",
+        "steps": [
+          "얻는 것|AI 추천·입어보기라는 새 판매 통로",
+          "바꿀 것|상세페이지를 사이즈·소재·용도 글로"
+        ]
+      }
+    ],
+    "target_personas": [
+      "P04",
+      "P06",
+      "P09"
+    ],
+    "cover_icon": "bag",
+    "point": "AI가 고르는 가게는 정보가 정리된 가게"
+  }
+}

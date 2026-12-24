@@ -1,0 +1,24 @@
+# ABN-i 표지 — 검정 · 가운데 정렬 레이아웃 5종.
+#   python report/build.py report/abn_cover_layouts.yaml   →  output/_report/abn_cover_layouts/pages/01~05.png
+#   L1 stack(작은 묶음) · L2 frame(가는 테두리) · L3 giant(꽉 찬 워드마크) · L4 slogan(슬로건 주인공) · L5 symbol(레드 점 심볼)
+# 고른 layout 을 report/abn_cover.yaml 에 넣으면 확정본이 바뀐다. 레드는 ‘i’ 한 곳(L5 는 점 심볼 한 곳).
+meta:
+  template: read
+  brand: ABN-i
+  title: Weekly AI Insight
+  issue: "2026. 10. 12 – 10. 18"
+
+slides:
+  - &brand
+    type: brand
+    layout: stack
+    tone: dark
+    series: "Weekly AI Insight"
+    issue: "2026. 10. 12 – 10. 18"
+    tagline: "당신이 한 말이,\n당신에게 돌아옵니다."
+    word: "ABN-**i**"
+    full: "AI Business Network Insight"
+  - {<<: *brand, layout: frame}
+  - {<<: *brand, layout: giant}
+  - {<<: *brand, layout: slogan}
+  - {<<: *brand, layout: symbol}

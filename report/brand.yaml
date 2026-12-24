@@ -1,0 +1,8 @@
+# 브랜드 컬러 가이드 한 장 — config.yaml brand.colors 를 그대로 그린다.
+#   python report/build.py report/brand.yaml   →  output/_report/brand/
+meta:
+  brand: ABN-i
+  title: Brand Colors
+  issue: "2026"
+slides:
+  - type: palette

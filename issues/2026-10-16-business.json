@@ -1,0 +1,190 @@
+{
+  "series": "business",
+  "date": "2026-10-16",
+  "research_note": "WebSearch 교차검증(2026-10-16). 단일 출처 수치(토크나이저 30%, 측정 파트너 수 등)는 제외.",
+  "stories": [
+    {
+      "id": "haiku",
+      "title": "Claude Haiku 5.5 가격 인하"
+    },
+    {
+      "id": "ads",
+      "title": "ChatGPT 이미지 생성 광고 테스트"
+    }
+  ],
+  "sources": [
+    {
+      "story": "haiku",
+      "publisher": "VentureBeat",
+      "trust": 3,
+      "published_at": "2026-10-07",
+      "url": "https://venturebeat.com/technology/anthropic-launches-claude-haiku-5-5-with-90-api-price-reduction-matching-gpt-6-luna",
+      "title": "Anthropic launches Claude Haiku 5.5 with 90% API price reduction, matching GPT-6 Luna",
+      "summary": "Claude Haiku 5.5 launched 2026-10-07: $0.10 per million input tokens and $0.50 per million output tokens for prompts up to 100,000 tokens (10만); $0.50 input and $2.50 output above that. Haiku 4.5 was $1 input and $5 output. Anthropic estimates workloads cost roughly 75% less than on Haiku 4.5; list price about 90% lower for short prompts."
+    },
+    {
+      "story": "haiku",
+      "publisher": "Artificial Analysis",
+      "trust": 3,
+      "published_at": "2026-10-07",
+      "url": "https://artificialanalysis.ai/articles/claude-haiku-5-5",
+      "title": "Anthropic has released Claude Haiku 5.5",
+      "summary": "Pricing rises 5x above the 100K-token threshold, which matters for long-context workloads."
+    },
+    {
+      "story": "haiku",
+      "publisher": "Unite.AI",
+      "trust": 3,
+      "published_at": "2026-10-07",
+      "url": "https://www.unite.ai/anthropic-releases-claude-haiku-5-5-cutting-small-model-api-prices/",
+      "title": "Anthropic Releases Claude Haiku 5.5, Cutting Small-Model API Prices",
+      "summary": "Anthropic released Claude Haiku 5.5, cutting small-model API prices to $0.10 input / $0.50 output per million tokens."
+    },
+    {
+      "story": "ads",
+      "publisher": "Search Engine Journal",
+      "trust": 3,
+      "published_at": "2026-10-05",
+      "url": "https://www.searchenginejournal.com/openai-chatgpt-image-generation-visual-ads-test/591981/",
+      "title": "OpenAI To Test Visual Ads In ChatGPT Image Generation",
+      "summary": "OpenAI announced on 2026-10-05 it will test a visual ad format inside ChatGPT image generation, starting later in October in the US with a small group of advertisers. Ads are labeled and kept visually separate from the generated image; OpenAI says advertising won't influence ChatGPT's answers."
+    },
+    {
+      "story": "ads",
+      "publisher": "The Decoder",
+      "trust": 3,
+      "published_at": "2026-10-05",
+      "url": "https://the-decoder.com/chatgpts-new-ad-format-fills-the-image-generation-loading-screen-with-product-carousels/",
+      "title": "ChatGPT's new ad format fills the image generation loading screen with product carousels",
+      "summary": "Display ads show products in use as a carousel or row of product images in the image-generation experience."
+    },
+    {
+      "story": "ads",
+      "publisher": "Yahoo Tech",
+      "trust": 3,
+      "published_at": "2026-10-06",
+      "url": "https://tech.yahoo.com/ai/chatgpt/articles/chatgpt-image-generation-getting-ads-063500945.html",
+      "title": "ChatGPT image generation is getting ads, but OpenAI isn't saying where they'll be from",
+      "summary": "Targeting, pricing and exact placement for the new format have not been shared."
+    }
+  ],
+  "deck": {
+    "hook_angle": "AI 원가 하락과 AI 광고 — 작은 회사가 챙길 계산법",
+    "title": "'AI 붙이면 손해'\n이번 달 **계산**이 바뀌었다",
+    "subtitle": "AI 원가는 내려가고, AI 안에 광고판이 생긴다",
+    "caption": "\"AI 기능 붙이면 비용 때문에 손해\" — 이번 달부터 계산이 달라졌어요 👇\n\n💸 같은 일을 시키는 값이 10분의 1 (앤트로픽 Haiku 5.5, 10월 7일)\n📉 실제 쓰는 비용은 약 75% 절감 (앤트로픽 추산)\n⚠️ 단, 10만 토큰 넘는 긴 요청은 단가 5배\n📢 챗GPT 이미지 생성 화면에 광고 테스트 (10월, 미국)\n\n우리 회사 AI 원가 다시 계산할 때 꺼내 보세요. 저장해 두세요!\n\n#AI비즈니스 #AI창업 #비즈니스모델 #스타트업 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H01",
+        "icon": "coins",
+        "title": "AI 회사의 돈 버는 방식이\n**바뀐다**",
+        "body": "가격은 낮추고, 광고는 붙이고",
+        "gain": "쓰는 쪽은 원가↓, 파는 쪽은 광고 자리↑"
+      },
+      {
+        "role": "evidence",
+        "layout": "H03",
+        "title": "같은 일,\n값은 10분의 1",
+        "source": 0,
+        "stats": [
+          {
+            "value": "$1",
+            "label": "이전 모델"
+          },
+          {
+            "value": "$0.10",
+            "label": "새 모델"
+          }
+        ],
+        "body": "앤트로픽 소형 AI · 백만 토큰당 입력",
+        "gain": "AI 기능 붙인 서비스의 마진 계산이 달라진다"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "title": "10분의 1,\n**자세히** 보면",
+        "source": [
+          0,
+          2
+        ],
+        "items": [
+          {
+            "head": "출력 가격도",
+            "text": "$5 → $0.50, 백만 토큰당"
+          },
+          {
+            "head": "실제 비용",
+            "text": "앤트로픽 추산, 약 75% 절감"
+          },
+          {
+            "head": "경쟁 구도",
+            "text": "GPT-6 Luna와 같은 가격대"
+          }
+        ]
+      },
+      {
+        "role": "turn",
+        "layout": "H02",
+        "icon": "doc",
+        "title": "단, 길게 쓰면\n단가 5배",
+        "source": 1,
+        "stats": [
+          {
+            "value": "×5"
+          }
+        ],
+        "body": "10만 토큰 넘는 요청부터",
+        "gain": "짧게 나눠 쓰는 설계가 곧 원가 절감"
+      },
+      {
+        "role": "evidence",
+        "layout": "G05",
+        "title": "챗GPT 안에\n**광고판**이 생긴다",
+        "source": 3,
+        "nodes": [
+          "광고주",
+          "챗GPT",
+          "사용자"
+        ],
+        "icons": [
+          "megaphone",
+          "chat",
+          "user"
+        ],
+        "steps": [],
+        "focus": 1,
+        "body": "이미지 생성 화면 광고 테스트 · 10월 미국",
+        "gain": "AI 안이 새 광고 채널이 된다"
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "title": "광고는\n이렇게 붙는다",
+        "source": [
+          3,
+          4,
+          5
+        ],
+        "body": "광고는 상품 이미지 묶음으로 보이고, **광고 표시**를 달아 생성 이미지와 분리돼요.\n오픈AI는 광고가 답변에 영향을 주지 않는다고 밝혔어요. 타깃팅·가격은 아직 비공개예요."
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "싸게 쓰게 하고,\n광고로 번다",
+        "steps": [
+          "얻는 것|더 싼 AI 원가, 새 광고 채널",
+          "바꿀 것|AI 기능의 가격·마진 다시 계산"
+        ]
+      }
+    ],
+    "target_personas": [
+      "P01",
+      "P02",
+      "P09",
+      "P04"
+    ],
+    "cover_icon": "coins",
+    "point": "싸게 쓰게 하고, 광고로 번다"
+  }
+}

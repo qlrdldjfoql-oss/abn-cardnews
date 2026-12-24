@@ -1,0 +1,189 @@
+{
+  "series": "news",
+  "segment": "S1",
+  "date": "2026-10-22",
+  "research_note": "WebSearch 교차검증(2026-10-16). 각 소식은 서로 다른 매체 2곳 이상에서 확인. 요약은 검색 결과 기준이며 원문 페이지는 이 환경에서 열 수 없었음. 발행일보다 앞서 미리 만든 덱 — 발행 전 최신 상황 재확인 필요.",
+  "stories": [
+    {
+      "id": "moduai",
+      "title": "전 국민 무료 '모두의 AI' 10월 베타"
+    },
+    {
+      "id": "credits",
+      "title": "Claude Max·Team 월 API 크레딧"
+    }
+  ],
+  "sources": [
+    {
+      "story": "moduai",
+      "publisher": "SBS Biz",
+      "trust": 4,
+      "published_at": "2026-10-01",
+      "url": "https://biz.sbs.co.kr/article/20000337690",
+      "title": "SKT·카카오·KT, 10월 전국민 무료 '모두의 AI' 첫선",
+      "summary": "SKT·카카오·KT 3개 컨소시엄이 10월 중 클로즈드 베타와 기본 챗봇을 열고 12월 정식 서비스. 기본 기능은 무료, 기업이 자체 개발한 고도화 기능에는 자체 수익모델을 붙일 수 있음. 연말 월간 활성 사용자 500만 명 목표."
+    },
+    {
+      "story": "moduai",
+      "publisher": "디일렉",
+      "trust": 3,
+      "published_at": "2026-10-02",
+      "url": "https://www.thelec.kr/news/articleView.html?idxno=63203",
+      "title": "‘모두의 AI’ 10월 대전...SKT는 \"전화\"·카카오 \"카톡\"·KT '개방형'",
+      "summary": "SKT는 앱·웹 외에 전화와 문자로도 이용, 카카오는 카카오톡 대화창에서 처리, KT는 '이음' 프로젝트로 10여 개 특화 서비스를 연결하는 개방형."
+    },
+    {
+      "story": "moduai",
+      "publisher": "EBN",
+      "trust": 3,
+      "published_at": "2026-10-02",
+      "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1723096",
+      "title": "[현장] 3사 3색 '모두의 AI', 10월 베타 서비스…AI가 검색부터 결제까지",
+      "summary": "정부 사업 기간은 2030년까지. 지원 종료 뒤 무료 유지 여부는 불투명하다는 지적."
+    },
+    {
+      "story": "credits",
+      "publisher": "SSD Nodes",
+      "trust": 2,
+      "published_at": "2026-10-08",
+      "url": "https://www.ssdnodes.com/learn/claude-max-team-monthly-api-credits",
+      "title": "Claude Max and Team monthly API credits",
+      "summary": "From 2026-10-07 Claude Max and Team plans include monthly API credits: Max 5x $100, Max 20x $200; Team $20 per Standard seat and $100 per Premium seat, pooled and capped at $500 a month. Free, Pro and Enterprise plans do not qualify."
+    },
+    {
+      "story": "credits",
+      "publisher": "XenoSpectrum",
+      "trust": 2,
+      "published_at": "2026-10-08",
+      "url": "https://xenospectrum.com/en/claude-max-team-monthly-api-credits/",
+      "title": "Claude Max and Team Now Include Monthly API Credits, Up to $200 for Max Subscribers",
+      "summary": "Credits cover the Claude API, Agent SDK, claude -p and Claude Managed Agents; interactive Claude Code sessions are excluded. Unused balance does not roll over to the next month. Claim by linking a Claude Console organization; no payment method needed."
+    },
+    {
+      "story": "credits",
+      "publisher": "AI Catchup",
+      "trust": 2,
+      "published_at": "2026-10-08",
+      "url": "https://aicatchup.com/news/claude-max-team-free-monthly-api-credits",
+      "title": "Free Claude API Credits on Max and Team Plans: How to Claim Up to $500 a Month",
+      "summary": "Team plans can get up to $500 a month in pooled API credits."
+    }
+  ],
+  "deck": {
+    "hook_angle": "기본 AI는 공짜가 되는 중 — 빌더는 특화 기능에서 돈을 번다",
+    "title": "기본 AI는\n**공짜**가 된다",
+    "subtitle": "빌더판 · 무료 '모두의 AI', 연말 이용자 500만 목표",
+    "cover_stat": {
+      "value": "500만"
+    },
+    "caption": "AI 서비스 만드는 분들, '공짜 AI'가 늘어나는 흐름을 계산에 넣으세요 🧮\n\n· SKT·카카오·KT '모두의 AI': 10월 베타 → 12월 정식, 기본 기능 무료, 연말 이용자 500만 목표. 고도화 기능엔 수익모델 허용\n· 앤트로픽: Max·Team 구독에 매달 API 크레딧 포함 (Max $100·$200, Team 최대 $500). 이월 안 됨\n\n범용 기능 말고 '특화'에서 가격을 매기세요.\n\n#AI창업 #모두의AI #AI서비스 #바이브코딩 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H01",
+        "icon": "spark",
+        "title": "공짜 AI가\n**늘어나는** 중",
+        "body": "정부 무료 AI · 구독에 API 크레딧",
+        "gain": "기본 기능만으론 돈 받기 어려워진다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H04",
+        "source": [
+          0,
+          1
+        ],
+        "title": "모두의 AI,\n세 갈래로 나온다",
+        "steps": [
+          "SKT 전화·문자",
+          "카카오 카톡",
+          "KT 개방형"
+        ],
+        "icons": [
+          "user",
+          "chat",
+          "robot"
+        ],
+        "body": "10월 베타 · 12월 정식 서비스",
+        "gain": "카톡·전화 속 무료 AI가 경쟁자가 된다"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "source": [
+          0,
+          1
+        ],
+        "title": "무료지만,\n**수익 모델**은 열려 있다",
+        "items": [
+          {
+            "head": "기본 기능",
+            "text": "누구나 무료로 써요"
+          },
+          {
+            "head": "고도화 기능",
+            "text": "기업이 자체 수익 모델을 붙일 수 있어요"
+          },
+          {
+            "head": "KT '이음'",
+            "text": "10여 개 특화 서비스를 연결해요"
+          }
+        ]
+      },
+      {
+        "role": "evidence",
+        "layout": "H02",
+        "icon": "coins",
+        "source": [
+          3,
+          5
+        ],
+        "stats": [
+          {
+            "value": "$500"
+          }
+        ],
+        "title": "앤트로픽 Team,\n매달 API 크레딧",
+        "body": "Max는 $100·$200 · 구독에 포함",
+        "gain": "앱 시험 비용을 구독료로 덮는다"
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "source": [
+          3,
+          4
+        ],
+        "title": "크레딧,\n어디에 쓰나",
+        "body": "API·Agent SDK·Managed Agents처럼 **직접 만든 앱·에이전트** 실행에 써요. 대화형 Claude Code 사용은 빠져요.\n남은 크레딧은 다음 달로 넘어가지 않고, Free·Pro·Enterprise는 대상이 아니에요."
+      },
+      {
+        "role": "turn",
+        "layout": "H01",
+        "icon": "tag",
+        "source": [
+          0
+        ],
+        "title": "그래서 **차별점**은\n특화 기능에서",
+        "body": "모두의 AI도 고도화 기능엔 유료 허용",
+        "gain": "범용 대신 업종·업무 특화로 간다"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "기본은 공짜,\n돈은 특화에서 번다",
+        "steps": [
+          "얻는 것|구독 크레딧으로 낮아진 시험 비용",
+          "바꿀 것|범용 대신 업무 특화로 가격 매기기"
+        ]
+      }
+    ],
+    "target_personas": [
+      "P02",
+      "P01",
+      "P03"
+    ],
+    "cover_icon": "spark",
+    "point": "기본은 공짜, 돈은 특화에서 번다"
+  }
+}

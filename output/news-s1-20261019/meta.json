@@ -1,0 +1,336 @@
+{
+  "deck_id": "news-s1-20261019",
+  "series": "news",
+  "segment": "S1",
+  "label": "AI 뉴스 · 빌더판",
+  "issue": "No.04 · 2026.10.19",
+  "domain": null,
+  "style": "duo",
+  "deck": {
+    "hook_angle": "OpenAI 종료 일정 세 번(10/23·11/30·1/14) — 코드 속 모델 ID를 찾고 대체 모델로 원가를 다시 계산",
+    "point": "모델 ID부터 찾고, 갈아탈 곳을 정한다",
+    "target_personas": [
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "title": "내 앱의 GPT,\n**이번 주** 꺼진다",
+    "subtitle": "빌더판 · OpenAI 구형 모델 API 10월 23일 종료",
+    "cover_stat": {
+      "value": "10.23"
+    },
+    "cover": "C15",
+    "caption": "OpenAI 구형 모델이 10월 23일(금) API에서 꺼져요. 내 서비스, 아직 gpt-3.5-turbo 쓰고 있지 않나요? ⚠️\n\n· 10월 23일(금): gpt-3.5-turbo-0125, gpt-4-0613, o1, o3-mini, gpt-image-1 등 종료(권장 대체 gpt-5.6-sol)\n· 10월 31일(토) Evals 읽기 전용 → 11월 30일(월) Agent Builder·Evals 종료\n· 2027년 1월 14일(목): GPT-4o·4.1 계열 스냅샷 5개 종료, 권장 대체 gpt-6-luna(입력 100만 토큰당 $0.10)\n\nLangChain·LlamaIndex 기본값도 같이 확인하세요. 10월 23일 전에 개발 담당자에게 보내 주세요.\n\n#AI뉴스 #OpenAI #GPT #AI개발자 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "G01",
+        "source": [
+          1,
+          3,
+          6
+        ],
+        "title": "OpenAI 종료,\n**세 번** 온다",
+        "items": [
+          {
+            "head": "10.23",
+            "text": "구형 모델 종료"
+          },
+          {
+            "head": "10.31",
+            "text": "Evals 읽기 전용"
+          },
+          {
+            "head": "11.30",
+            "text": "Agent Builder 종료"
+          },
+          {
+            "head": "1.14",
+            "text": "내년 GPT-4o 등"
+          }
+        ],
+        "focus": 0,
+        "gain": "금요일이 첫 마감이다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H02",
+        "icon": "doc",
+        "source": [
+          2
+        ],
+        "stats": [
+          {
+            "value": "29개"
+          }
+        ],
+        "title": "이번 주 꺼지는\n**모델 ID**",
+        "body": "스냅샷·별칭 포함 · Towards AI 집계",
+        "gain": "코드에 박힌 ID부터 찾는다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H05",
+        "source": [
+          0,
+          1,
+          3
+        ],
+        "title": "날짜마다\n**고칠 곳**이 다르다",
+        "left": {
+          "label": "2027년 1월 14일",
+          "desc": "GPT-4o·4.1 일부|파인튜닝 모델"
+        },
+        "right": {
+          "label": "10월 23일",
+          "desc": "gpt-3.5-turbo, gpt-4|o1, o3-mini 등"
+        },
+        "gain": "이번 주엔 10월분부터 본다"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "source": [
+          2
+        ],
+        "title": "기본값이\n**함정**일 수 있다",
+        "items": [
+          {
+            "head": "LangChain",
+            "text": "model 없이 부르면 gpt-3.5-turbo"
+          },
+          {
+            "head": "LlamaIndex",
+            "text": "Settings.llm 없으면 OpenAI() 기본값"
+          },
+          {
+            "head": "instruct",
+            "text": "3.5-turbo-instruct는 9월 28일 이미 종료"
+          }
+        ],
+        "focus": 0
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "source": [
+          6,
+          7
+        ],
+        "title": "노코드 도구도\n같이 **멈춘다**",
+        "body": "노코드 **Agent Builder**는 11월 30일 종료돼요. ChatKit은 그대로 남아요.\nEvals는 10월 31일부터 읽기 전용이 되고, 11월 30일엔 대시보드와 API도 꺼져요."
+      },
+      {
+        "role": "turn",
+        "layout": "H11",
+        "source": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "title": "갈아탈 곳,\n**권장 모델**은",
+        "items": [
+          {
+            "head": "10월분",
+            "text": "gpt-5.6-sol"
+          },
+          {
+            "head": "1월분",
+            "text": "gpt-6-luna"
+          },
+          {
+            "head": "luna 요금",
+            "text": "100만 토큰당 입력 $0.10·출력 $0.50"
+          }
+        ],
+        "focus": 1,
+        "gain": "갈아타는 김에 원가표를 다시 쓴다"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "모델 ID부터 찾고, 갈아탈 곳을 정한다",
+        "steps": [
+          "얻는 것|장애 없이 넘기는 종료 주간",
+          "바꿀 것|코드 속 모델 ID와 기본값 점검"
+        ]
+      }
+    ],
+    "photos": {
+      "1": "assets/photos/gen/laptop_code.jpg",
+      "4": "assets/photos/gen/calendar_desk.jpg",
+      "6": "assets/photos/gen/agency_desk.jpg"
+    }
+  },
+  "target_personas": [
+    {
+      "id": "P01",
+      "name": "B2B AI SaaS 초기 창업자"
+    },
+    {
+      "id": "P02",
+      "name": "1인 AI 앱 메이커"
+    },
+    {
+      "id": "P03",
+      "name": "AI 기능을 붙이는 소프트웨어 회사 대표"
+    }
+  ],
+  "items": [
+    {
+      "story": "oct23",
+      "publisher": "OpenAI (Deprecations)",
+      "trust": 5,
+      "published_at": "2026-04-22",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "title": "Deprecations",
+      "summary": "2026-04-22 공지: gpt-4o-2024-05-13, o1(o1-2024-12-17), o1-pro, o3-mini(o3-mini-2025-01-31)를 2026-10-23 종료. 권장 대체는 gpt-5.6-sol."
+    },
+    {
+      "story": "oct23",
+      "publisher": "OpenAI Developer Community",
+      "trust": 5,
+      "published_at": "2026-04-22",
+      "url": "https://community.openai.com/t/deprecation-notice-upcoming-model-shutdowns-in-2026/1379553",
+      "title": "Deprecation notice: upcoming model shutdowns in 2026",
+      "summary": "이메일 공지 원문: 2026-10-23 종료 대상 gpt-3.5-turbo-0125, gpt-4-0613, gpt-4-1106-preview, gpt-4-turbo, gpt-4.1-nano, gpt-4o-2024-05-13, gpt-image-1, o1-2024-12-17, o1-pro-2025-03-19, o3-mini-2025-01-31, o4-mini-2025-04-16.",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    },
+    {
+      "story": "oct23",
+      "publisher": "Towards AI",
+      "trust": 3,
+      "published_at": "2026-10-07",
+      "url": "https://pub.towardsai.net/langchain-and-llamaindex-still-default-to-gpt-3-5-turbo-openai-turns-it-off-in-16-days-e28456aa7892",
+      "title": "LangChain and LlamaIndex still default to gpt-3.5-turbo — OpenAI turns it off in 16 days",
+      "summary": "10월 23일 종료 대상 모델 ID·스냅샷 29개. LangChain ChatOpenAI()를 model 없이 호출하면 gpt-3.5-turbo를 보내고, LlamaIndex도 Settings.llm을 지정하지 않으면 OpenAI() 기본값을 씀. gpt-3.5-turbo-instruct는 2026-09-28 이미 종료.",
+      "notes": "게재일 미확인 — 제목의 '16일 뒤' 기준으로 적음"
+    },
+    {
+      "story": "gpt4o",
+      "publisher": "Digital Applied",
+      "trust": 3,
+      "published_at": "2026-10-14",
+      "url": "https://www.digitalapplied.com/blog/gpt-4o-gpt-4-1-api-shutdown-january-2027",
+      "title": "GPT-4o and GPT-4.1 Leave OpenAI's API on January 14, 2027",
+      "summary": "OpenAI가 2026-10-14 개발자들에게 일부 GPT-4o·GPT-4o mini·GPT-4.1·GPT-4.1 mini 스냅샷 5개를 2027-01-14 API에서 내린다고 통지. 권장 대체는 gpt-6-luna. 파인튜닝 버전도 2027-01-14 함께 중단.",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    },
+    {
+      "story": "gpt4o",
+      "publisher": "FourWeekMBA",
+      "trust": 3,
+      "published_at": "2026-10-14",
+      "url": "https://fourweekmba.com/ai-openai-retires-gpt-4o-and-gpt-41-points-to-010-luna/",
+      "title": "OpenAI Retires GPT-4o and GPT-4.1, Points to $0.10 Luna",
+      "summary": "GPT-4o·GPT-4.1 API 종료, 대체로 입력 100만 토큰당 0.10달러($0.10)인 gpt-6-luna 권장.",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    },
+    {
+      "story": "gpt4o",
+      "publisher": "Apidog",
+      "trust": 3,
+      "published_at": "2026-09-22",
+      "url": "https://apidog.com/kr/blog/what-is-gpt-6-luna",
+      "title": "GPT-6 루나란? 모델 ID, 0.10/0.50달러 가격, 1M 토큰 컨텍스트 창",
+      "summary": "gpt-6-luna 가격 100만 토큰당 입력 0.10달러·출력 0.50달러, 컨텍스트 100만 토큰(9월 22일 발표).",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    },
+    {
+      "story": "agentbuilder",
+      "publisher": "OpenAI (Deprecations)",
+      "trust": 5,
+      "published_at": "2026-06-03",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "title": "Deprecations — Agent Builder·Evals",
+      "summary": "Agent Builder는 2026-06-03 공지, 2026-11-30 종료(ChatKit은 유지). 기존 Evals는 2026-10-31 읽기 전용, 2026-11-30 대시보드·API 종료. 코드 워크플로는 Agents SDK, 자연어 용도는 ChatGPT Workspace Agents로 이전 권고."
+    },
+    {
+      "story": "agentbuilder",
+      "publisher": "TheRouter.ai",
+      "trust": 3,
+      "published_at": "2026-06-03",
+      "url": "https://therouter.ai/news/openai-evals-agent-builder-prompts-deprecation-november-2026/",
+      "title": "OpenAI Evals Platform, Agent Builder, and Reusable Prompts Deprecated: November 2026 Shutdown",
+      "summary": "Evals·Agent Builder·재사용 프롬프트가 2026년 11월 종료.",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    }
+  ],
+  "verification": {
+    "issues": [],
+    "status": "needs_review",
+    "low_trust_sources": [
+      "Apidog",
+      "Digital Applied",
+      "FourWeekMBA",
+      "TheRouter.ai",
+      "Towards AI"
+    ]
+  },
+  "stories": [
+    {
+      "id": "oct23",
+      "title": "OpenAI API 구형 모델 10월 23일 종료",
+      "confidence": "verified",
+      "publishers": [
+        "openai (deprecations)",
+        "openai developer community",
+        "towards ai"
+      ],
+      "buzz": 0,
+      "components": {},
+      "personas": [
+        "P01",
+        "P06"
+      ],
+      "signals": []
+    },
+    {
+      "id": "gpt4o",
+      "title": "GPT-4o·GPT-4.1 일부 스냅샷 API 2027년 1월 14일 종료 통보",
+      "confidence": "verified",
+      "publishers": [
+        "apidog",
+        "digital applied",
+        "fourweekmba"
+      ],
+      "buzz": 0,
+      "components": {},
+      "personas": [
+        "P01",
+        "P02",
+        "P08"
+      ],
+      "signals": []
+    },
+    {
+      "id": "agentbuilder",
+      "title": "OpenAI Agent Builder·Evals 11월 30일 종료",
+      "confidence": "verified",
+      "publishers": [
+        "openai (deprecations)",
+        "therouter.ai"
+      ],
+      "buzz": 0,
+      "components": {},
+      "personas": [
+        "P01",
+        "P02",
+        "P03",
+        "P08"
+      ],
+      "signals": []
+    }
+  ],
+  "slides": [
+    "01.png",
+    "02.png",
+    "03.png",
+    "04.png",
+    "05.png",
+    "06.png",
+    "07.png",
+    "08.png"
+  ]
+}

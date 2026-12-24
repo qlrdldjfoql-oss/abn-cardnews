@@ -1,0 +1,29 @@
+# ABN-i 로고 표지(E3: 크게 잘린 로고, 반투명) — 타이틀 레이아웃 3종.
+#   python report/build.py report/abn_cover_bleed.yaml   →  output/_report/abn_cover_bleed/pages/01~03.png
+#   T1 bleed_a(에디토리얼: 시리즈 머리말 · 큰 워드마크 · 아래 날짜) · T2 bleed_b(Weekly AI Insight 가 주인공) · T3 bleed_c(한글 제목 + 정보 줄)
+# Week 42 = ISO 주차(2026. 10. 12 월 – 10. 18 일).
+meta:
+  template: read
+  brand: ABN-i
+  title: Weekly AI Insight
+  issue: "2026. 10. 12 – 10. 18"
+
+slides:
+  - &brand
+    type: brand
+    layout: bleed_a
+    tone: dark
+    emblem: assets/brand/abni_emblem.png
+    word: "ABN-i"
+    full: "AI Business Network Insight"
+    series: "Weekly AI Insight"
+    issue: "2026. 10. 12 – 10. 18"
+    week: "Week 42 · 10월 셋째 주"
+    title_en: "Weekly\nAI Insight"
+    title_ko: "이번 주의\nAI 인사이트"
+    facts:
+      - {label: "발행", value: "2026. 10. 17"}
+      - {label: "기간", value: "2026. 10. 12 – 10. 18"}
+      - {label: "주차", value: "Week 42"}
+  - {<<: *brand, layout: bleed_b}
+  - {<<: *brand, layout: bleed_c}

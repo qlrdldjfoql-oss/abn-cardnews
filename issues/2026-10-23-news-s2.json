@@ -1,0 +1,235 @@
+{
+  "series": "news",
+  "segment": "S2",
+  "date": "2026-10-23",
+  "stories": [
+    {
+      "id": "ktsajang",
+      "title": "KT 사장이지 AI면접 출시·마케팅 AI '소마AI' 11월 말 출시"
+    },
+    {
+      "id": "gmarket",
+      "title": "G마켓 셀러 컨퍼런스 — 판매관리 AI 에이전트 도입 추진"
+    },
+    {
+      "id": "ggai",
+      "title": "경기도 소상공인 AI 비서(24시간 상담)"
+    }
+  ],
+  "sources": [
+    {
+      "story": "ktsajang",
+      "publisher": "머니투데이",
+      "trust": 4,
+      "published_at": "2026-10-02",
+      "url": "https://www.mt.co.kr/tech/2026/10/02/2026100208491547014",
+      "title": "KT '사장이지' 확대…소상공인 AI면접·마케팅 지원 나선다",
+      "summary": "KT가 소상공인 통합 플랫폼 '사장이지'에 'AI면접' 서비스 출시. 11월 말 AI 마케팅 서비스 '소마AI' 출시 예정. 체험단 10월 2일~20일 모집, 선정된 점주는 10월 26일부터 3주 동안 체험."
+    },
+    {
+      "story": "ktsajang",
+      "publisher": "파이낸셜뉴스",
+      "trust": 4,
+      "published_at": "2026-10-02",
+      "url": "https://www.fnnews.com/news/202610020931026941",
+      "title": "KT, 소상공인 마케팅에 AI 붙인다…'사장이지'를 AX플랫폼으로",
+      "summary": "소마AI는 매장 데이터와 주변 상권 정보를 분석해 필요한 마케팅을 제안하고, 홍보 콘텐츠 제작·실행·성과 분석까지 한 서비스에서 지원. 앞으로 'AI 마케팅 매니저'로 고도화."
+    },
+    {
+      "story": "ktsajang",
+      "publisher": "ZDNet Korea",
+      "trust": 3,
+      "published_at": "2026-10-02",
+      "url": "https://zdnet.co.kr/view/?no=20261002122401",
+      "title": "KT '사장이지', AI가 직원 면접하고 매장 마케팅 돕는다",
+      "summary": "AI면접 출시, 소마AI 11월 말 출시."
+    },
+    {
+      "story": "gmarket",
+      "publisher": "뉴스핌",
+      "trust": 3,
+      "published_at": "2026-10-15",
+      "url": "https://www.newspim.com/news/view/20261015000077",
+      "title": "G마켓, 내년 셀러 지원 확대…핫딜 개편·AI 관리 도입",
+      "summary": "G마켓이 10월 13~14일 '2026 셀러 컨퍼런스' 개최, 판매자 약 1,000명 참석. 내년부터 판매자 관리 사이트에 AI 에이전트를 도입해 판매 업무 지원. 가격 경쟁력 있는 상품을 홈 메인 화면에 일정 시간 노출하는 신규 딜 코너, 판매자 참여 절차 간소화. 구체적인 시행 시기와 적용 범위는 밝히지 않음."
+    },
+    {
+      "story": "gmarket",
+      "publisher": "뉴스1",
+      "trust": 4,
+      "published_at": "2026-10-15",
+      "url": "https://www.news1.kr/industry/distribution/6320629",
+      "title": "G마켓, 66만 셀러 지원 강화…AI 판매관리·신규 딜 도입",
+      "summary": "G마켓 판매자 66만 명 지원 강화, AI 기반 판매관리와 신규 딜 도입.",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    },
+    {
+      "story": "gmarket",
+      "publisher": "소비자가 만드는 신문",
+      "trust": 3,
+      "published_at": "2026-10-15",
+      "url": "https://www.consumernews.co.kr/news/articleView.html?idxno=765961",
+      "title": "G마켓, 쇼핑·판매관리에 AI 에이전트 도입 추진…66만 셀러 지원 확대",
+      "summary": "쇼핑과 판매관리에 AI 에이전트 도입 추진, 66만 셀러 지원 확대.",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    },
+    {
+      "story": "ggai",
+      "publisher": "머니투데이",
+      "trust": 4,
+      "published_at": "2026-10-13",
+      "url": "https://www.mt.co.kr/policy/2026/10/13/2026101316493253355",
+      "title": "\"사장님, 야간·주말 상담도 OK\"…경상원 '소상공인 AI 비서' 운영",
+      "summary": "경기도시장상권진흥원이 이달부터 24시간 AI 챗봇 '경기도 소상공인 AI 비서' 운영(13일 발표). 야간·주말에도 지원 정보 확인 가능."
+    },
+    {
+      "story": "ggai",
+      "publisher": "메트로신문",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://www.metroseoul.co.kr/article/20261013500529",
+      "title": "경기도시장상권진흥원, 소상공인 AI 비서 운영",
+      "summary": "미리 짜 둔 시나리오가 아니라 일상 언어로 묻는 질문에 답하는 AI 상담. 기존 유선상담·실시간 채팅상담에 24시간 AI 상담을 더함."
+    }
+  ],
+  "deck": {
+    "hook_angle": "면접·홍보·판매관리·지원사업 상담 — 반복 업무를 AI가 나눠 맡는 도구가 10월에 잇따라 나왔다",
+    "point": "반복 일을 덜어 손님에게 쓴다",
+    "target_personas": [
+      "P04",
+      "P07",
+      "P05"
+    ],
+    "title": "면접·홍보·판매관리,\n**AI 직원**이 온다",
+    "subtitle": "사장님판 · KT 마케팅 AI '소마AI' 11월 말 출시",
+    "cover_stat": {
+      "value": "11월 말"
+    },
+    "cover": "C15",
+    "style": "duo",
+    "caption": "직원 면접, 가게 홍보, 상품 관리… 이제 AI 직원이 나눠 맡아요 🧑‍💼\n\n· KT '사장이지': AI면접 출시, 마케팅 AI '소마AI' 11월 말 출시 예정\n· G마켓: 셀러 66만 명 대상, 판매자 관리에 AI 에이전트 도입 추진(시기 미공개)\n· 경기도 경상원: 24시간 소상공인 AI 비서로 지원사업 상담\n\n반복 업무부터 AI에 넘기고, 사람 손은 손님에게 쓰세요. 체험해 본 사장님, 후기 댓글 부탁드려요.\n\n#AI뉴스 #소상공인 #자영업자 #스마트스토어 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H01",
+        "icon": "store",
+        "source": [
+          0,
+          3,
+          6
+        ],
+        "title": "반복 업무부터\n**AI**가 나눠 맡는다",
+        "body": "KT·G마켓·경기도, 10월 잇따라 발표",
+        "gain": "사람 손은 손님 응대에 쓴다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H04",
+        "source": [
+          0,
+          1
+        ],
+        "title": "KT 소마AI,\n분석부터 **홍보**까지",
+        "steps": [
+          "상권 분석",
+          "마케팅 제안",
+          "콘텐츠 제작"
+        ],
+        "icons": [
+          "search",
+          "spark",
+          "megaphone"
+        ],
+        "body": "11월 말 출시 예정 · 성과 분석까지 한 곳에서",
+        "gain": "이번 달 홍보 일정을 미리 적어 둔다"
+      },
+      {
+        "role": "evidence",
+        "layout": "G01",
+        "source": [
+          0,
+          2
+        ],
+        "title": "KT 사장이지,\n**차례로** 열린다",
+        "items": [
+          {
+            "head": "10월",
+            "text": "AI면접 출시"
+          },
+          {
+            "head": "10.26",
+            "text": "소마AI 체험단 3주(모집 마감)"
+          },
+          {
+            "head": "11월 말",
+            "text": "소마AI 정식 출시"
+          }
+        ],
+        "focus": 2,
+        "gain": "체험단 후기부터 챙겨 본다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H02",
+        "source": [
+          3,
+          4,
+          5
+        ],
+        "stats": [
+          {
+            "value": "66만"
+          }
+        ],
+        "title": "G마켓도\n**AI 판매관리** 추진",
+        "body": "셀러 66만 명 대상 · 시기·범위 미공개",
+        "gain": "발표 나면 판매자 센터에서 확인한다"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "source": [
+          3
+        ],
+        "title": "G마켓,\n**셀러 지원**도 바꾼다",
+        "items": [
+          {
+            "head": "AI 비서",
+            "text": "판매자 관리에 도입 추진"
+          },
+          {
+            "head": "딜 코너",
+            "text": "홈 메인에 일정 시간 노출"
+          },
+          {
+            "head": "참여",
+            "text": "참여 절차 간소화 예정"
+          }
+        ],
+        "focus": 1
+      },
+      {
+        "role": "turn",
+        "layout": "H01",
+        "icon": "chat",
+        "source": [
+          6,
+          7
+        ],
+        "title": "경기도라면,\n밤에도 **지원사업** 상담",
+        "body": "경기도 소상공인 AI 비서 · 24시간",
+        "gain": "장사 끝난 밤에 물어본다"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "반복 일을 덜어 손님에게 쓴다",
+        "steps": [
+          "얻는 것|면접·홍보·판매관리에 쓰던 시간",
+          "바꿀 것|소마AI에 맡길 홍보 한 건 고르기"
+        ]
+      }
+    ]
+  },
+  "research_note": "WebSearch 교차검증(2026-10-17). 각 소식은 서로 다른 매체 2곳 이상에서 확인(공식 발표 포함). 요약은 검색 결과 기준이며 원문 페이지는 이 환경에서 열 수 없었음. 발행일보다 앞서 미리 만든 덱 — 발행 전 최신 상황 재확인 필요."
+}

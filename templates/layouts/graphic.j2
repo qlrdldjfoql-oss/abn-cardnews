@@ -1,0 +1,34 @@
+{% set its = s['items'] %}{% set fo = s.focus %}
+{% import 'icons.j2' as ic %}{% if v not in ('G03', 'G05') %}<h2>{{ s.title_html|safe }}</h2>{% if s.kicker %}<div class="kick l" style="text-align:center">[{{ s.kicker }}]</div>{% endif %}{% endif %}
+{% if v == 'G01' %}{% set n = its|length if its|length else 1 %}
+<div class="ruler">{% for it in its[:5] %}{% set x = (loop.index0 + 0.5) * 100 / n %}
+  <i class="tk {{ 'on' if loop.index0 == fo }}" style="left:{{ x }}%"></i>
+  <div class="rk {{ 'up' if loop.index0 % 2 == 0 else 'dn' }} {{ 'on' if loop.index0 == fo }}" style="left:{{ x }}%"><b>{{ it.head }}</b><p>{{ it.text }}</p></div>{% endfor %}
+</div>{% if s.body_html %}<div class="body" style="margin-top:10px">{{ s.body_html|safe }}</div>{% endif %}
+{% if s.gain %}<div class="hgain"><span>→</span><em>{{ s.gain }}</em></div>{% endif %}
+{% elif v == 'G02' %}<table class="sheet">{% for it in its[:5] %}<tr class="{{ 'on' if loop.index0 == fo }}"><th>{{ it.head }}</th><td>{{ it.text }}</td></tr>{% endfor %}</table>
+{% if s.body_html %}<div class="body" style="margin-top:50px">{{ s.body_html|safe }}</div>{% endif %}
+{% elif v == 'G03' %}{% set x = s.stats[0] if s.stats else {'value':'','label':''} %}
+<div class="cnt"><div class="stat" style="font-size:200px">{{ x.value }}</div><div><h2 class="l" style="font-size:54px">{{ s.title_html|safe }}</h2><div class="slab" style="text-align:left;color:var(--sub);font-size:30px">{{ x.label }}</div></div></div>
+<div class="chips g">{% for b in s.bullets %}<span>{{ b }}</span>{% endfor %}</div>
+{% if s.body_html %}<div class="body" style="margin-top:48px">{{ s.body_html|safe }}</div>{% endif %}
+{% elif v == 'G04' %}{% set a = s.stats[0] if s.stats|length > 0 else {'value':'','label':''} %}{% set b = s.stats[1] if s.stats|length > 1 else {'value':'','label':''} %}
+<div class="pd">
+  <div class="pr"><div class="pl">BEFORE · {{ a.label }}</div><div class="pv old">{{ a.value }}</div><div class="pb"><div style="width:100%"></div></div></div>
+  <div class="pa">↓</div>
+  <div class="pr"><div class="pl red">AFTER · {{ b.label }}</div><div class="pv">{{ b.value }}</div><div class="pb on"><div style="width:{{ [s.pct, 2]|max }}%"></div></div></div>
+</div>{% if s.body_html %}<div class="body" style="margin-top:44px">{{ s.body_html|safe }}</div>{% endif %}
+{% elif v == 'G05' %}{% set nd = s.nodes_raw %}{% set f = fo if fo is not none else (nd|length // 2) %}
+<div class="hero"><div class="hh">{{ s.title_html|safe }}</div>
+<div class="mf">{% for t in nd[:4] %}<div class="mn {{ 'on' if loop.index0 == f }}">{% if s.icons and s.icons|length > loop.index0 %}<div class="mi">{{ ic.icon(s.icons[loop.index0], 84) }}</div>{% endif %}<span>{{ t }}</span></div>{% if not loop.last %}<div class="ma">{% if s.steps|length > loop.index0 and s.steps[loop.index0] %}<span>{{ s.steps[loop.index0] }}</span>{% endif %}<i></i></div>{% endif %}{% endfor %}</div>
+{% if s.body %}<div class="hbody">{{ s.body_html|safe }}</div>{% endif %}{% if s.gain %}<div class="hgain"><span>→</span><em>{{ s.gain }}</em></div>{% endif %}</div>
+{% elif v == 'G06' %}{% set n = its[:4]|length %}
+<div class="sw" style="grid-template-columns:130px repeat({{ n if n else 1 }},1fr)">
+  <div class="ln">{{ s.left.label or '손님' }}</div>{% for it in its[:4] %}<div class="c1">{{ it.head }}</div>{% endfor %}
+  <div></div>{% for it in its[:4] %}<div class="cv"><i></i></div>{% endfor %}
+  <div class="ln red">{{ s.right.label or 'AI' }}</div>{% for it in its[:4] %}<div class="c2 {{ 'on' if loop.index0 == fo }}">{{ it.text }}</div>{% endfor %}
+</div>{% if s.body_html %}<div class="body" style="margin-top:50px">{{ s.body_html|safe }}</div>{% endif %}
+{% elif v == 'G07' %}<div class="dm"><div class="dh"><span>업무</span><span>AI 영향</span></div>{% for it in its[:5] %}{% set lv = it.level or 1 %}
+<div class="dr"><div><div class="hd">{{ it.head }}</div><div class="tx">{{ it.text }}</div></div><div class="dots">{% for k in range(3) %}<i class="{{ ('f r' if lv == 3 else 'f') if k < lv else '' }}"></i>{% endfor %}</div></div>{% endfor %}</div>
+{% if s.body_html %}<div class="body" style="margin-top:36px;font-size:32px">{{ s.body_html|safe }}</div>{% endif %}
+{% endif %}

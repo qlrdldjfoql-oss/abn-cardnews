@@ -1,0 +1,19 @@
+# Weekly AI Insight 표지(2026. 10. 17 – 10. 23) — 확정 디자인 그대로, topic·issue 만 바꾼다.
+meta:
+  template: read
+  brand: ABN-i
+  title: Weekly AI Insight
+  issue: "2026. 10. 17 – 10. 23"
+
+slides:
+  - type: brand
+    layout: bleed_b
+    fx: scan
+    tone: dark
+    emblem: assets/brand/abni_emblem.png
+    word: "ABN-i"
+    full: "AI Business Network Insight"
+    series: "Weekly AI Insight"
+    title_en: "Weekly\nAI Insight"
+    topic: "AI 값 전쟁, __골라 쓰는 **사장님**이 이득 본다__"   # __굵게__ · **레드**
+    issue: "2026. 10. 17 – 10. 23"

@@ -1,0 +1,456 @@
+<title>ABN-i Weekly AI Insight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{% if public %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">{% else %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">{% endif %}
+<style>
+/* Layout: 휴대폰 먼저 — 이번 호 표지·차례가 한 줄로 내려오고, 아래로 달마다 지난 호. 보기는 휴대폰에선 쪽을 세로로 이어 스크롤,
+   쪽을 누르면 가로로 돌려 화면 가득(회전 잠금이어도), 넓은 화면에선 한 쪽씩 넘김. PDF 와 같은 브랜드 면(검정 · 레드 한 곳) 한 가지 테마. */
+:root{
+  --bg:#000000; --panel:#131313; --line:#2E2E2E; --fg:#FFFFFF; --sub2:#D9D9D9; --sub:#8C8C8C; --red:#E70101;
+  --display:"Inter","Pretendard","Noto Sans KR",system-ui,sans-serif;
+  --body:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --w:1180px; --tap:48px;
+  color-scheme:dark;
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--w);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 48px;display:flex;flex-direction:column;gap:40px}
+
+.top{display:flex;flex-direction:column;gap:6px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:baseline;gap:10px}
+.mark b{font:700 19px/1 var(--display);letter-spacing:-.01em}
+.mark span{font:600 19px/1 var(--display);letter-spacing:-.02em;color:var(--sub2)}
+.cadence{margin:0;font-size:13px;color:var(--sub)}
+.cadence em{font-style:normal;color:var(--fg);font-weight:500}
+
+/* 썸네일 — 이번 호는 크게, 지난 호는 격자. 주제는 표지에 이미 있으니 글은 주차와 PDF 버튼만 */
+.month{display:flex;flex-direction:column;gap:12px}
+.month h2{margin:0;font:700 14px/1 var(--body);color:var(--sub)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+.tile{min-width:0;display:flex;flex-direction:column;gap:8px}
+.tile.feat{grid-column:1/-1}
+.thumb{display:block;position:relative;width:100%;border-radius:10px;overflow:hidden;background:var(--panel);aspect-ratio:16/9}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}   /* 검정 표지가 검정 바탕에 묻히지 않게 가는 테두리 */
+.thumb:active img{transform:scale(.985)}
+.thumb .now{position:absolute;left:10px;top:10px;padding:6px 9px;border-radius:999px;background:var(--red);font:700 12px/1 var(--body)}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.cap b{min-width:0;font:600 13px/1.2 var(--display);color:var(--sub2);font-variant-numeric:tabular-nums}
+.cap b i{font-style:normal;font-weight:500;color:var(--sub)}
+.pdf{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:56px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font:700 12px/1 var(--display);letter-spacing:.02em}
+.pdf:active{background:var(--panel)}
+.pdf[aria-busy="true"]{opacity:.6;cursor:progress}
+.tile.feat .cap b{font-size:15px}
+.tile.feat .pdf{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:0 18px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:15px;white-space:nowrap;transition:background .2s,border-color .2s,transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn[aria-busy="true"]{opacity:.6;cursor:progress}
+.foot{margin:0;font-size:12px;color:var(--sub)}
+
+/* 쪽 보기 — 위 막대는 늘 보이고, 휴대폰은 세로로 이어 보기(feed) · 넓은 화면은 한 쪽씩(desk) */
+.viewer{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.vbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.vt{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.vt b{font:600 12px/1.2 var(--display);color:var(--sub2);font-variant-numeric:tabular-nums}
+.vt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:15px;line-height:1.3}
+.vbar .btn{min-height:44px;padding:0 14px;font-size:14px}
+.vbar .x{width:44px;padding:0;font:600 18px/1 var(--display)}
+.loading .vt b::after{content:" · 불러오는 중…";color:var(--sub)}
+.loading .fimg,.loading .page{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{background-color:var(--line)}}
+
+.sheet{background-color:var(--panel);background-repeat:no-repeat;background-size:100% auto;border-radius:6px}
+
+.feed{display:flex;flex-direction:column;gap:22px;padding:14px max(12px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.hint{margin:0;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--panel);font-size:13px;color:var(--sub2)}
+.hint svg{flex:none}
+.hint em{font-style:normal}
+.fp{margin:0;display:flex;flex-direction:column;gap:8px;scroll-margin-top:72px}
+.fp figcaption{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:13px;color:var(--sub2)}
+.fp figcaption b{flex:none;font:600 12px/1 var(--display);color:var(--sub);font-variant-numeric:tabular-nums}
+.fp figcaption span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fimg{display:block;width:100%;aspect-ratio:16/9;position:relative}
+.fimg i{position:absolute;right:8px;bottom:8px;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.72);font:600 12px/1 var(--body);font-style:normal;color:var(--fg)}
+.feed-end{display:grid;gap:8px;padding-top:8px}
+
+.desk{display:none;min-height:calc(100dvh - 64px);grid-template-rows:minmax(0,1fr) auto auto;padding:0 max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
+.stage{min-height:0;display:flex;align-items:center;justify-content:center;padding-top:12px}
+.page{width:min(100%,calc((100dvh - 240px) * 16 / 9));aspect-ratio:16/9}
+.vnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 0 8px}
+.arrow{width:var(--tap);height:var(--tap);border-radius:50%;border:1px solid var(--line);font:600 20px/1 var(--display)}
+.arrow:disabled{opacity:.3;cursor:default}
+.pinfo{min-width:0;text-align:center;display:flex;flex-direction:column;gap:2px}
+.pinfo b{font:600 14px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.pinfo b i{font-style:normal;color:var(--sub)}
+.pinfo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--sub2)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:thin}
+.strip button{flex:none;width:112px;aspect-ratio:16/9;opacity:.45;transition:opacity .15s}
+.strip button[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px var(--fg)}
+.viewer.is-desk .desk{display:grid}
+.viewer.is-desk .feed{display:none}
+
+/* 크게 보기 — 세로로 든 휴대폰에서는 판을 90° 돌려 화면을 가득 채운다(폰을 왼쪽으로 눕혀 보면 똑바로).
+   쪽은 높이를 다 쓰고, 버튼은 남는 양옆에. 두 번 톡·두 손가락으로 확대, 확대한 채 끌어서 옮긴다 */
+.big{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.bigin{position:absolute;left:50%;top:50%;box-sizing:border-box;display:grid;grid-template-columns:minmax(50px,1fr) auto minmax(50px,1fr);align-items:stretch;transform:translate(-50%,-50%);
+  padding:8px env(safe-area-inset-right,0px) calc(8px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)}
+.bigin.rot{transform:translate(-50%,-50%) rotate(90deg);padding:8px env(safe-area-inset-bottom,0px) 8px env(safe-area-inset-top,0px)}
+.bcol{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;padding:0 3px}
+.bcol .mid{flex:1;display:flex;align-items:center}
+.bcount{font:600 13px/1.3 var(--display);text-align:center;font-variant-numeric:tabular-nums}
+.bcount i{display:block;font-style:normal;color:var(--sub)}
+.bbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font:600 18px/1 var(--display);color:var(--fg)}
+.bbtn:active{background:var(--panel)}
+.bbtn:disabled{opacity:.25}
+.bbtn.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.bclip{position:relative;align-self:center;overflow:hidden;border-radius:6px;background:var(--panel)}
+.bclip .sheet{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:0;transform-origin:0 0;will-change:transform}
+.bhint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.75);font-size:12px;color:var(--fg);white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.bhint.off{opacity:0}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 16px;border-radius:12px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:500;line-height:1.45}
+
+@media (min-width:821px){
+  .wrap{max-width:1080px;padding-block:28px 64px;gap:40px}
+  .top{flex-direction:row;align-items:baseline;justify-content:space-between;padding-bottom:20px}
+  .mark b,.mark span{font-size:22px}
+  .cadence{font-size:14px}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 16px}
+  .thumb:hover img{transform:scale(1.02)}
+  .pdf:hover,.btn:hover{border-color:var(--sub)}
+  .btn.primary:hover{background:var(--sub2)}
+  .vt{flex-direction:row;align-items:baseline;gap:12px}
+  .vt b{font-size:14px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .wrap{padding-block:10px 32px;gap:14px}
+  .top{flex-direction:row;align-items:baseline;justify-content:space-between;padding-bottom:10px}
+  .month{gap:8px}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+  .tile.feat{grid-column:span 2}
+  .fp{width:min(100%,calc((100dvh - 130px) * 16 / 9));margin-inline:auto}
+  .hint svg,.hint .tilt{display:none}                                     /* 이미 가로로 들고 있으면 눕히라는 말은 빼고 */   /* 이어 보기에서도 한 쪽이 한 화면에 다 들어오게 — 누르면 더 크게 */
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark"><b>ABN-i</b><span>Weekly AI Insight</span></div>
+    <p class="cadence">사장님을 위한 AI 인사이트 · <em>매주 금요일</em> 발행</p>
+  </header>
+
+  {% for m in months %}<section class="month" aria-label="{{ m.label }}">
+    <h2>{{ m.label }}</h2>
+    <div class="tiles">{% for it in m.list %}{% set first = loop.first and loop.index0 == 0 and m is sameas months[0] %}
+      <div class="tile {{ 'feat' if first }}">
+        <a class="thumb" href="#{{ it.id }}" data-open="{{ it.id }}" data-page="0" aria-label="{{ it.week }} {{ it.topic }} 펼쳐 보기"><img src="{{ it.dir }}/cover.jpg" alt="" width="960" height="540"{% if not first %} loading="lazy"{% else %} fetchpriority="high"{% endif %}>{% if first %}<span class="now">이번 호</span>{% endif %}</a>
+        <div class="cap"><b>{{ it.week }} <i>· {{ it.pages | length }}쪽</i></b><button class="pdf" type="button" data-dl="{{ it.id }}" aria-label="{{ it.week }} PDF 받기">PDF</button></div>
+      </div>{% endfor %}
+    </div>
+  </section>{% endfor %}
+
+  <p class="foot">ABN · AI Business Network — 새 호는 매주 금요일에 올라와요.</p>
+</div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="쪽 보기" hidden>
+  <div class="vbar">
+    <div class="vt"><b id="v-week"></b><span id="v-topic"></span></div>
+    <button class="btn" type="button" id="v-dl">PDF 받기</button>
+    <button class="btn x" type="button" id="v-close" aria-label="닫기">✕</button>
+  </div>
+  <div class="feed" id="feed"></div>
+  <div class="desk">
+    <div class="stage" id="stage"><div class="page sheet" id="page" role="img"></div></div>
+    <div class="vnav">
+      <button class="arrow" type="button" id="prev" aria-label="이전 쪽">←</button>
+      <div class="pinfo"><b id="v-count"></b><span id="v-title"></span></div>
+      <button class="arrow" type="button" id="next" aria-label="다음 쪽">→</button>
+    </div>
+    <div class="strip" id="strip" aria-label="쪽 목록"></div>
+  </div>
+</div>
+
+<div class="big" id="big" role="dialog" aria-modal="true" aria-label="크게 보기" hidden>
+  <div class="bigin" id="bigin">
+    <div class="bcol">
+      <div class="bcount" id="b-count"></div>
+      <div class="mid"><button class="bbtn" type="button" id="b-prev" aria-label="이전 쪽">←</button></div>
+      <span style="height:44px"></span>
+    </div>
+    <div class="bclip" id="bclip"><div class="sheet" id="b-page" role="img"></div><p class="bhint" id="b-hint">두 번 톡 치면 확대 · 옆으로 밀면 다음 쪽</p></div>
+    <div class="bcol">
+      <button class="bbtn" type="button" id="b-close" aria-label="닫기">✕</button>
+      <div class="mid"><button class="bbtn" type="button" id="b-next" aria-label="다음 쪽">→</button></div>
+      <button class="bbtn" type="button" id="b-zoom" aria-label="확대" aria-pressed="false">＋</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="application/json" id="issues">{{ issues_json }}</script>
+<script>
+(() => {
+  const issues = JSON.parse(document.getElementById("issues").textContent);
+  const PUBLIC = {{ 'true' if public else 'false' }};             // 일반 웹 호스팅판: PDF 받기는 브라우저가 바로 내려받는다
+  const byId = Object.fromEntries(issues.map(i => [i.id, i]));
+  const $ = id => document.getElementById(id);
+  const viewer = $("viewer"), feed = $("feed"), page = $("page"), strip = $("strip");
+  const big = $("big"), bigin = $("bigin"), bpage = $("b-page");
+  const narrow = matchMedia("(max-width: 820px), (max-height: 520px)");   // 휴대폰은 세로든 가로든 이어 보기
+  let cur = null, k = 0, bk = 0, opener = null, desk = false;
+
+  // 쪽 그림은 호마다 한 장(쪽을 세로로 이어 붙인 그림) — 배경 위치로 쪽을 고른다
+  const frame = (el, it, i) => {
+    const n = it.pages.length;
+    el.style.backgroundImage = `url("${it.dir}/pages.jpg")`;
+    el.style.backgroundSize = `100% ${n * 100}%`;
+    el.style.backgroundPosition = `0 ${n > 1 ? (i / (n - 1)) * 100 : 0}%`;
+  };
+  const counter = i => `${i + 1} <i>/ ${cur.pages.length}</i>`;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+  // 넓은 화면: 한 쪽씩
+  function show(i) {
+    k = Math.max(0, Math.min(cur.pages.length - 1, i));
+    frame(page, cur, k);
+    page.setAttribute("aria-label", `${k + 1}쪽 ${cur.pages[k]}`);
+    $("v-count").innerHTML = counter(k);
+    $("v-title").textContent = cur.pages[k];
+    $("prev").disabled = k === 0;
+    $("next").disabled = k === cur.pages.length - 1;
+    strip.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === k ? "true" : "false"));
+    strip.children[k]?.scrollIntoView({block: "nearest", inline: "center"});
+  }
+
+  function buildFeed() {
+    const rot = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M3 9a9 9 0 0 1 3-5M3 4v5h5"/></svg>`;
+    feed.replaceChildren(el("p", "hint", `${rot}<span>쪽을 누르면 화면 가득 크게 볼 수 있어요.<em class="tilt"> 휴대폰을 왼쪽으로 눕혀서 보세요.</em></span>`),
+      ...cur.pages.map((t, j) => {
+        const f = el("figure", "fp", `<figcaption><b>${String(j + 1).padStart(2, "0")} / ${cur.pages.length}</b><span>${esc(t)}</span></figcaption>`);
+        f.id = `p${j}`;
+        const b = el("button", "fimg sheet", "<i>크게</i>");
+        b.type = "button"; b.setAttribute("aria-label", `${j + 1}쪽 ${t} 크게 보기`);
+        frame(b, cur, j); b.addEventListener("click", () => openBig(j));
+        f.append(b);
+        return f;
+      }),
+      (() => { const e = el("div", "feed-end"); const d = el("button", "btn primary", "PDF 받기"); d.type = "button"; d.dataset.dl = cur.id;
+               const c = el("button", "btn", "목록으로"); c.type = "button"; c.addEventListener("click", close); e.append(d, c); return e; })());
+  }
+
+  function buildDesk() {
+    strip.replaceChildren(...cur.pages.map((t, j) => {
+      const b = el("button", "sheet"); b.type = "button"; b.title = `${j + 1}쪽 ${t}`; b.setAttribute("aria-label", b.title);
+      frame(b, cur, j); b.addEventListener("click", () => show(j));
+      return b;
+    }));
+    show(k);
+  }
+
+  function open(id, i = 0) {
+    cur = byId[id];
+    if (!cur) return;
+    opener = document.activeElement;
+    k = i;
+    desk = !narrow.matches;
+    viewer.classList.toggle("is-desk", desk);
+    $("v-week").textContent = cur.week;
+    $("v-topic").textContent = cur.topic;
+    $("v-dl").dataset.dl = cur.id;
+    viewer.classList.add("loading");
+    const img = new Image();                                    // 쪽 그림을 다 받을 때까지 '불러오는 중'
+    img.onload = img.onerror = () => viewer.classList.remove("loading");
+    img.src = `${cur.dir}/pages.jpg`;
+    desk ? buildDesk() : buildFeed();
+    viewer.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    if (desk) $("v-close").focus();
+    else requestAnimationFrame(() => { i > 0 ? $(`p${i}`).scrollIntoView({block: "start"}) : (viewer.scrollTop = 0); });
+  }
+
+  function close() {
+    closeBig();
+    viewer.hidden = true;
+    document.documentElement.style.overflow = "";
+    opener?.focus?.({preventScroll: true});
+  }
+
+  // 크게 보기: 세로 화면이면 판을 돌린다. 크기는 지금 화면에 맞춰 계산(쪽이 높이를 다 쓰고 버튼은 양옆)
+  const bclip = $("bclip");
+  let pw = 0, ph = 0, z = 1, tx = 0, ty = 0;
+  function layoutBig() {
+    const vw = innerWidth, vh = innerHeight, rot = vh > vw;
+    const W = rot ? vh : vw, H = rot ? vw : vh;
+    bigin.classList.toggle("rot", rot);
+    bigin.style.width = `${W}px`; bigin.style.height = `${H}px`;
+    const cs = getComputedStyle(bigin);
+    const aw = W - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2 * 50;
+    const ah = H - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    pw = Math.max(120, Math.min(aw, ah * 16 / 9)); ph = pw * 9 / 16;
+    bclip.style.width = `${pw}px`; bclip.style.height = `${ph}px`;
+    setZoom(1);
+  }
+  function apply() { bpage.style.transform = `translate(${tx}px,${ty}px) scale(${z})`; }
+  function clamp() { tx = Math.min(0, Math.max(pw - pw * z, tx)); ty = Math.min(0, Math.max(ph - ph * z, ty)); }
+  function setZoom(nz, px = pw / 2, py = ph / 2) {                // (px, py) 판 안의 점이 손가락 아래 그대로 있게
+    const cx = (px - tx) / z, cy = (py - ty) / z;
+    z = Math.max(1, Math.min(3, nz));
+    tx = px - cx * z; ty = py - cy * z;
+    clamp(); apply();
+    const zb = $("b-zoom"); zb.classList.toggle("on", z > 1); zb.setAttribute("aria-pressed", z > 1); zb.textContent = z > 1 ? "－" : "＋";
+    zb.setAttribute("aria-label", z > 1 ? "확대 풀기" : "확대");
+  }
+  // 화면 좌표 → 판 안 좌표(돌린 판이면 화면의 아래쪽이 판의 오른쪽)
+  function local(sx, sy) {
+    const r = bclip.getBoundingClientRect();
+    return bigin.classList.contains("rot") ? [sy - r.top, r.right - sx] : [sx - r.left, sy - r.top];
+  }
+  function showBig(i) {
+    bk = Math.max(0, Math.min(cur.pages.length - 1, i));
+    frame(bpage, cur, bk);
+    setZoom(1);
+    bpage.setAttribute("aria-label", `${bk + 1}쪽 ${cur.pages[bk]}`);
+    $("b-count").innerHTML = `${bk + 1}<i>/ ${cur.pages.length}</i>`;
+    $("b-prev").disabled = bk === 0;
+    $("b-next").disabled = bk === cur.pages.length - 1;
+  }
+  let hintTimer;
+  function openBig(i) {
+    big.hidden = false;
+    layoutBig();
+    showBig(i);
+    const h = $("b-hint"); h.classList.remove("off");
+    clearTimeout(hintTimer); hintTimer = setTimeout(() => h.classList.add("off"), 2600);
+    $("b-close").focus({preventScroll: true});
+  }
+  function closeBig() {
+    if (big.hidden) return;
+    big.hidden = true;
+    if (!desk) $(`p${bk}`)?.scrollIntoView({block: "start"});    // 보던 쪽에서 이어서
+  }
+  addEventListener("resize", () => { if (!big.hidden) layoutBig(); });
+  $("b-close").addEventListener("click", closeBig);
+  $("b-prev").addEventListener("click", () => showBig(bk - 1));
+  $("b-next").addEventListener("click", () => showBig(bk + 1));
+  $("b-zoom").addEventListener("click", () => setZoom(z > 1 ? 1 : 2));
+
+  // 손가락: 한 손가락 — 확대 전엔 밀어서 쪽 넘김, 확대 중엔 끌어서 옮김 · 두 번 톡 — 확대/풀기 · 두 손가락 — 확대 정도
+  let g = null, lastTap = null;
+  const mid = ts => [(ts[0].clientX + ts[1].clientX) / 2, (ts[0].clientY + ts[1].clientY) / 2];
+  const dist = ts => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+  bclip.addEventListener("touchstart", e => {
+    const ts = e.touches;
+    if (ts.length === 2) {
+      const m = local(...mid(ts));
+      g = {pinch: true, d0: dist(ts), z0: z, cx: (m[0] - tx) / z, cy: (m[1] - ty) / z};
+    } else if (ts.length === 1) {
+      const p = local(ts[0].clientX, ts[0].clientY);
+      g = {pinch: false, start: p, last: p, sx: ts[0].clientX, sy: ts[0].clientY, t: Date.now()};
+    }
+  }, {passive: true});
+  bclip.addEventListener("touchmove", e => {
+    if (!g) return;
+    const ts = e.touches;
+    if (g.pinch && ts.length === 2) {
+      const m = local(...mid(ts));
+      z = Math.max(1, Math.min(3, g.z0 * dist(ts) / g.d0));
+      tx = m[0] - g.cx * z; ty = m[1] - g.cy * z; clamp(); apply();
+    } else if (!g.pinch && ts.length === 1 && z > 1) {
+      const p = local(ts[0].clientX, ts[0].clientY);
+      tx += p[0] - g.last[0]; ty += p[1] - g.last[1]; g.last = p; clamp(); apply();
+    }
+  }, {passive: true});
+  bclip.addEventListener("touchend", e => {
+    e.preventDefault();                                          // 터치가 흉내 내는 click·dblclick 을 막는다(두 번 톡 확대가 바로 풀리던 문제)
+    if (!g) return;
+    if (g.pinch) { if (e.touches.length === 0) { setZoom(z); g = null; } return; }
+    const t = e.changedTouches[0], p = local(t.clientX, t.clientY);
+    const dx = p[0] - g.start[0], dy = p[1] - g.start[1];
+    const moved = Math.hypot(t.clientX - g.sx, t.clientY - g.sy);
+    if (z === 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) showBig(bk + (dx < 0 ? 1 : -1));
+    else if (moved < 12 && Date.now() - g.t < 300) {
+      const now = Date.now();
+      if (lastTap && now - lastTap.t < 320 && Math.hypot(p[0] - lastTap.p[0], p[1] - lastTap.p[1]) < 40) {
+        setZoom(z > 1 ? 1 : 2, p[0], p[1]); lastTap = null;
+      } else lastTap = {t: now, p};
+    }
+    g = null;
+  }, {passive: false});
+  bclip.addEventListener("dblclick", e => { const p = local(e.clientX, e.clientY); setZoom(z > 1 ? 1 : 2, p[0], p[1]); });
+
+  document.addEventListener("click", e => {
+    const o = e.target.closest("[data-open]");
+    if (o) { e.preventDefault(); open(o.dataset.open, +o.dataset.page || 0); return; }
+    const d = e.target.closest("[data-dl]");
+    if (d) { e.preventDefault(); download(d); }
+  });
+  $("v-close").addEventListener("click", close);
+  $("prev").addEventListener("click", () => show(k - 1));
+  $("next").addEventListener("click", () => show(k + 1));
+  document.addEventListener("keydown", e => {
+    if (!big.hidden) {
+      if (e.key === "Escape") closeBig();
+      else if (e.key === "ArrowLeft") showBig(bk - 1);
+      else if (e.key === "ArrowRight") showBig(bk + 1);
+      else if (e.key === "+" || e.key === "=") setZoom(2);
+      else if (e.key === "-") setZoom(1);
+      return;
+    }
+    if (viewer.hidden) return;
+    if (e.key === "Escape") close();
+    else if (desk && e.key === "ArrowLeft") show(k - 1);
+    else if (desk && e.key === "ArrowRight") show(k + 1);
+  });
+  let x0 = null;
+  $("stage").addEventListener("pointerdown", e => { x0 = e.clientX; });
+  $("stage").addEventListener("pointerup", e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(k + (dx < 0 ? 1 : -1));
+  });
+
+  // PDF 받기 — 뷰어가 저장을 확인해 준다(사이트가 혼자 내려받지 못한다)
+  const dlReady = PUBLIC ? Promise.resolve(null) : (async () => { try { return await window.claude?.use?.("downloads") ?? null; } catch { return null; } })();
+  let toastTimer;
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 4200);
+  }
+  async function download(btn) {
+    const it = byId[btn.dataset.dl];
+    if (!it || btn.getAttribute("aria-busy") === "true") return;
+    if (PUBLIC) {
+      const a = document.createElement("a"); a.href = `${it.dir}/issue.pdf`; a.download = it.pdf;
+      document.body.append(a); a.click(); a.remove(); return;
+    }
+    btn.setAttribute("aria-busy", "true");
+    const label = btn.textContent; btn.textContent = "준비 중…";
+    try {
+      const dl = await dlReady;
+      if (!dl) { toast("이 화면에서는 PDF를 받을 수 없어요. ‘펼쳐 보기’로 모든 쪽을 볼 수 있어요."); return; }
+      const res = await fetch(`${it.dir}/issue.pdf`);
+      if (!res.ok) throw new Error("fetch");
+      await dl.save({filename: it.pdf, data: await res.blob()});
+      toast(`${it.week} PDF를 저장했어요.`);
+    } catch (err) {
+      if (err?.code === "declined") return;
+      toast(err?.code === "rate_limited" ? "저장 창이 이미 열려 있어요. 잠시 뒤에 다시 눌러 주세요." : "PDF를 받지 못했어요. 잠시 뒤에 다시 눌러 주세요.");
+    } finally {
+      btn.removeAttribute("aria-busy"); btn.textContent = label;
+    }
+  }
+
+  const start = location.hash.slice(1);
+  if (byId[start]) open(start);
+})();
+</script>

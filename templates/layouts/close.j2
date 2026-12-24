@@ -1,0 +1,9 @@
+{% if v == 'X02' %}<h1 style="font-size:80px">{{ s.title_html|safe }}</h1><div class="sub">{{ s.body }}</div><div style="text-align:center"><span class="cta">{{ s.bullets[0] if s.bullets else '구독하기' }}</span></div>
+{% elif v == 'X03' %}{% if s.actions %}<div class="bar l"></div><h2 class="l" style="font-size:62px">{{ s.title_html|safe }}</h2>
+<div class="lst" style="margin-top:30px">{% for a in s.actions %}<div class="chk"><i></i><div class="hd" style="font-size:36px">{{ a }}</div></div>{% endfor %}</div>
+<div class="srcl"><b>SOURCES</b> · 교차검증(서로 다른 매체 2곳+) · 전체 링크는 캡션<p>{{ s.sources|map(attribute='publisher')|join(' · ') }}</p></div>
+<div class="slogan l" style="margin-top:40px;font-size:36px;text-align:left">{{ slogan }}</div>
+{% else %}<h2 style="margin-bottom:12px">출처</h2><div class="kick mono" style="color:var(--sub);font-weight:400;font-size:24px;margin:0 0 36px">교차검증 · 서로 다른 매체 2곳 이상 확인 · 전체 링크는 캡션</div>
+<div class="src2 {{ 'two' if s.sources|length > 6 }}">{% for u in s.sources[:14] %}<div><b>{{ u.publisher }}</b><span>{{ u.domain }}</span></div>{% endfor %}</div><div class="slogan" style="margin-top:44px;font-size:40px">{{ slogan }}</div>{% endif %}
+{% elif v == 'X04' %}<div class="bar"></div><div class="slogan big">{{ s.title or slogan }}</div>
+{% else %}<div class="bar"></div><h2>{{ s.title_html|safe }}</h2>{% if s.kicker %}<div class="kick">{{ s.kicker }}</div>{% endif %}{% if s.items and s['items']|length %}<div class="lst">{% for it in s['items'][:4] %}<div class="chk"><i></i><div class="hd">{{ it.text or it.head }}</div></div>{% endfor %}</div>{% endif %}{% if s.body_html %}<div class="body" style="margin-top:50px">{{ s.body_html|safe }}</div>{% endif %}{% endif %}

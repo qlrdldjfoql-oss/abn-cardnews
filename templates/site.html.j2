@@ -1,0 +1,27 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABN-i · AI Business Cards</title>
+<style>
+:root{--bg:#000;--fg:#D8D5CC;--sub:#7A776F;--line:#2E2E2E;--hot:#E70101}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Pretendard,-apple-system,"Noto Sans KR",sans-serif;padding:0 20px 80px;max-width:720px;margin:0 auto}
+header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+.mono{font-family:ui-monospace,"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--sub)}
+h1{font-size:28px;margin:14px 0 8px;letter-spacing:-.02em}
+p.s{color:var(--sub);font-size:15px;line-height:1.6}
+article{padding:28px 0;border-bottom:1px solid var(--line)}
+article h2{font-size:20px;margin:8px 0 14px;letter-spacing:-.01em}
+.tag{color:var(--hot)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip img{height:300px;width:auto;border:1px solid var(--line);scroll-snap-align:start;flex:none}
+footer{padding-top:32px}
+</style></head><body>
+<header><div class="mono">[ABN-i] AI BUSINESS INTELLIGENCE NETWORK</div>
+<h1>AI 비즈니스 카드</h1><p class="s">AI가 바꾸는 비즈니스. 중요한 변화만 기록합니다.<br>2일마다 발행 · AI 뉴스 / AI 비즈니스 인사이트 / AI × 도메인 지식</p></header>
+{% for d in decks %}
+<article><div class="mono"><span class="tag">[{{ d.label }}]</span> {{ d.issue }}</div>
+<h2>{{ d.title }}</h2>
+<div class="strip">{% for s in d.slides %}<img loading="lazy" src="cards/{{ d.deck_id }}/{{ s }}" alt="{{ d.title }} {{ loop.index }}">{% endfor %}</div></article>
+{% else %}<p class="s" style="padding:40px 0">아직 발행된 카드가 없습니다.</p>{% endfor %}
+<footer class="mono">당신이 한 말이, 당신에게 돌아옵니다.</footer>
+</body></html>

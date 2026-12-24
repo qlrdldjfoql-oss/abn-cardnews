@@ -1,0 +1,138 @@
+# ABN-i 카드뉴스 자동 발행 설정
+timezone: Asia/Seoul
+brand:
+  name: "ABN-i"
+  tagline: "AI Business Network Insight"
+  slogan: "당신이 한 말이, 당신에게 돌아옵니다."
+  cta: "AI 뉴스는 매일, 인사이트는 2일마다 올라와요"
+  colors:                  # 브랜드 컬러 — 카드뉴스·리포트(PDF) 공통. 여기만 바꾸면 둘 다 바뀐다 (DESIGN.md 0장)
+    black: "#000000"       # 블랙 — 기본 배경 (화면의 60%)
+    white: "#FFFFFF"       # 화이트 — 글자·밝은 면 (25%)
+    red: "#E70101"         # 레드 — 포인트. 장당 한 곳 (10% 이하)
+    deep_red: "#7E0D12"    # 딥 레드 — 레드의 그늘: 한 문장 면·듀오톤 중간색
+    charcoal: "#131313"    # 차콜(어두운 그레이 1) — 검정 위 카드·패널
+    graphite: "#2E2E2E"    # 그래파이트(어두운 그레이 2) — 구분선·비활성 막대
+    gray: "#8C8C8C"        # 그레이 — 보조 글자(부제·라벨·출처)
+    silver: "#D9D9D9"      # 실버(밝은 그레이 1) — 밝은 면 위 블록·구분선
+    mist: "#F2F2F2"        # 미스트(밝은 그레이 2) — 밝은 배경
+
+llm:
+  model: claude-sonnet-5-5
+  max_tokens: 4000
+
+# ── 발행 일정 (수집은 매일 GitHub Actions 09:00 KST)
+#  · AI 뉴스: 매일 1덱. 판이 하루씩 돌아간다 S1 빌더판 → S2 사장님판 → S3 대행판 (판마다 3일 주기)
+#  · AI 비즈니스 인사이트 / AI × 도메인 지식: 2일마다 번갈아 1덱 (종류마다 4일 주기)
+#    예) 16 금 뉴스 S1 + 비즈니스 · 17 토 뉴스 S2 · 18 일 뉴스 S3 + 도메인 · 19 월 뉴스 S1 · 20 화 뉴스 S2 + 비즈니스 …
+schedule:
+  anchor: 2026-10-16          # 기준일 = 뉴스 S1 판 · rotation[0] 첫 발행일
+  daily: [news]               # 매일 나가는 종류
+  every_days: 2
+  rotation: [business, domain]
+
+# ── 종류별 특성. weights = 스토리 선별 점수 가중치(각 요소 0~1 정규화 후 곱함)
+#    audience = personas.yaml 독자 10명 중 이 소식이 닿는 비중
+series:
+  news:
+    label: "AI 뉴스"
+    keyword: "ai news"
+    editions: [S1, S2, S3]            # 세그먼트별 판 (personas.yaml segments)
+    rotate_editions: true             # 하루에 판 하나씩 순환 → 뉴스는 하루 1덱 (false 면 매일 판마다 1덱씩 3덱)
+    lookback_days: 3                  # 같은 판의 직전 덱(3일 전) 이후 쌓인 소식
+    verify_days: 7                    # 교차확인은 7일 안의 다른 매체 보도까지 (후보는 3일 안에 새 글이 있는 소식)
+    stories: 3                        # 3건 이내. 1건뿐이면 그 소식 하나를 8장으로 깊게
+    min_stories: 1
+    covers: [C08, C15, C16, C17, C14]   # 뉴스 표지 5종을 날마다 돌린다 — 모두 가운데로 쌓는 구도: 레드 숫자·가는 숫자·딥 레드·가로 띠·반쪽 사진 (덱의 cover 로 지정 가능)
+    cross_check: {allow_primary_only: true, allow_single: false}
+    weights: {recency: 3.0, trust: 1.5, topic: 1.0, cross: 2.0, buzz: 2.0, audience: 2.0}
+    topic_keywords: [launch, release, model, update, announce, open source, available, 출시, 공개, 발표, 업데이트, 모델]
+    hashtags: ["#AI뉴스", "#생성형AI", "#AI트렌드", "#ABNi"]
+  business:
+    label: "AI 비즈니스 인사이트"
+    keyword: "ai business"
+    lookback_days: 14
+    stories: 2                        # 1~2건을 깊게
+    min_stories: 1
+    covers: [C10]                     # 타이포 표지 — 인사이트는 문장으로
+    cross_check: {allow_primary_only: true, allow_single: false}
+    weights: {recency: 1.0, trust: 1.5, topic: 3.0, cross: 2.0, buzz: 1.0, audience: 2.0}
+    topic_keywords: [funding, raise, raised, revenue, pricing, price, subscription, acquisition, acquire, ipo, valuation, monetiz, business model, startup, customers, roi, cost, partnership, enterprise, 투자, 매출, 가격, 요금, 인수, 수익, 비용, 스타트업, 유료, 고객]
+    hashtags: ["#AI비즈니스", "#AI창업", "#비즈니스모델", "#ABNi"]
+  domain:
+    label: "AI × 도메인 지식"
+    keyword: "domain x ai"
+    lookback_days: 30                 # 상시 유효(evergreen) 콘텐츠
+    stories: 2
+    min_stories: 1
+    covers: [C11]                     # 말풍선 표지 — 도메인은 질문·대화로
+    cross_check: {allow_primary_only: true, allow_single: true}   # 업종 사례는 보도가 적음 → 허용하되 검수 표시
+    weights: {recency: 0.5, trust: 1.0, topic: 3.0, cross: 1.0, buzz: 0.5, audience: 1.5}
+    # 도메인 덱 회차마다 순환. 해당 업종 소식이 부족하면 다음 업종으로 넘어감. `--domain` 으로 수동 지정
+    domains: [소매·커머스, 외식·자영업, 제조·물류, 교육·콘텐츠, 마케팅·영업, 금융·핀테크, 헬스케어]
+    hashtags: ["#AI활용", "#업종별AI", "#사장님AI", "#ABNi"]
+
+theme: dark                           # ABN-i: 블랙 배경·화이트 텍스트·레드 포인트
+style: base                           # 기본 시안 (DESIGN.md 7장)
+style_cycle: {style: duo, every: 3, offset: 2}   # 3덱마다 1번은 사진 배경(레드 듀오톤). 뉴스는 판이 돌아가며 받는다
+photos_per_deck: 3                    # 사진 시안의 덱당 사진 수 상한(표지 포함 1~3장). 나머지 장은 검정
+light_slides: 1                       # 덱마다 밝은 면(미스트) 장 수 — 검정 장 사이 쉼표 (0이면 끔)
+photo_gap_days: 30                    # 배경 사진: 최근 30일 덱이 쓴 사진은 한 단계 뒤로 (300장 라이브러리 — 한 달 안엔 다시 안 나오게)
+photo_kinds: [gen]                    # 배경으로 쓸 사진 종류: gen = 힉스필드(Seedream 5.0 Lite)로 만든 사진만. 아직 없으면 기존 라이브러리
+max_pages: 8                          # 덱 전체 장수 상한 = 표지 1 + 정보 최대 7 (closing 이 있으면 정보 6)
+cover_art: false                      # 표지 디더링 구체(원) 그래픽 — false = 빼기 (덱 JSON 의 cover_art 로 개별 지정 가능)
+chrome: minimal                       # minimal = 좌상단 브랜드만 / full = 시리즈명·장식·하단 키워드·출처
+closing: none                         # 마지막 장: none = 없음(정보로 채움, CTA·출처는 캡션) / H07 저장·공유 / X03 할 일+출처
+
+# 허용 출처 목록 (기획서: 허용된 RSS/API 만). trust: 1~5
+sources:
+  - {name: "OpenAI",            url: "https://openai.com/news/rss.xml",                 trust: 5, lang: en}
+  - {name: "Google AI Blog",    url: "https://blog.google/technology/ai/rss/",          trust: 5, lang: en}
+  - {name: "Google DeepMind",   url: "https://deepmind.google/blog/rss.xml",            trust: 5, lang: en}
+  - {name: "Microsoft AI",      url: "https://blogs.microsoft.com/ai/feed/",            trust: 5, lang: en}
+  - {name: "AWS ML Blog",       url: "https://aws.amazon.com/blogs/machine-learning/feed/", trust: 4, lang: en}
+  - {name: "NVIDIA Blog",       url: "https://blogs.nvidia.com/feed/",                  trust: 4, lang: en}
+  - {name: "Hugging Face",      url: "https://huggingface.co/blog/feed.xml",            trust: 4, lang: en}
+  - {name: "TechCrunch AI",     url: "https://techcrunch.com/category/artificial-intelligence/feed/", trust: 3, lang: en}
+  - {name: "VentureBeat AI",    url: "https://venturebeat.com/category/ai/feed/",       trust: 3, lang: en}
+  # ── 다양한 매체 (교차검증용 사실 출처): 구글 뉴스 키워드 검색 RSS — publisher 는 실제 매체명
+  - {name: "Google News EN", kind: google_news, trust: 3, role: fact, queries: [
+      "AI model launch", "generative AI enterprise launch",                       # 뉴스
+      "AI startup funding", "AI pricing revenue", "AI acquisition",               # 비즈니스
+      "AI retail", "AI restaurant", "AI manufacturing logistics", "AI education", "AI marketing sales", "AI fintech", "AI healthcare"]}  # 도메인
+  - {name: "Google News KR", kind: google_news, trust: 3, role: fact, lang: ko, hl: ko, gl: KR, ceid: "KR:ko", queries: [
+      "생성형 AI 출시", "AI 스타트업 투자", "AI 매출 요금제", "AI 소상공인", "AI 유통", "AI 제조 물류", "AI 교육", "AI 마케팅", "AI 금융", "AI 의료"]}
+  # ── 소셜 (화제성·현장 반응 신호, 사실 근거로 쓰지 않음)
+  - {name: "Reddit", kind: reddit, trust: 1, role: signal, subreddits: [artificial, OpenAI, LocalLLaMA, smallbusiness, Entrepreneur, startups]}
+  - {name: "X", kind: x, trust: 1, role: signal, queries: ["AI agent launch", "OpenAI OR Anthropic OR Gemini", "AI for small business"]}        # X_BEARER_TOKEN 필요
+  - {name: "Threads", kind: threads, trust: 1, role: signal, queries: ["AI 사업", "생성형 AI", "AI 자동화"]}                                    # THREADS_ACCESS_TOKEN 필요
+  # 국내 출처는 RSS 주소 확인 후 추가
+  # - {name: "ZDNet Korea AI", url: "...", trust: 3, lang: ko}
+
+# 도메인 분류 키워드 (제목+요약에 포함되면 해당 업종 태그)
+domain_keywords:
+  소매·커머스: [retail, commerce, shopping, shopify, merchant, e-commerce, 커머스, 쇼핑, 소매]
+  외식·자영업: [restaurant, food, hospitality, small business, smb, 외식, 자영업]
+  제조·물류: [manufactur, logistics, supply chain, factory, robot, warehouse, 제조, 물류]
+  교육·콘텐츠: [education, learning, student, creator, video, music, 교육, 콘텐츠]
+  마케팅·영업: [marketing, sales, advertis, crm, customer, 마케팅, 영업, 광고]
+  금융·핀테크: [bank, finance, fintech, payment, insurance, 금융, 결제]
+  헬스케어: [health, medical, clinical, drug, hospital, 의료, 헬스]
+
+# 점수 가중 키워드 (사업 적용성)
+business_keywords: [launch, pricing, enterprise, agent, api, partnership, funding, acquire, workflow, automation, 출시, 가격, 투자, 인수, 자동화]
+risk_keywords: [lawsuit, breach, ban, recall, 소송, 유출, 금지]   # 포함 시 자동 승인 불가
+
+# 교차검증: 종류별 cross_check 참고. 소셜만 있는 소식(rumor)은 모든 종류에서 항상 제외.
+
+review:
+  # approve_mode: manual = 항상 사람 승인 / auto_low_risk = 검증 통과 + 고신뢰 출처 + 위험 키워드 없음일 때 자동 승인
+  approve_mode: manual
+  retries: 3
+  revise_rounds: 2        # 검증에서 고칠 수 있는 문제가 나오면 LLM 이 스스로 고치는 횟수
+  min_font_px: 32         # 본문 영역에 이보다 작은 글씨가 있으면 검수 (자잘한 텍스트 금지)
+  max_chars_per_slide: 90 # 장당 글자 수(공백 제외) 상한 — 한 장 한 메시지
+  max_chars_text: 150     # 해설 장(H09·H10)은 글로 뒷받침하는 장이라 상한을 따로 둔다
+  min_text_pages: 1       # 정보 6장 이상인 덱은 해설 장(H09·H10)을 최소 이만큼
+  no_kicker: true         # 대괄호 라벨 금지
+  narrative: true         # 맥락(context) 장 + 마지막 포인트(H08) 장 + 표지 숫자의 맥락 필수
+  no_action_pages: true   # '이번 주 할 일'·CTA 장 금지 — 모든 장은 고객이 관심 가질 정보

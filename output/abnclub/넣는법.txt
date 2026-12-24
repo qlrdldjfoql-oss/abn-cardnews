@@ -1,0 +1,9 @@
+ABN 홈(abnclub.pages.dev)에 주간 AI 인사이트 PDF 받기 넣는 법
+
+1) insight 폴더를 사이트 맨 위(index.html 이 있는 곳)에 그대로 넣는다
+   → abnclub.pages.dev/insight/ 에 지난 호 모아보기 페이지가 생기고, PDF 주소는 /insight/i/2026-10-w4/issue.pdf
+2) insight-section.html 의 내용을 홈 index.html 에 붙여 넣는다
+   자리: "참여 전 궁금한 것" 섹션이 끝난 바로 뒤, "다음 대화에 함께하세요." 섹션 바로 앞
+3) 저장소에 올리면(커밋 · 푸시) Cloudflare Pages 가 자동으로 다시 배포한다
+
+새 호가 나오면: insight 폴더를 새로 만든 것으로 바꾸고, insight-section.html 의 PDF 주소 2곳 · 제목 · 날짜만 고친다

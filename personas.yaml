@@ -1,0 +1,201 @@
+# ABN-i 카드뉴스 독자 — "AI로 사업하는 사람" 10명 · 3개 판
+#
+# 기준: AI를 '구경'하는 사람이 아니라 AI로 돈을 버는(또는 벌려는) 사람.
+#       어떻게 버느냐에 따라 세 판으로 나눈다.
+#   S1 빌더판  — AI 제품·서비스를 만들어 판다          (원가·가격·유통·책임)
+#   S2 사장님판 — AI로 자기 가게·쇼핑몰·브랜드를 키운다 (손님이 오는 길·일손·광고비)
+#   S3 대행판  — AI로 남의 일을 해 주고 돈 받는다      (팔 수 있는 새 도구·일감·납품 기준)
+#
+# 쓰임새
+# - 선별: 소식 본문에 keywords 가 걸리는 페르소나가 많을수록 audience 점수↑ (종류별 affinity 가중).
+#         판(segment)이 정해진 덱은 그 판 페르소나에게 닿지 않는 소식을 뺀다.
+# - 초안: 덱마다 target_personas(2~4명)를 고르고, money(버는 방식)에 미치는 영향으로 쓴다.
+#         pains(막힌 것)에 답하고, saves(저장하게 만드는 정보)를 한 장 이상 넣고, avoid 는 피한다.
+# - 검증: 판 덱의 target_personas 는 그 판 소속이어야 한다.
+# - 도메인 덱: domains 가 그 회차 업종과 겹치는 페르소나가 기본 대상이 된다(고객 업종 포함).
+# affinity: 종류별 관심도 0~1 (news / business / domain)
+
+personas:
+  # ── S1 빌더판: AI 제품을 만들어 판다 ─────────────────────────────
+  - id: P01
+    segment: S1
+    name: "B2B AI SaaS 초기 창업자"
+    profile: "30대 대표, 팀 5명(개발 3), 시드 단계, 중소기업용 상담·문서 자동화 SaaS"
+    money: "월 구독료. 매출에서 AI API 비용이 큰 몫을 차지한다"
+    stack: [OpenAI API, Claude API, Gemini API, AWS]
+    ai_level: 고급
+    domains: [마케팅·영업, 금융·핀테크]
+    affinity: {news: 1.0, business: 1.0, domain: 0.4}
+    pains: ["API 원가가 마진을 갉아먹는다", "어떤 모델에 걸어야 할지 매달 바뀐다", "빅테크가 같은 기능을 공짜로 낼까 불안"]
+    wants: ["모델 가격·성능 변화", "AI 제품 가격 정책 사례", "투자·경쟁사 동향", "AI 서비스 책임·규제"]
+    saves: ["가격 비교표(이전→이후)", "원가 계산에 바로 쓰는 숫자", "경쟁사·빅테크 출시 정리"]
+    avoid: ["뻔한 활용 팁", "근거 없는 시장 전망"]
+    channels: [링크드인, X, 스레드, 뉴스레터]
+    keywords: [api, pricing, price, per million, tokens, model, agent, funding, startup, enterprise, saas, inference, lawsuit, 요금, 가격, 모델, 투자, 스타트업, 에이전트, 원가]
+
+  - id: P02
+    segment: S1
+    name: "1인 AI 앱 메이커"
+    profile: "20~30대, 회사 다니며 퇴근 후 개발, 노코드·바이브 코딩으로 AI 앱 2개 출시"
+    money: "앱 구독·건당 결제. 월 수십만~수백만 원, 전업 전환이 목표"
+    stack: [Cursor, Claude Code, Supabase, Stripe·토스페이먼츠, 앱스토어]
+    ai_level: 중급
+    domains: [교육·콘텐츠, 소매·커머스]
+    affinity: {news: 0.9, business: 1.0, domain: 0.5}
+    pains: ["사용자가 안 늘어난다", "API 요금이 매출보다 빨리 는다", "무엇을 만들어야 팔릴지 모르겠다"]
+    wants: ["싸고 쓸 만한 새 모델", "새 유통 채널(앱스토어·AI 앱 마켓·메신저)", "작게 벌고 있는 실제 사례", "결제·배포 도구"]
+    saves: ["무료·할인 기간", "1인이 만든 사례와 수익 구조", "새로 열린 판매 통로"]
+    avoid: ["큰 자본·대기업 전제 이야기", "투자 유치 성공담만"]
+    channels: [스레드, 유튜브, 디스코드, 오픈채팅]
+    keywords: [launch, release, cheaper, free, discount, app, developer, indie, creator, store, platform, 출시, 무료, 할인, 앱, 개발자, 1인, 플랫폼]
+
+  - id: P03
+    segment: S1
+    name: "AI 기능을 붙이는 소프트웨어 회사 대표"
+    profile: "40대, 직원 30명, 매장·병원용 예약·POS 소프트웨어, 고객사 수천 곳"
+    money: "기존 구독에 AI 기능을 얹어 요금제를 올리거나 이탈을 막는다"
+    stack: [자체 서버, 클라우드 AI API, 카카오 알림톡]
+    ai_level: 중급
+    domains: [외식·자영업, 헬스케어, 금융·핀테크]
+    affinity: {news: 0.9, business: 1.0, domain: 0.6}
+    pains: ["AI 기능 원가를 요금에 어떻게 넣을지", "고객 데이터를 외부 AI에 보내도 되는지", "카카오·네이버가 직접 들어오면 어떡하나"]
+    wants: ["AI 기능 원가·마진 계산", "개인정보·데이터 규정", "플랫폼(카카오·네이버) 진입 동향"]
+    saves: ["규정 시행일·적용 대상", "플랫폼 진입 일정", "원가가 바뀌는 숫자"]
+    avoid: ["보안 검토 없는 도입 권유", "실리콘밸리 스타트업 이야기뿐"]
+    channels: [링크드인, 업계 뉴스레터, 카카오톡 단톡방]
+    keywords: [privacy, data, security, regulation, compliance, platform, integration, partner, 개인정보, 데이터, 보안, 규제, 연동, 플랫폼, 카카오, 네이버, 수익화]
+
+  # ── S2 사장님판: AI로 자기 장사를 키운다 ─────────────────────────
+  - id: P04
+    segment: S2
+    name: "스마트스토어·자사몰 셀러"
+    profile: "30대, 의류·잡화 쇼핑몰, 직원 2명, 월 매출 수천만 원대"
+    money: "AI로 상세페이지·광고 소재·CS를 줄이고, AI 쇼핑 추천에 노출돼 판다"
+    stack: [챗GPT, 미리캔버스, 네이버 스마트스토어, 메타 광고]
+    ai_level: 초급
+    domains: [소매·커머스, 마케팅·영업]
+    affinity: {news: 0.7, business: 0.6, domain: 1.0}
+    pains: ["광고비는 오르는데 전환은 그대로", "상세페이지·촬영에 시간이 다 간다", "AI 쇼핑에서 내 상품이 어떻게 보이는지 모른다"]
+    wants: ["새 노출 지면(네이버·챗GPT·메타)", "상세페이지·소재 제작 시간 단축", "CS 자동화"]
+    saves: ["플랫폼 새 기능과 시작일", "AI가 읽는 상품 정보 체크 항목", "광고 채널 변화"]
+    avoid: ["개발자 용어(API·토큰)", "해외 B2B 소식"]
+    channels: [인스타그램, 네이버 카페, 유튜브]
+    keywords: [commerce, shopping, retail, merchant, shopify, checkout, product, try-on, favorites, 쇼핑, 커머스, 상세페이지, 리뷰, 셀러, 스마트스토어, 스토어]
+
+  - id: P05
+    segment: S2
+    name: "배달·홀 겸업 외식 사장"
+    profile: "40대, 식당 2곳, 직원 8명, 배달 매출 비중 높음"
+    money: "주문 통로를 늘리고, 리뷰·메뉴 관리와 인건비를 AI로 줄인다"
+    stack: [배달앱, 카카오톡 채널, 네이버 플레이스, 챗GPT(리뷰 답글)]
+    ai_level: 초급
+    domains: [외식·자영업]
+    affinity: {news: 0.6, business: 0.3, domain: 1.0}
+    pains: ["배달 수수료", "사람 구하기", "리뷰 답글에 저녁이 사라진다"]
+    wants: ["새 주문 통로(카톡 주문 등)", "예약·주문 자동화", "리뷰 관리"]
+    saves: ["시작일과 대상 지역·업종", "수수료·비용 변화", "사장님이 할 설정 순서"]
+    avoid: ["어려운 기술 설명", "당장 못 쓰는 해외 서비스"]
+    channels: [카카오톡, 네이버 카페, 유튜브]
+    keywords: [restaurant, food, ordering, order, delivery, reservation, small business, 외식, 식당, 주문, 예약, 배달, 자영업, 메뉴, 카카오, 카톡]
+
+  - id: P06
+    segment: S2
+    name: "인스타 기반 1인 브랜드 운영자"
+    profile: "30대, 팔로워 수만 명, 공동구매·자체 상품 판매, 혼자 촬영·편집"
+    money: "콘텐츠로 팔로워를 모아 DM·링크로 판다. AI로 콘텐츠 제작 속도를 올린다"
+    stack: [인스타그램, 캡컷, 챗GPT, 릴스]
+    ai_level: 중급
+    domains: [소매·커머스, 마케팅·영업, 교육·콘텐츠]
+    affinity: {news: 0.7, business: 0.7, domain: 0.9}
+    pains: ["매일 콘텐츠를 만들 시간이 없다", "도달이 줄었다", "DM 응대가 판매를 놓친다"]
+    wants: ["영상·이미지 생성 도구", "대화(DM·메신저) 안 결제", "새 노출·광고 지면"]
+    saves: ["사진 → 영상 같은 제작 지름길", "메신저 판매 기능", "알고리즘·지면 변화"]
+    avoid: ["대기업 브랜드 사례뿐", "측정 불가능한 주장"]
+    channels: [인스타그램, 스레드, 유튜브 쇼츠]
+    keywords: [creator, video, image, content, instagram, messenger, dm, generative, social, 콘텐츠, 영상, 이미지, 인스타, 메신저, 크리에이터, 브랜드]
+
+  - id: P07
+    segment: S2
+    name: "로컬 매장 다점포 원장"
+    profile: "40대, 미용실·필라테스 3곳, 직원 12명"
+    money: "예약·재방문 관리와 직원 교육을 AI로 줄이고 객단가를 올린다"
+    stack: [네이버 예약, 카카오 채널, 엑셀]
+    ai_level: 초급
+    domains: [외식·자영업, 헬스케어, 마케팅·영업]
+    affinity: {news: 0.5, business: 0.5, domain: 0.9}
+    pains: ["노쇼·재방문 관리", "직원마다 상담 품질이 다르다", "마케팅을 맡길 사람이 없다"]
+    wants: ["예약·고객 관리 자동화", "재방문 마케팅", "직원 교육 자료"]
+    saves: ["바로 쓰는 기능과 비용", "예약·메신저 플랫폼 변화"]
+    avoid: ["비싼 솔루션 위주의 이야기"]
+    channels: [네이버 카페, 인스타그램, 카카오톡]
+    keywords: [customer, booking, crm, local, beauty, fitness, health, salon, 고객, 예약, 매장, 재방문, 원장, 헬스, 미용]
+
+  # ── S3 대행판: AI로 남의 일을 해 주고 돈 번다 ─────────────────────
+  - id: P08
+    segment: S3
+    name: "AI 자동화 구축 대행사"
+    profile: "30대, 3인 팀, 중소기업에 챗봇·업무 자동화(n8n·Make·GPTs)를 만들어 납품"
+    money: "프로젝트당 구축비 + 월 유지보수. 정부 바우처·지원사업 일감도 받는다"
+    stack: [n8n, Make, OpenAI API, Claude API, 구글 워크스페이스]
+    ai_level: 고급
+    domains: [제조·물류, 금융·핀테크, 헬스케어, 외식·자영업]
+    affinity: {news: 1.0, business: 0.9, domain: 0.8}
+    pains: ["단발 프로젝트라 매출이 들쭉날쭉", "고객이 데이터·보안을 걱정해 계약이 늦어진다", "도구가 너무 빨리 바뀐다"]
+    wants: ["고객에게 팔 수 있는 새 도구·API", "정부 지원사업·예산(일감)", "데이터·개인정보·아동 보호 같은 납품 기준", "유지보수 수익 모델"]
+    saves: ["지원사업 분야·규모·일정", "제안서에 넣을 규정·기준", "새 도구로 만들 수 있는 것"]
+    avoid: ["실체 없는 유행어", "소비자 앱 활용 팁"]
+    channels: [링크드인, 오픈채팅, 유튜브, 뉴스레터]
+    keywords: [automation, workflow, agent, api, enterprise, government, budget, regulation, data, privacy, manufactur, factory, robot, physical ai, 자동화, 구축, 정부, 예산, 지원, 실증, 공공, 데이터, 규제, 피지컬, 스마트팩토리]
+
+  - id: P09
+    segment: S3
+    name: "AI 마케팅·콘텐츠 대행사 대표"
+    profile: "30대, 직원 8명, 소상공인·쇼핑몰의 광고·상세페이지·숏폼을 AI로 제작"
+    money: "제작 대행비·광고 운영 수수료. AI로 제작 단가를 낮추고 물량을 늘린다"
+    stack: [메타 광고, 네이버 광고, 미드저니, 런웨이, 캡컷]
+    ai_level: 중급
+    domains: [마케팅·영업, 소매·커머스]
+    affinity: {news: 0.9, business: 0.9, domain: 0.8}
+    pains: ["광고주가 'AI로 하면 싸지 않냐'며 단가를 깎는다", "새 광고 지면을 먼저 알아야 제안이 이긴다", "AI 검색(챗GPT)에 노출시키는 법을 묻는다"]
+    wants: ["새 광고 채널·지면(챗GPT·메타 AI 광고)", "제작 자동화 도구", "AI 검색 노출(GEO)"]
+    saves: ["새 광고 상품의 시작일·대상·형식", "광고주에게 보여줄 변화 한 장", "제작 단가를 바꾸는 도구"]
+    avoid: ["측정 불가능한 주장", "대기업 캠페인 사례뿐"]
+    channels: [링크드인, 인스타그램, 스레드, 업계 뉴스레터]
+    keywords: [marketing, advertis, ads, advertiser, campaign, content, video, creative, search, brand, 마케팅, 광고, 광고주, 콘텐츠, 영상, 브랜드, 노출]
+
+  - id: P10
+    segment: S3
+    name: "AI 교육·컨설팅 강사"
+    profile: "40대, 소상공인·기업 대상 AI 활용 강의, 온라인 클래스·전자책 판매"
+    money: "강의료·클래스 판매·기업 컨설팅. 최신 사례가 곧 강의 경쟁력"
+    stack: [챗GPT, 클로드, 노션, 줌, 클래스 플랫폼]
+    ai_level: 고급
+    domains: [교육·콘텐츠, 마케팅·영업]
+    affinity: {news: 1.0, business: 0.8, domain: 0.8}
+    pains: ["강의 자료가 한 달이면 낡는다", "수강생이 '그래서 돈 되냐'를 묻는다", "저작권·미성년자 이슈가 걱정된다"]
+    wants: ["강의에 바로 쓸 최신 사례와 숫자", "정부 교육·지원사업", "저작권·아동 보호 규정"]
+    saves: ["출처가 분명한 숫자", "사례 비교 한 장", "규정 요약"]
+    avoid: ["출처 불명 수치", "아이들 안전을 가볍게 다루는 내용"]
+    channels: [유튜브, 블로그, 링크드인, 스레드]
+    keywords: [education, learning, course, student, teacher, children, minors, kids, copyright, case study, 교육, 강의, 강사, 학생, 아이, 청소년, 미성년, 저작권, 사례]
+
+# ── 판: 뉴스는 판별로 따로 만든다 (하루 한 판씩 순환). 소속은 personas[].segment 로 정해진다.
+segments:
+  S1:
+    name: "빌더판"
+    who: "AI 제품·서비스를 만들어 파는 사람 (AI SaaS 창업자, 1인 앱 메이커, AI 기능을 붙이는 소프트웨어 회사)"
+    focus: "모델·API 가격과 성능, AI 제품 가격 정책, 새 유통 채널, 투자·경쟁, 서비스 책임·규제"
+    promise: "내 AI 제품의 원가·가격·리스크 계산이 바뀌는 소식"
+    exclude: "소비자 활용 팁, 만드는 사람과 무관한 플랫폼 이용법"
+  S2:
+    name: "사장님판"
+    who: "AI로 자기 가게·쇼핑몰·브랜드 매출을 키우는 사람 (셀러, 외식 사장, 1인 브랜드, 로컬 매장)"
+    focus: "네이버·카카오·인스타·챗GPT의 판매·노출 통로 변화, 주문·예약·리뷰·CS 자동화, 광고비"
+    promise: "손님이 들어오는 길과 일손이 바뀌는 소식"
+    exclude: "개발자 용어(API·토큰), 해외 B2B 소식, 투자 뉴스"
+  S3:
+    name: "대행판"
+    who: "AI로 남의 일을 해 주고 돈 버는 사람 (자동화 구축 대행, AI 마케팅·콘텐츠 대행, AI 교육·컨설팅)"
+    focus: "고객에게 팔 수 있는 새 도구·광고 지면, 정부 지원·예산(일감), 데이터·저작권·아동 보호 같은 납품 기준, 단가"
+    promise: "고객에게 새로 팔 수 있는 것과 납품할 때 지켜야 할 기준"
+    exclude: "개인 생산성 팁, 투자 유치 뉴스"

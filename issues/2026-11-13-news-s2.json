@@ -1,0 +1,104 @@
+{
+  "series": "news",
+  "segment": "S2",
+  "date": "2026-11-13",
+  "stories": [
+    {"id": "claudesheets", "title": "앤트로픽, Claude 시트·화이트보드 시험판 공개"}
+  ],
+  "sources": [
+    {
+      "story": "claudesheets",
+      "publisher": "Anthropic",
+      "trust": 5,
+      "published_at": "2026-11-10",
+      "url": "https://claude.com/resources/articles/sheets-whiteboards-data",
+      "title": "Introducing Claude Whiteboards, Claude Sheets, and Claude Data",
+      "summary": "앤트로픽이 11월 10일 Claude 시트(Sheets)와 화이트보드(Whiteboards)를 시험판(beta)으로 공개. 모든 유료 요금제에서 사용, 웹·데스크톱·모바일. 시트: 말 한 번으로 탭·수식·서식·드롭다운이 든 표를 만들고, 칸을 고칠 때마다 바뀐 내용을 정리해 보여 줌. 사람과 Claude가 함께 편집하도록 공유. 지금은 '단순한 표 기능'이고 더 늘릴 예정. 엑셀 전체 기능이 필요하면 .xlsx·CSV로 내보내거나 Claude for Excel 사용. 화이트보드: 말로 한 계획이나 흩어진 계획을 담당자·날짜가 든 일정표로 정리, 회고 메모를 주제별로 묶고 사람마다 할 일 초안. 문서·덱으로 바꾸거나 Lucid·Miro로 옮김. 팀 요금제는 기본으로 켜짐, 엔터프라이즈는 시트·화이트보드가 기본으로 꺼져 있어 관리자가 켬."
+    }
+  ],
+  "deck": {
+    "hook_angle": "엑셀과 회의판에 AI가 직접 들어왔다 — 표와 일정표는 말로 만들고, 검산은 사람이 한다",
+    "point": "표는 AI가 만들고, 검산은 사장님이 한다",
+    "target_personas": ["P04", "P07", "P05"],
+    "title": "AI가 **엑셀과 회의판**\n안으로 들어왔다",
+    "subtitle": "사장님판 · 앤트로픽 Claude 시트·화이트보드 시험판 공개",
+    "cover": "C14",
+    "style": "duo",
+    "photos": {"1": "assets/photos/owner_night_ledger.jpg"},
+    "photos_fixed": true,
+    "caption": "표 만들기, 회의 정리… 이제 말로 시키면 AI가 채워요 📊\n\n· 앤트로픽이 11월 10일 Claude 시트·화이트보드를 시험판으로 공개했어요(모든 유료 요금제)\n· 시트: 원하는 표를 설명하면 탭·수식·서식·드롭다운까지 채워요\n· 화이트보드: 말로 한 계획을 담당자와 날짜가 든 일정표로 정리해요\n· 아직 단순한 표까지라, 복잡한 표는 엑셀(.xlsx·CSV)로 내보내야 해요\n\n표는 AI가 만들고, 검산은 사장님이 하세요. 이번 주 매달 쓰는 표 하나로 시험해 보고 후기 댓글 부탁드려요.\n\n#AI뉴스 #소상공인 #자영업자 #엑셀 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H01",
+        "icon": "spark",
+        "source": [0],
+        "title": "말로 시키면\n**표와 일정표**가 나온다",
+        "body": "앤트로픽, 11월 10일 시험판 공개",
+        "gain": "반복 정리 일부터 골라 둔다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H04",
+        "source": [0],
+        "title": "시트, 설명 한 번에\n**표**가 채워진다",
+        "steps": ["표 설명", "수식·서식", "같이 편집"],
+        "icons": ["chat", "spark", "store"],
+        "body": "탭·수식·서식·드롭다운까지 · 시험판",
+        "gain": "매달 쓰는 표 하나로 시험한다"
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "source": [0],
+        "title": "화이트보드,\n회의가 **일정표**로",
+        "body": "말로 한 계획을 넣으면 **담당자와 날짜**가 든 일정표로 정리해요. 회의 메모는 주제별로 묶고, 사람마다 **할 일 초안**까지 써 줘요."
+      },
+      {
+        "role": "evidence",
+        "layout": "H11",
+        "source": [0],
+        "title": "누가\n**지금** 쓸 수 있나",
+        "items": [
+          {"head": "요금제", "text": "모든 유료 요금제"},
+          {"head": "상태", "text": "시트·화이트보드 시험판"},
+          {"head": "팀", "text": "기본으로 켜짐"},
+          {"head": "엔터프라이즈", "text": "관리자가 켜야 함"}
+        ],
+        "focus": 0,
+        "gain": "쓰는 요금제부터 확인한다"
+      },
+      {
+        "role": "turn",
+        "layout": "H05",
+        "source": [0],
+        "title": "그런데 아직\n**단순한 표**까지",
+        "left": {"label": "시트 안에서", "desc": "간단한 표|탭·수식·서식"},
+        "right": {"label": "엑셀로", "desc": "복잡한 표|xlsx·CSV 내보내기"},
+        "gain": "큰 장부는 엑셀에 둔다"
+      },
+      {
+        "role": "explain",
+        "layout": "H13",
+        "source": [0],
+        "title": "그래서 **검산**은\n사장님 몫",
+        "items": [
+          {"head": "맡긴다", "text": "표 초안·서식"},
+          {"head": "본다", "text": "바뀐 칸 기록"},
+          {"head": "확인한다", "text": "숫자·수식 검산"}
+        ],
+        "gain": "숫자 칸은 직접 한 번 더 본다"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "표는 AI가 만들고, 검산은 사장님이 한다",
+        "steps": [
+          "얻는 것|표·회의 정리에 쓰던 시간",
+          "바꿀 것|이번 주 표 하나를 말로 만들어 보기"
+        ]
+      }
+    ]
+  },
+  "research_note": "화이(뒤의 Claude)가 2026-11-13 원문(앤트로픽 안내 2026-11-10)을 직접 열어 확인. 공식 출처 1곳(primary_only). 다른 매체 교차확인은 하지 않음. 시안 — 게시 전 혜수 확인."
+}

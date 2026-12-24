@@ -1,0 +1,335 @@
+{
+  "deck_id": "news-s3-20261021",
+  "series": "news",
+  "segment": "S3",
+  "label": "AI 뉴스 · 대행판",
+  "issue": "No.06 · 2026.10.21",
+  "domain": null,
+  "style": "duo",
+  "deck": {
+    "hook_angle": "AI 광고에 금지선(가짜 전문가)과 표시선(게시자·음악 라벨)이 생긴다 — 점검·교체·표시가 새 납품 기준이자 일감",
+    "point": "AI 표시와 기록까지 납품한다",
+    "target_personas": [
+      "P09",
+      "P08",
+      "P10"
+    ],
+    "title": "AI 가짜 의사 광고,\n곧 **불법**이 된다",
+    "subtitle": "대행판 · 식품 광고 속 AI 가상 전문가, 11월 27일 시행",
+    "cover_stat": {
+      "value": "11.27"
+    },
+    "cover": "C16",
+    "style": "duo",
+    "caption": "식품·건기식 광고에 AI로 만든 의사·약사를 쓰셨나요? 11월 27일(금)부터 금지돼요 ⚖️\n\n· AI 가상 전문가의 식품 추천 광고 금지(11월 27일 시행) — 식약처, 10월 13일 국감서 '전면 금지' 밝혀\n· 방미통위: AI 생성물 '게시자 표시 의무'와 플랫폼 관리 책임 추진\n· 유튜브 뮤직: AI 음악에 '완전·부분 생성형' 라벨\n\n집행 중인 식품 광고주 소재부터 점검하고, 계약서에 AI 표시 조항을 넣어 두세요. 식품 광고주에게 이 카드를 그대로 전달해 주세요.\n\n#AI뉴스 #광고대행사 #식약처 #AI표시 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H01",
+        "icon": "ban",
+        "source": [
+          0,
+          4
+        ],
+        "title": "AI 광고에\n**금지선**이 그어진다",
+        "body": "식약처 국감 보고 · 방미통위 표시 추진",
+        "gain": "AI 사용 내역을 납품물에 적는다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H05",
+        "source": [
+          2
+        ],
+        "title": "어디까지 **금지**인가",
+        "left": {
+          "label": "처분 예외",
+          "desc": "전문가가 실제 연구에 참여한 사실만 표시"
+        },
+        "right": {
+          "label": "금지",
+          "desc": "AI 의사·약사의 식품 추천|AI 교수의 식품 추천"
+        },
+        "gain": "식품 광고주 소재를 다시 본다"
+      },
+      {
+        "role": "explain",
+        "layout": "H11",
+        "source": [
+          2,
+          3
+        ],
+        "title": "시행되면\n무엇이 **바뀌나**",
+        "items": [
+          {
+            "head": "대상",
+            "text": "AI로 만든 가짜 전문가의 식품 추천"
+          },
+          {
+            "head": "처벌",
+            "text": "5년 이하 징역 또는 5천만 원 이하 벌금"
+          },
+          {
+            "head": "처분",
+            "text": "영업정지 최대 2개월(입법예고안)"
+          },
+          {
+            "head": "표시",
+            "text": "가상인물 표시 의무는 6월 1일부터"
+          }
+        ],
+        "focus": 1
+      },
+      {
+        "role": "evidence",
+        "layout": "H09",
+        "source": [
+          4,
+          5
+        ],
+        "title": "AI 생성물, **올린 사람**도\n표시 의무 추진",
+        "items": [
+          {
+            "head": "게시자",
+            "text": "AI 생성물 올릴 때 표시"
+          },
+          {
+            "head": "플랫폼",
+            "text": "이용자 표시 여부 관리"
+          },
+          {
+            "head": "위변조",
+            "text": "표시 훼손·위변조 금지"
+          }
+        ],
+        "focus": 0,
+        "gain": "고객 계정 운영에도 표시 규칙을 둔다"
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "source": [
+          4,
+          6
+        ],
+        "title": "지금 법과\n**무엇이** 다른가",
+        "body": "지금 AI기본법은 **생성형 AI 서비스 사업자**에게만 표시 의무를 줘요.\n추진 중인 개정은 AI 생성물을 올리는 게시자와 플랫폼까지 넓히는 내용이에요. 국감에선 유통 단계 표시를 더 강화하자는 의견도 나왔어요."
+      },
+      {
+        "role": "turn",
+        "layout": "H01",
+        "icon": "spark",
+        "source": [
+          7,
+          8,
+          9
+        ],
+        "title": "음악에도 AI 라벨,\n**유튜브 뮤직**도 붙인다",
+        "body": "완전·부분·아님 3분류 · 신고 없으면 자체 탐지",
+        "gain": "AI 음원은 곡마다 사용 기록을 남긴다"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "AI 표시와 기록까지 납품한다",
+        "steps": [
+          "얻는 것|소재 점검·교체라는 새 일감",
+          "바꿀 것|계약서에 AI 사용·표시 조항 추가"
+        ]
+      }
+    ],
+    "photos": {
+      "3": "assets/photos/gen/stethoscope_ad.jpg",
+      "6": "assets/photos/gen/contract_sign.jpg"
+    }
+  },
+  "target_personas": [
+    {
+      "id": "P09",
+      "name": "AI 마케팅·콘텐츠 대행사 대표"
+    },
+    {
+      "id": "P08",
+      "name": "AI 자동화 구축 대행사"
+    },
+    {
+      "id": "P10",
+      "name": "AI 교육·컨설팅 강사"
+    }
+  ],
+  "items": [
+    {
+      "story": "mfds",
+      "publisher": "머니투데이",
+      "trust": 4,
+      "published_at": "2026-10-13",
+      "url": "https://www.mt.co.kr/thebio/2026/10/13/2026101314410536614",
+      "title": "식약처, AI 가짜 의사·약사 추천 광고 전면 금지…식품 부당광고 단속 강화",
+      "summary": "오유경 식약처장이 10월 13일 국정감사 업무보고에서 AI로 만든 가짜 의사·약사 추천 광고를 전면 금지하겠다고 밝힘. 화장품 책임판매업자 광고 관리 책임 강화, 처방의약품 명칭의 일반식품 제품명 사용 금지, 정제·캡슐형 일반식품 '의약품 아님' 표시 의무화. 온라인 식품 부당광고 감시에 AI CAPS 활용."
+    },
+    {
+      "story": "mfds",
+      "publisher": "매일일보",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://www.m-i.kr/news/articleView.html?idxno=2005179",
+      "title": "[2026 국감] 식약처, 'AI 감시망' 365일 가동… \"부당광고·마약류 오남용 차단할 것\"",
+      "summary": "AI 가짜 의사·약사 추천 광고 전면 금지. AI 기술로 온라인 부당광고를 신속 차단."
+    },
+    {
+      "story": "mfds",
+      "publisher": "데일리팜",
+      "trust": 3,
+      "published_at": "2026-08-07",
+      "url": "https://www.dailypharm.com/user/news/341236",
+      "title": "AI 약사 내세운 식품 부당광고 제동…행정처분 신설",
+      "summary": "법률 제21707호(2026년 5월 26일 공포, 2026년 11월 27일 시행)의 후속 조치. AI로 만든 가상 인물을 의사·치과의사·한의사·수의사·약사·한약사·대학교수 등 전문가로 오인하게 해 식품을 추천하는 광고. 2026년 8월 7일 입법예고로 최고 영업정지 2개월 추진. 전문가가 연구·개발에 직접 참여한 사실만 객관적으로 나타내는 광고는 처분 대상에서 제외.",
+      "notes": "게재일 미확인 — 입법예고 시점 기준"
+    },
+    {
+      "story": "mfds",
+      "publisher": "디지털마케터(정리)",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://www.digitalmarketer.co.kr/insights/ai-ad-labeling-korea-guide",
+      "title": "AI 광고 표시 의무 총정리: 대상, 사례, 처벌 범위",
+      "summary": "AI 가짜 의사·약사의 식품 추천 광고는 2026년 11월 27일부터 금지, 위반 시 5년 이하 징역 또는 5천만원 이하 벌금. AI 가상인물 추천·보증 광고의 '가상인물' 표시 의무는 2026년 6월 1일부터 시행.",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    },
+    {
+      "story": "kcc",
+      "publisher": "MTN(머니투데이방송)",
+      "trust": 4,
+      "published_at": "2026-09-30",
+      "url": "https://news.mtn.co.kr/news-detail/2026093017122478426",
+      "title": "AI 생성물 표시 의무화 추진…플랫폼도 관리 책임 진다",
+      "summary": "방미통위가 정보통신망법 개정 추진: AI 생성물 게시자 표시 의무, 표시 훼손·위변조 금지, 포털·플랫폼 사업자에 이용자 표시 여부 관리 책임 부과. 추천 알고리즘 작동 원리·주요 변경사항 공개 제도화. 개정은 올해 12월까지 추진. 현행 AI기본법은 생성형 AI 서비스 사업자에게 표시 의무를 주고, AI를 도구로 쓰는 이용자는 의무 대상이 아님."
+    },
+    {
+      "story": "kcc",
+      "publisher": "전자신문",
+      "trust": 4,
+      "published_at": "2026-10-12",
+      "url": "https://www.etnews.com/20261012000334",
+      "title": "[2026 국감] 김종철 “알고리즘 투명성 확보”…이진숙 제척 논란에 국감 한때 중단",
+      "summary": "국감에서 김종철 방미통위원장이 AI 생성물 표시제와 추천 알고리즘 투명성 제고 추진을 밝힘."
+    },
+    {
+      "story": "kcc",
+      "publisher": "디지털투데이",
+      "trust": 3,
+      "published_at": "2026-10-12",
+      "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=706574",
+      "title": "[국감2026] 성착취물·마약 거래글에 AI챗봇까지…'플랫폼 책임' 부각",
+      "summary": "AI 생성 이미지·영상의 유통 단계 표시 의무 강화와 플랫폼 사업자 관리 책임 구체화 의견이 제기됨."
+    },
+    {
+      "story": "ytmusic",
+      "publisher": "TechCrunch",
+      "trust": 4,
+      "published_at": "2026-10-14",
+      "url": "https://techcrunch.com/2026/10/14/youtube-music-launches-new-labels-as-ai-generated-music-floods-streaming-platforms",
+      "title": "YouTube Music launches new labels as AI-generated music floods streaming platforms",
+      "summary": "유튜브 뮤직이 10월 14일 AI 생성 음악 라벨 도입. 곡 재생 화면에 표시."
+    },
+    {
+      "story": "ytmusic",
+      "publisher": "디지털투데이",
+      "trust": 3,
+      "published_at": "2026-10-15",
+      "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=707316",
+      "title": "유튜브 뮤직, AI 음악 '완전 생성'·'부분 생성' 라벨 붙인다",
+      "summary": "완전 생성형·부분 생성형·생성형 AI 아님 3분류. 오토튠 같은 음정 보정만 쓴 곡은 '아님'. 라벨은 유튜브 본 앱으로 확대.",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    },
+    {
+      "story": "ytmusic",
+      "publisher": "Music Business Worldwide",
+      "trust": 3,
+      "published_at": "2026-10-14",
+      "url": "https://www.musicbusinessworldwide.com/youtube-music-starts-labeling-ai-generated-songs-using-partner-disclosures-and-its-own-detection-tools/",
+      "title": "YouTube Music starts labeling AI-generated songs, using partner disclosures and its own detection tools",
+      "summary": "음악 파트너(레이블·유통사) 신고와 자체 탐지 도구로 AI 생성 곡을 식별해 라벨을 붙임. 신고가 없으면 다른 신호로 판단. AI를 썼다는 이유만으로 수익 창출 자격을 잃지는 않음."
+    }
+  ],
+  "verification": {
+    "issues": [
+      "위험 키워드 포함 출처: ['금지']"
+    ],
+    "status": "needs_review",
+    "low_trust_sources": [
+      "Music Business Worldwide",
+      "데일리팜",
+      "디지털마케터(정리)",
+      "디지털투데이",
+      "매일일보"
+    ]
+  },
+  "stories": [
+    {
+      "id": "mfds",
+      "title": "AI 가짜 의사·약사 추천 광고 금지(11월 27일 시행)",
+      "confidence": "verified",
+      "publishers": [
+        "데일리팜",
+        "디지털마케터(정리)",
+        "매일일보",
+        "머니투데이"
+      ],
+      "buzz": 0,
+      "components": {},
+      "personas": [
+        "P09",
+        "P10"
+      ],
+      "signals": []
+    },
+    {
+      "id": "kcc",
+      "title": "AI 생성물 게시자 표시 의무·플랫폼 관리 책임 추진",
+      "confidence": "verified",
+      "publishers": [
+        "mtn(머니투데이방송)",
+        "디지털투데이",
+        "전자신문"
+      ],
+      "buzz": 0,
+      "components": {},
+      "personas": [
+        "P02",
+        "P03",
+        "P06",
+        "P07",
+        "P09"
+      ],
+      "signals": []
+    },
+    {
+      "id": "ytmusic",
+      "title": "유튜브 AI 음악 '완전·부분 생성형' 라벨",
+      "confidence": "verified",
+      "publishers": [
+        "music business worldwide",
+        "techcrunch",
+        "디지털투데이"
+      ],
+      "buzz": 0,
+      "components": {},
+      "personas": [
+        "P02",
+        "P03"
+      ],
+      "signals": []
+    }
+  ],
+  "slides": [
+    "01.png",
+    "02.png",
+    "03.png",
+    "04.png",
+    "05.png",
+    "06.png",
+    "07.png",
+    "08.png"
+  ]
+}

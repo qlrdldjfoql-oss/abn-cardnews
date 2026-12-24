@@ -1,0 +1,27 @@
+# 심플 표지 시안 3종 — 제목·부제·정보 한 줄만 남긴 판.
+#   python report/build.py report/cover_simple.yaml   →  output/_report/cover_simple/pages/01~03.png
+#   S1 type(글자만, 검정) · S2 center(가운데, 흰 면) · S3 band(위 흑백 사진 띠)
+meta:
+  template: read
+  brand: ABN-i
+  title: AI Insight Report
+  issue: "2026.10"
+
+slides:
+  - &cover
+    type: cover
+    layout: type
+    title: "광고비 쓰기 전에,\n**전화**부터 받으세요"
+    subtitle: "동네 미용실이 AI 예약 비서를\n4주 써 본 이야기 (가상 사례)"
+    facts:
+      - {label: "발행", value: "2026. 10. 17"}
+      - {label: "실험 기간", value: "2026. 9. 7 – 10. 4 (4주)"}
+
+  - <<: *cover
+    layout: center
+    tone: paper
+
+  - <<: *cover
+    layout: band
+    subtitle: "동네 미용실이 AI 예약 비서를 4주 써 본 이야기 (가상 사례)"
+    photo: {src: assets/photos/gen/phone_call_shop_2.jpg, mode: bw, focus: [0.5, 0.63], box: [1920, 560]}

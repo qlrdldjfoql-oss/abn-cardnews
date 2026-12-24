@@ -1,0 +1,9 @@
+AI로 서비스 만드는 분들, 이번 주는 이 3개만 보세요 👇
+
+· 구글 최신 모델 Gemini 4 Argon 정식 출시 — 11월 30일까지 할인가 (입력 $2 / 출력 $10, 백만 토큰당)
+· MS 자체 AI 칩 '마이아 300' — 2027년부터 MS 서비스 AI 처리를 자체 칩으로
+· 미국 8개 주, 챗GPT 고소 — 미성년자가 쓸 수 있는 서비스라면 안전 설계가 리스크 관리
+
+#AI뉴스 #AI스타트업 #LLM #개발자 #ABNi
+
+출처: https://ai.google.dev/gemini-api/docs/generate-content/latest-model / https://venturebeat.com/technology/google-makes-gemini-4-argon-broadly-available-with-limited-time-low-api-pricing-of-2-10-per-1m-token / https://www.marktechpost.com/2026/10/13/google-gemini-4-argon-api-release/ / https://news.microsoft.com/source/emea/2026/10/microsoft-announces-maia-300-its-next-generation-custom-ai-chip/ / https://www.cnbc.com/2026/10/12/microsoft-will-mainly-use-its-maia-chips-for-ai-inference.html / https://www.bloomberg.com/news/articles/2026-10-12/microsoft-prepares-to-put-gigawatts-of-its-chips-in-data-centers / https://www.cnbc.com/2026/10/14/openai-sued-by-8-states-over-chatgpt-safety-concerns-.html / https://fortune.com/2026/10/15/eight-states-sue-openai-saying-chatgpt-hurt-kids-and-lied-to-adults/ / https://www.usnews.com/news/top-news/articles/2026-10-14/eight-us-states-sue-openai-claiming-chatgpt-harms-children

@@ -1,0 +1,218 @@
+{
+  "series": "news",
+  "segment": "S3",
+  "date": "2026-10-21",
+  "research_note": "WebSearch 교차검증(2026-10-16). 각 소식은 서로 다른 매체 2곳 이상에서 확인. 요약은 검색 결과 기준이며 원문 페이지는 이 환경에서 열 수 없었음. 발행일보다 앞서 미리 만든 덱 — 발행 전 최신 상황 재확인 필요.",
+  "stories": [
+    {
+      "id": "gads",
+      "title": "구글 애즈 채널 우선순위·예산 배분"
+    },
+    {
+      "id": "metabrowse",
+      "title": "메타 상품 둘러보기 기본 적용(10/28)"
+    },
+    {
+      "id": "metaterms",
+      "title": "메타 상업 약관 — 비즈니스 사이트 AI 학습(10/30)"
+    }
+  ],
+  "sources": [
+    {
+      "story": "gads",
+      "publisher": "Google",
+      "trust": 5,
+      "published_at": "2026-10-15",
+      "url": "https://blog.google/products/ads-commerce/channel-prioritization-budget-allocation/",
+      "title": "New Google Ads channel prioritization and budget controls",
+      "summary": "From 2026-10-15 rolling out: optional channel prioritization (High/Low) across Search, Shopping, Performance Max and Demand Gen; every channel defaults to High."
+    },
+    {
+      "story": "gads",
+      "publisher": "Search Engine Land",
+      "trust": 4,
+      "published_at": "2026-10-15",
+      "url": "https://searchengineland.com/google-ads-introduces-channel-prioritization-and-budget-allocation-controls-495946",
+      "title": "Google Ads introduces channel prioritization and budget allocation controls",
+      "summary": "Low-priority channels get a daily cap as a percentage of the campaign's average daily budget; setting 0% stops spend on that channel; allocation is best-effort, not guaranteed. Cannot be set from manager accounts; API and Editor support coming soon."
+    },
+    {
+      "story": "gads",
+      "publisher": "Search Engine Roundtable",
+      "trust": 3,
+      "published_at": "2026-10-15",
+      "url": "https://www.seroundtable.com/google-ads-channel-prioritization-budget-allocation-42297.html",
+      "title": "New Google Ads Controls: Channel Prioritization & Budget Allocation",
+      "summary": "Advertisers mark channels High or Low priority; Google funds High-priority channels first."
+    },
+    {
+      "story": "metabrowse",
+      "publisher": "PPC Land",
+      "trust": 3,
+      "published_at": "2026-10-15",
+      "url": "https://ppc.land/meta-will-turn-on-product-browsing-in-existing-ads-on-october-28/",
+      "title": "Meta will turn on product browsing in existing ads on October 28",
+      "summary": "Starting 2026-10-28 (October 28) Meta adds product browsing to existing Facebook and Instagram ads unless advertisers opt out before that date; a tap can open product details inside the app instead of the advertiser's site. Meta cites a test of about 117,700 advertisers (약 11만 7,700곳), August 6–21, showing 3% more conversions on average."
+    },
+    {
+      "story": "metabrowse",
+      "publisher": "Relevant Audience",
+      "trust": 2,
+      "published_at": "2026-10-14",
+      "url": "https://www.relevantaudience.com/meta/meta-product-browsing-existing-ads-october-28/",
+      "title": "Meta product browsing turns on 28 Oct: how to opt out",
+      "summary": "Opt out via the notice before the date or per ad in Advantage+ Creative and Destination settings. Commentary warns of possible conversion drops for niche or licensed products."
+    },
+    {
+      "story": "metabrowse",
+      "publisher": "MediaPost",
+      "trust": 3,
+      "published_at": "2026-10-15",
+      "url": "https://www.mediapost.com/publications/article/418790/meta-wants-to-take-performance-through-purchase.html",
+      "title": "Meta Wants To Take Performance Through Purchase",
+      "summary": "Meta pushes product browsing in ads ahead of the holidays."
+    },
+    {
+      "story": "metaterms",
+      "publisher": "Northeast Times",
+      "trust": 2,
+      "published_at": "2026-10-16",
+      "url": "https://northeasttimes.com/2026/10/16/meta-terms-taking-effect-oct-30-let-it-scrape-business-websites-for-ai-training/",
+      "title": "Meta Terms Taking Effect Oct. 30 Let It Scrape Business Websites for AI Training",
+      "summary": "Meta's updated commercial terms take effect 2026-10-30 (October 30); per Nieman Lab reporting they let Meta crawl websites associated with business accounts on Facebook, Instagram or WhatsApp and use the content for AI training. Reports say there is no business-account opt-out."
+    },
+    {
+      "story": "metaterms",
+      "publisher": "Windows Report",
+      "trust": 2,
+      "published_at": "2026-10-15",
+      "url": "https://windowsreport.com/metas-new-terms-could-let-it-scrape-news-sites-to-train-its-ai/",
+      "title": "Meta's New Terms Could Let It Scrape News Sites to Train Its AI",
+      "summary": "Meta told Nieman Lab that site owners can still control access with robots.txt (crawler meta-externalagent) and that its crawling practices do not change."
+    }
+  ],
+  "deck": {
+    "hook_angle": "광고 플랫폼이 AI 기본값을 바꾸는 달 — 대행사가 먼저 챙길 날짜와 설정",
+    "title": "광고 플랫폼,\nAI **기본값**이 바뀐다",
+    "subtitle": "대행판 · 메타, 10월 28일부터 기존 광고에 상품 둘러보기",
+    "cover_stat": {
+      "value": "10.28"
+    },
+    "caption": "광고주 계정, 이번 달에 세 군데가 바뀌어요 📅\n\n· 15일~ 구글 애즈: 채널별 우선순위(높음·낮음)와 예산 상한(%) 설정 가능\n· 28일~ 메타: 기존 광고에 '상품 둘러보기' 자동 적용 (미리 해제 가능). 메타 테스트 평균 전환 3%↑\n· 30일~ 메타 새 상업 약관: 비즈니스 계정 연결 사이트를 AI 학습에 쓸 수 있다는 보도. 메타는 robots.txt로 막을 수 있다고 설명\n\n고객사 계정 점검 일정 잡아 두세요.\n\n#광고대행 #구글애즈 #메타광고 #퍼포먼스마케팅 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H04",
+        "title": "이번 달 광고 계정,\n세 곳이 바뀐다",
+        "steps": [
+          "구글 예산 통제",
+          "메타 기본값",
+          "메타 약관"
+        ],
+        "icons": [
+          "coins",
+          "megaphone",
+          "doc"
+        ],
+        "body": "15일 · 28일 · 30일",
+        "gain": "고객사 계정 점검이 곧 새 일감"
+      },
+      {
+        "role": "evidence",
+        "layout": "H01",
+        "icon": "search",
+        "source": [
+          0,
+          1
+        ],
+        "title": "구글 애즈,\n채널별로 **예산**을 나눈다",
+        "bullets": [
+          "검색",
+          "쇼핑",
+          "PMax",
+          "디맨드젠"
+        ],
+        "body": "높음·낮음 우선순위 · 낮음엔 % 상한",
+        "gain": "AI 자동 배분에 다시 손잡이가 생겼다"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "source": [
+          0,
+          1
+        ],
+        "title": "설정할 때\n알아둘 **세 가지**",
+        "items": [
+          {
+            "head": "기본값",
+            "text": "모든 채널이 '높음'으로 시작해요"
+          },
+          {
+            "head": "0%",
+            "text": "낮음 채널에 0%를 주면 지출이 멈춰요"
+          },
+          {
+            "head": "한계",
+            "text": "보장은 아니고, 관리자 계정에선 못 해요"
+          }
+        ]
+      },
+      {
+        "role": "evidence",
+        "layout": "H01",
+        "icon": "megaphone",
+        "source": [
+          3,
+          4
+        ],
+        "title": "메타, 기존 광고에\n**상품 둘러보기**",
+        "body": "28일부터 자동 적용 · 탭하면 앱 안 상품 화면",
+        "gain": "클릭이 사이트 대신 앱 안에 머문다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H02",
+        "icon": "card",
+        "source": [
+          3,
+          4
+        ],
+        "stats": [
+          {
+            "value": "3%"
+          }
+        ],
+        "title": "메타가 내민 근거,\n평균 전환",
+        "body": "광고주 약 11만 7,700곳 · 8월 6~21일 테스트",
+        "gain": "니치·라이선스 상품은 해제를 검토"
+      },
+      {
+        "role": "turn",
+        "layout": "H10",
+        "source": [
+          6,
+          7
+        ],
+        "title": "그리고 30일,\n**사이트 수집** 약관",
+        "body": "메타 새 상업 약관이 30일 시행돼요. 보도에 따르면 비즈니스 계정과 연결된 웹사이트를 AI 학습에 쓸 수 있어요.\n메타는 robots.txt로 접근을 막을 수 있다고 밝혔어요.",
+        "gain": "고객사 사이트 robots.txt 점검이 새 업무"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "AI 기본값,\n먼저 아는 쪽이 이긴다",
+        "steps": [
+          "얻는 것|고객사 계정 점검이라는 새 일감",
+          "바꿀 것|28일 전 메타 설정, 30일 전 robots.txt 확인"
+        ]
+      }
+    ],
+    "target_personas": [
+      "P09",
+      "P08"
+    ],
+    "cover_icon": "megaphone",
+    "point": "AI 기본값, 먼저 아는 쪽이 이긴다"
+  }
+}

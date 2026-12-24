@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+data/*.db
+.env
+output/*
+!output/발행/
+*.pyc
+.pytest_cache/
+data/alerts.log

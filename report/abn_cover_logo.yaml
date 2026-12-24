@@ -1,0 +1,22 @@
+# ABN-i 로고(레드 사자·태양 심볼) 표지 3종 — 검정 면.
+#   python report/build.py report/abn_cover_logo.yaml   →  output/_report/abn_cover_logo/pages/01~03.png
+#   E1 emblem(가운데 정렬) · E2 emblem_side(왼쪽 심볼 + 오른쪽 글) · E3 emblem_bleed(크게 잘린 심볼 + 왼쪽 글)
+# 로고 파일: assets/brand/abni_emblem.png (사용자가 준 로고에서 심볼만 잘라 배경을 순수 검정으로 맞춤)
+meta:
+  template: read
+  brand: ABN-i
+  title: Weekly AI Insight
+  issue: "2026. 10. 12 – 10. 18"
+
+slides:
+  - &brand
+    type: brand
+    layout: emblem
+    tone: dark
+    emblem: assets/brand/abni_emblem.png
+    series: "Weekly AI Insight"
+    issue: "2026. 10. 12 – 10. 18"
+    word: "ABN-i"
+    full: "AI Business Network Insight"
+  - {<<: *brand, layout: emblem_side}
+  - {<<: *brand, layout: emblem_bleed}

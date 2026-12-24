@@ -1,0 +1,19 @@
+# 격주판 ABN-i 표지(2026년 10월 1·2주) — report/abn_cover.yaml 확정 디자인 그대로, 시리즈 이름·주제·기간만 바꿈.
+meta:
+  template: read
+  brand: ABN-i
+  title: Weekly AI Insight
+  issue: "2026. 10. 1 – 10. 16"
+
+slides:
+  - type: brand
+    layout: bleed_b
+    fx: scan
+    tone: dark
+    emblem: assets/brand/abni_emblem.png
+    word: "ABN-i"
+    full: "AI Business Network Insight"
+    series: "Weekly AI Insight"
+    title_en: "Weekly\nAI Insight"
+    topic: "AI가 손님과 가게 __**사이**에 들어온다__"   # __굵게__ · **레드**
+    issue: "2026. 10. 1 – 10. 16"

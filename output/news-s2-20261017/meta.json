@@ -1,0 +1,248 @@
+{
+  "deck_id": "news-s2-20261017",
+  "series": "news",
+  "segment": "S2",
+  "label": "AI 뉴스 · 사장님판",
+  "issue": "No.02 · 2026.10.17",
+  "domain": null,
+  "style": "duo",
+  "deck": {
+    "target_personas": [
+      "P05",
+      "P04",
+      "P06"
+    ],
+    "cover_icon": "store",
+    "title": "손님이 **카톡**으로\n주문하는 날이 온다",
+    "subtitle": "사장님판 · 카카오, 연말 AI 이용자 1000만 목표",
+    "caption": "가게·쇼핑몰 사장님이 알아야 할 이번 주 플랫폼 소식 👇\n\n· 카카오, 카톡 대화 안에서 주문·결제하는 AI 에이전트 전략 발표 (10월 13일). 첫 연동은 쿠팡이츠 배달, 출시 시점은 미정\n· 연말까지 카톡 AI 서비스 월간 이용자 1000만 명 목표, 2027년부터 수익화\n· 네이버 스마트스토어 '스토어 콘텐츠' 도입 — 판매자가 직접 만든 소개·홍보 콘텐츠를 스토어 여러 지면에 노출\n\n#사장님 #소상공인 #스마트스토어 #카카오톡 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H01",
+        "icon": "store",
+        "title": "손님이 들어오는\n**입구**가 바뀐다",
+        "body": "검색창에서 대화창·콘텐츠로",
+        "gain": "가게를 보여줄 새 자리가 생긴다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H04",
+        "title": "카톡 대화가\n주문 창이 된다",
+        "source": [
+          0,
+          1
+        ],
+        "steps": [
+          "먹고 싶다고 말하면",
+          "AI가 메뉴 제안",
+          "채팅방에서 결제"
+        ],
+        "icons": [
+          "chat",
+          "spark",
+          "card"
+        ],
+        "body": "첫 연동은 쿠팡이츠 배달 · 출시일 미정",
+        "gain": "배달 가게에 새 주문 통로가 열린다"
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "title": "들어가려면,\n**숙제**도 있다",
+        "source": [
+          0,
+          1
+        ],
+        "body": "카카오는 카톡 AI를 2027년부터 본격적으로 수익화할 계획이에요.\n쇼핑·배달·예약 업체가 들어가려면 **개발 비용**과 **매출 배분**이 과제로 꼽혀요."
+      },
+      {
+        "role": "evidence",
+        "layout": "H01",
+        "icon": "bag",
+        "title": "스마트스토어,\n이제 **콘텐츠**로 판다",
+        "source": 3,
+        "gain": "상품 소개 콘텐츠가 곧 노출 자리"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "title": "스토어 콘텐츠,\n이렇게 **작동**한다",
+        "source": [
+          3,
+          4
+        ],
+        "items": [
+          {
+            "head": "만드는 사람",
+            "text": "판매자가 직접 소개·홍보 콘텐츠를 올려요"
+          },
+          {
+            "head": "보이는 곳",
+            "text": "스토어 안 여러 지면에 연동돼 노출돼요"
+          },
+          {
+            "head": "왜 지금",
+            "text": "네이버가 '발견형 쇼핑' 경쟁에 나섰어요"
+          }
+        ]
+      },
+      {
+        "role": "turn",
+        "layout": "H05",
+        "title": "카톡은 예고,\n네이버는 시작",
+        "left": {
+          "label": "카톡 주문",
+          "icon": "chat",
+          "desc": "배달 음식부터|출시일 미정"
+        },
+        "right": {
+          "label": "스토어 콘텐츠",
+          "icon": "store",
+          "desc": "스마트스토어 판매자|이번 주 도입"
+        },
+        "gain": "지금 움직일 곳은 네이버, 지켜볼 곳은 카톡"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "손님은 검색보다\n대화와 콘텐츠로 온다",
+        "steps": [
+          "얻는 것|가게를 보여줄 새 통로 두 곳",
+          "바꿀 것|사진만이 아니라 '설명하는' 콘텐츠로"
+        ]
+      }
+    ],
+    "cover_stat": {
+      "value": "1000만"
+    },
+    "point": "손님은 검색보다 대화와 콘텐츠로 온다",
+    "hook_angle": "손님이 들어오는 길이 대화창·콘텐츠로 — 외식 사장·셀러·1인 브랜드의 새 판매 통로",
+    "photos": {
+      "1": "assets/photos/scenes/chat.png",
+      "4": "assets/photos/coins.png",
+      "7": "assets/photos/clock_motion.png"
+    }
+  },
+  "target_personas": [
+    {
+      "id": "P05",
+      "name": "배달·홀 겸업 외식 사장"
+    },
+    {
+      "id": "P04",
+      "name": "스마트스토어·자사몰 셀러"
+    },
+    {
+      "id": "P06",
+      "name": "인스타 기반 1인 브랜드 운영자"
+    }
+  ],
+  "items": [
+    {
+      "story": "kakao",
+      "publisher": "뉴스핌",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://www.newspim.com/news/view/20261013000547",
+      "title": "\"생수 주문해줘\" 한 마디면 OK...카카오, 카톡에 에이전트 AI 심는다",
+      "summary": "카카오가 13일 개발자 행사 if(kakao)26에서 카카오톡 에이전트 AI 전략 발표. 대화 맥락에서 주문 의도를 파악해 메뉴를 제안하고 채팅방 안에서 결제까지. 외부 쇼핑·배달·예약 업체 입장에선 개발비용·매출 배분이 과제."
+    },
+    {
+      "story": "kakao",
+      "publisher": "아시아경제",
+      "trust": 4,
+      "published_at": "2026-08-06",
+      "url": "https://www.asiae.co.kr/article/2026080610594278384",
+      "title": "카톡서 쿠팡이츠 배달주문…\"연내 AI 서비스 이용자 1000만명\"(종합)",
+      "summary": "첫 AI 에이전트 협력 분야는 배달, 쿠팡이츠와 연동. 연말까지 카카오톡 AI 서비스 월간 이용자(MAU) 1000만명 목표, 2027년부터 본격 수익화 계획."
+    },
+    {
+      "story": "kakao",
+      "publisher": "비즈한국",
+      "trust": 3,
+      "published_at": "2026-10-14",
+      "url": "https://bizhankook.com/articles/kakaotalk-ai-assistant-features.html",
+      "title": "카톡서 쓰는 에이전트 AI '카나나 스페이스' 베일 벗었다",
+      "summary": "카카오톡에서 쓰는 에이전트 AI 카나나 스페이스 공개."
+    },
+    {
+      "story": "naver",
+      "publisher": "서울경제TV",
+      "trust": 3,
+      "published_at": "2026-10-15",
+      "url": "https://www.sentv.co.kr/article/view/sentv202610150151",
+      "title": "\"판매자가 상품 소개·홍보까지\"…네이버, '스토어 콘텐츠' 도입",
+      "summary": "네이버 스마트스토어에 판매자가 직접 콘텐츠를 만들어 상품을 소개·홍보하는 '스토어 콘텐츠' 도입. 등록한 콘텐츠는 스토어 내 다양한 지면에 연동해 노출."
+    },
+    {
+      "story": "naver",
+      "publisher": "전자신문",
+      "trust": 4,
+      "published_at": "2026-10-13",
+      "url": "https://www.etnews.com/20261013000155",
+      "title": "네이버, 스마트스토어에 '콘텐츠' 입힌다…이커머스 '발견형 쇼핑' 경쟁",
+      "summary": "네이버가 스마트스토어에 콘텐츠를 입혀 발견형 쇼핑 경쟁에 나섬."
+    }
+  ],
+  "verification": {
+    "issues": [],
+    "status": "needs_review",
+    "low_trust_sources": [
+      "뉴스핌",
+      "비즈한국",
+      "서울경제TV"
+    ]
+  },
+  "stories": [
+    {
+      "id": "kakao",
+      "title": "카카오톡 AI 에이전트",
+      "confidence": "verified",
+      "publishers": [
+        "뉴스핌",
+        "비즈한국",
+        "아시아경제"
+      ],
+      "buzz": 0,
+      "components": {},
+      "personas": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P07"
+      ],
+      "signals": []
+    },
+    {
+      "id": "naver",
+      "title": "네이버 스토어 콘텐츠",
+      "confidence": "verified",
+      "publishers": [
+        "서울경제tv",
+        "전자신문"
+      ],
+      "buzz": 0,
+      "components": {},
+      "personas": [
+        "P03",
+        "P04",
+        "P06",
+        "P09"
+      ],
+      "signals": []
+    }
+  ],
+  "slides": [
+    "01.png",
+    "02.png",
+    "03.png",
+    "04.png",
+    "05.png",
+    "06.png",
+    "07.png",
+    "08.png"
+  ]
+}

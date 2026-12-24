@@ -1,0 +1,50 @@
+{# ABN-i 선 아이콘: 가는 흰 선(currentColor) + 레드 포인트(.ac) 하나. viewBox 120. DESIGN.md 4장 '선과 도형의 문법' #}
+{% macro icon(name, size=170) -%}
+<svg class="ico" width="{{ size }}" height="{{ size }}" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+{%- if name == 'tag' -%}
+<path d="M62 16H100V54L56 98 18 60Z"/><circle class="ac" cx="84" cy="32" r="7"/><path d="M44 62l18 18M52 54l18 18" opacity=".5"/>
+{%- elif name == 'factory' -%}
+<path d="M14 100V58l24 14V58l24 14V58l24 14V30h16v70Z"/><path d="M14 100h92"/><rect class="ac" x="30" y="80" width="14" height="12"/><path d="M58 86h12M80 86h12" opacity=".6"/>
+{%- elif name == 'gavel' -%}
+<g transform="rotate(-45 50 42)"><rect x="24" y="31" width="52" height="22" rx="3"/><path d="M34 31v22M66 31v22"/></g><path d="M58 50l38 38" stroke-width="5"/><rect class="ac" x="14" y="94" width="56" height="12" rx="2"/>
+{%- elif name == 'ban' -%}
+<circle cx="60" cy="60" r="42"/><path class="ac" d="M31 31l58 58" stroke-width="5"/>
+{%- elif name == 'chip' -%}
+<rect x="30" y="30" width="60" height="60" rx="4"/><rect class="ac" x="46" y="46" width="28" height="28"/><path d="M42 16v14M60 16v14M78 16v14M42 90v14M60 90v14M78 90v14M16 42h14M16 60h14M16 78h14M90 42h14M90 60h14M90 78h14"/>
+{%- elif name == 'coins' -%}
+<ellipse cx="60" cy="88" rx="34" ry="10"/><path d="M26 88V72M94 88V72"/><ellipse cx="60" cy="72" rx="34" ry="10"/><path d="M26 72V56M94 72V56"/><ellipse class="ac" cx="60" cy="40" rx="34" ry="10"/><path d="M26 40v16c0 6 15 10 34 10s34-4 34-10V40" />
+{%- elif name == 'doc' -%}
+<path d="M30 12h42l20 20v76H30Z"/><path d="M72 12v20h20"/><path d="M42 54h36M42 68h36M42 82h24" opacity=".6"/><path class="ac" d="M42 40h22"/>
+{%- elif name == 'megaphone' -%}
+<g transform="translate(-10 -10) scale(1.16)"><path d="M18 52v20h14l40 22V30L32 52Z"/><path d="M32 72l8 26h12l-6-24"/><path class="ac" d="M86 46c6 8 6 24 0 32M96 38c10 14 10 34 0 48"/></g>
+{%- elif name == 'chat' -%}
+<path d="M16 24h88v58H50L30 100V82H16Z"/><circle class="ac dot" cx="40" cy="53" r="5"/><circle class="ac dot" cx="60" cy="53" r="5"/><circle class="ac dot" cx="80" cy="53" r="5"/>
+{%- elif name == 'user' -%}
+<circle class="ac" cx="60" cy="40" r="20"/><path d="M22 104c4-22 20-34 38-34s34 12 38 34"/>
+{%- elif name == 'shirt' -%}
+<path d="M42 16l-26 16 10 20 12-6v58h44V46l12 6 10-20-26-16c-2 8-8 12-18 12s-16-4-18-12Z"/><path class="ac" d="M50 70h20"/>
+{%- elif name == 'card' -%}
+<rect x="12" y="28" width="96" height="64" rx="6"/><path class="ac" d="M12 46h96" stroke-width="5"/><path d="M26 76h24M60 76h12" opacity=".6"/>
+{%- elif name == 'bag' -%}
+<path d="M24 40h72l-6 66H30Z"/><path class="ac" d="M44 40V32a16 16 0 0 1 32 0v8"/>
+{%- elif name == 'phone' -%}
+<rect x="36" y="12" width="48" height="96" rx="9"/><path d="M52 22h16" opacity=".6"/><circle class="ac" cx="60" cy="94" r="5"/>
+{%- elif name == 'laptop' -%}
+<rect x="24" y="26" width="72" height="50" rx="4"/><path d="M12 90h96l-8-14H20Z"/><path class="ac" d="M52 83h16"/>
+{%- elif name == 'camera' -%}
+<rect x="14" y="34" width="92" height="62" rx="8"/><path d="M42 34l8-12h20l8 12"/><circle class="ac" cx="60" cy="65" r="17"/>
+{%- elif name == 'sliders' -%}
+<path d="M20 36h16M52 36h48M20 60h48M84 60h16M20 84h24M60 84h40"/><circle cx="44" cy="36" r="8"/><circle class="ac" cx="76" cy="60" r="8"/><circle cx="52" cy="84" r="8"/>
+{%- elif name == 'search' -%}
+<circle cx="52" cy="52" r="30"/><path d="M74 74l30 30" stroke-width="3"/><path class="ac" d="M38 52a14 14 0 0 1 14-14"/>
+{%- elif name == 'robot' -%}
+<rect x="24" y="40" width="72" height="54" rx="10"/><path d="M60 40V24"/><circle class="ac dot" cx="60" cy="20" r="6"/><circle cx="46" cy="64" r="6"/><circle cx="74" cy="64" r="6"/><path d="M48 80h24"/><path d="M14 58v18M106 58v18"/>
+{%- elif name == 'spark' -%}
+<path d="M60 12c4 26 10 32 36 36-26 4-32 10-36 36-4-26-10-32-36-36 26-4 32-10 36-36Z"/><path class="ac" d="M94 82c2 10 4 12 14 14-10 2-12 4-14 14-2-10-4-12-14-14 10-2 12-4 14-14Z"/>
+{%- elif name == 'shield' -%}
+<path d="M60 12l38 14v30c0 26-16 44-38 52-22-8-38-26-38-52V26Z"/><path class="ac" d="M42 60l12 12 24-26"/>
+{%- elif name == 'store' -%}
+<path d="M18 46l8-26h68l8 26"/><path d="M18 46c0 8 7 12 14 12s14-4 14-12c0 8 7 12 14 12s14-4 14-12c0 8 7 12 14 12s14-4 14-12"/><path d="M24 58v46h72V58"/><rect class="ac" x="50" y="76" width="20" height="28"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}

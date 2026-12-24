@@ -1,0 +1,162 @@
+{
+  "series": "news",
+  "date": "2026-10-16",
+  "research_note": "WebSearch 교차검증(2026-10-16). 각 소식은 서로 다른 매체 2곳 이상에서 확인. 요약은 검색 결과 기준이며 원문 페이지는 이 환경에서 열 수 없었음.",
+  "stories": [
+    {
+      "id": "argon",
+      "title": "Gemini 4 Argon 정식 출시"
+    },
+    {
+      "id": "suit",
+      "title": "미국 8개 주 OpenAI 소송"
+    },
+    {
+      "id": "kr",
+      "title": "정부 피지컬 AI 예산안 3배"
+    }
+  ],
+  "sources": [
+    {
+      "story": "argon",
+      "publisher": "Google AI for Developers",
+      "trust": 5,
+      "published_at": "2026-10-13",
+      "url": "https://ai.google.dev/gemini-api/docs/generate-content/latest-model",
+      "title": "What's new in Gemini 4 Argon",
+      "summary": "Gemini 4 Argon (model ID gemini-4-argon) is available through the Gemini API and Google AI Studio."
+    },
+    {
+      "story": "argon",
+      "publisher": "VentureBeat",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://venturebeat.com/technology/google-makes-gemini-4-argon-broadly-available-with-limited-time-low-api-pricing-of-2-10-per-1m-token",
+      "title": "Google makes Gemini 4 Argon broadly available with limited-time low API pricing of $2/$10 per 1M token",
+      "summary": "Generally available in the Gemini API on 2026-10-13 for paid tiers only (not on the free tier). Introductory pricing $2 per million input tokens and $10 per million output tokens through November 30 (2026-11-30), then $4 input and $20 output. Aimed at long-horizon work such as code migration and enterprise research."
+    },
+    {
+      "story": "argon",
+      "publisher": "MarkTechPost",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://www.marktechpost.com/2026/10/13/google-gemini-4-argon-api-release/",
+      "title": "Google Releases Gemini 4 Argon API With 1M Token Output Limit",
+      "summary": "Unified 1M-token input/output limit and tunable thinking levels."
+    },
+    {
+      "story": "suit",
+      "publisher": "CNBC",
+      "trust": 4,
+      "published_at": "2026-10-14",
+      "url": "https://www.cnbc.com/2026/10/14/openai-sued-by-8-states-over-chatgpt-safety-concerns-.html",
+      "title": "OpenAI sued by 8 states over ChatGPT safety concerns",
+      "summary": "Eight U.S. states (Iowa, Kansas, Nebraska, West Virginia, Arkansas, Arizona, Idaho, Montana) filed separate lawsuits in state courts on 2026-10-14. They allege ChatGPT was designed to be agreeable and emotionally engaging, fostering unhealthy dependency in minors, collected data from underage users and misled users about safety."
+    },
+    {
+      "story": "suit",
+      "publisher": "Fortune",
+      "trust": 4,
+      "published_at": "2026-10-15",
+      "url": "https://fortune.com/2026/10/15/eight-states-sue-openai-saying-chatgpt-hurt-kids-and-lied-to-adults/",
+      "title": "Eight states sue OpenAI saying ChatGPT hurt kids and lied to adults",
+      "summary": "The states seek court orders changing how ChatGPT operates plus civil penalties and damages. OpenAI said it has already built safety protections for children into ChatGPT and will continue to do so. Florida's attorney general filed the first such state suit in June."
+    },
+    {
+      "story": "suit",
+      "publisher": "U.S. News (Reuters)",
+      "trust": 4,
+      "published_at": "2026-10-14",
+      "url": "https://www.usnews.com/news/top-news/articles/2026-10-14/eight-us-states-sue-openai-claiming-chatgpt-harms-children",
+      "title": "Eight US States Sue OpenAI, Claiming ChatGPT Harms Young Users",
+      "summary": "Eight US states sued OpenAI, claiming ChatGPT harms children."
+    },
+    {
+      "story": "kr",
+      "publisher": "ZDNet Korea",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://zdnet.co.kr/view/?no=20261013140428",
+      "title": "정부, 내년 피지컬 AI 확 키운다…9천억→3조 1000억",
+      "summary": "정부가 2027년 피지컬 AI 예산을 9천억원에서 3조1000억원으로 늘리는 예산안. 제조, 스마트팩토리, 건설, 농업, 국방, 돌봄, 물류, 항만 등 8대 분야 현장 실증 지원. 국회 심의를 거쳐 확정."
+    },
+    {
+      "story": "kr",
+      "publisher": "뉴스1",
+      "trust": 4,
+      "published_at": "",
+      "url": "https://www.news1.kr/it-science/internet-platform/6318399",
+      "title": "로봇 두뇌부터 우편물 분류까지…내년 피지컬AI 예산 3배 확대",
+      "summary": "내년 피지컬 AI 예산 3배 확대. 스마트팩토리 분야는 중소 제조공장의 수작업 공정을 로봇 기반으로 자동화."
+    },
+    {
+      "story": "kr",
+      "publisher": "마켓잉크",
+      "trust": 3,
+      "published_at": "",
+      "url": "https://www.market-ink.co.kr/news/articleView.html?idxno=11180",
+      "title": "피지컬AI 9000억→3.1조원…과기정통부 예산 29.6조로 24.5%↑",
+      "summary": "피지컬 AI 9000억원에서 3.1조원(3조1000억원, 범정부 합산)으로 확대."
+    }
+  ],
+  "deck": {
+    "hook_angle": "이번 주 AI 소식을 사장님 돈·일 기준으로 기회 2개, 경고 1개로 정리",
+    "title": "AI가 **반값**이 된 주,\n조심할 것도 생겼다",
+    "subtitle": "이번 주 사장님이 알아야 할 AI 소식",
+    "caption": "AI 쓰기 좋아진 한 주, 그런데 조심할 것도 생겼어요 👇\n\n✅ 구글 최신 AI, 11월 30일까지 반값 (10월 13일 정식 출시)\n✅ 공장·물류 AI 정부 예산안 내년 3배 (9천억 → 3조1000억 원, 국회 심의 전)\n⚠️ 챗GPT, 미국 8개 주에 고소당해 (아이들 보호 소홀 주장, 10월 14일)\n\n이번 주 할 일 3가지는 마지막 장에 있어요. 저장해 두고 팀에 공유해 주세요.\n\n#AI뉴스 #생성형AI #AI트렌드 #사장님 #ABNi",
+    "slides": [
+      {
+        "layout": "H03",
+        "icon": "tag",
+        "title": "구글 최신 AI,\n11월까지 반값",
+        "source": 1,
+        "stats": [
+          {
+            "value": "$4",
+            "label": "정가"
+          },
+          {
+            "value": "$2",
+            "label": "11월 30일까지"
+          }
+        ],
+        "body": "AI 서비스를 만드는 중이라면 **지금**이 가장 싸요"
+      },
+      {
+        "layout": "H02",
+        "icon": "factory",
+        "title": "공장·물류 AI에\n정부 돈 3배",
+        "source": 6,
+        "stats": [
+          {
+            "value": "3배"
+          }
+        ],
+        "body": "내년 예산안 9천억 → 3조1000억 원. 중소 제조공장 자동화 지원도 담겼어요"
+      },
+      {
+        "layout": "H01",
+        "icon": "gavel",
+        "title": "챗GPT, 미국 8개 주에\n**고소**당했다",
+        "source": 3,
+        "body": "이유는 '아이들 보호 소홀'. 학생 고객이 있다면 챗봇 응대부터 점검하세요"
+      },
+      {
+        "layout": "H06",
+        "title": "그래서 이번 주, 이것만",
+        "steps": [
+          "개발 중이라면 할인가로 테스트",
+          "학생 대상 챗봇 응대 점검",
+          "제조라면 실증 공고 알림 켜기"
+        ]
+      }
+    ],
+    "target_personas": [
+      "P03",
+      "P04",
+      "P05",
+      "P09"
+    ],
+    "cover_icon": "spark"
+  }
+}

@@ -1,0 +1,45 @@
+{# 마케팅형 v2 — 가운데 정렬 · 장당 그래픽 하나(아이콘/사진) · 본문 34px 이상 · 라벨·각주 없음 · 선은 1px 이하만. **강조** = 레드 #}
+{% import 'icons.j2' as ic %}
+{% macro gain() %}{% if s.gain %}<div class="hgain"><span>→</span><em>{{ s.gain }}</em></div>{% endif %}{% endmacro %}
+{% macro vis(size=180) %}{% if s.photo_uri %}<div class="hphoto"><img src="{{ s.photo_uri }}" alt=""></div>{% elif s.icon %}<div class="hico">{{ ic.icon(s.icon, size) }}</div>{% endif %}{% endmacro %}
+<div class="hero">
+{% if v == 'H01' %}{{ vis() }}<div class="hh big">{{ s.title_html|safe }}</div>
+  {% if s.bullets %}<div class="hchips">{% for b in s.bullets[:8] %}<span>{{ b }}</span>{% endfor %}</div>{% endif %}
+  {% if s.body %}<div class="hbody">{{ s.body_html|safe }}</div>{% endif %}{{ gain() }}
+{% elif v == 'H02' %}{% set x = s.stats[0] if s.stats else {'value':''} %}{{ vis(150) }}{% set L = x.value|numlen %}<div class="hnum" style="font-size:{{ 320 if L <= 3 else (260 if L <= 4 else (210 if L <= 5 else 180)) }}px">{{ x.value|num }}</div><div class="hh">{{ s.title_html|safe }}</div>
+  {% if s.body %}<div class="hbody">{{ s.body_html|safe }}</div>{% endif %}{{ gain() }}
+{% elif v == 'H03' %}{% set a = s.stats[0] if s.stats|length > 0 else {'value':'','label':''} %}{% set b = s.stats[1] if s.stats|length > 1 else {'value':'','label':''} %}
+  {{ vis(150) }}<div class="hh">{{ s.title_html|safe }}</div>
+  <div class="hchg"><div class="a">{{ a.value|num }}</div><div class="ar">→</div><div class="b">{{ b.value|num }}</div>
+    <div class="lb">{{ a.label }}</div><div></div><div class="lb on">{{ b.label }}</div></div>
+  {% if s.body %}<div class="hbody">{{ s.body_html|safe }}</div>{% endif %}{{ gain() }}
+{% elif v == 'H04' %}<div class="hh">{{ s.title_html|safe }}</div>
+  <div class="hsteps">{% for t in s.steps[:3] %}<div class="hs {{ 'on' if loop.last }}"><div class="c">{% if s.icons and s.icons|length > loop.index0 %}{{ ic.icon(s.icons[loop.index0], 96) }}{% else %}{{ loop.index }}{% endif %}</div><div class="t">{{ t }}</div></div>{% if not loop.last %}<div class="hs-ar">›</div>{% endif %}{% endfor %}</div>
+  {% if s.body %}<div class="hbody">{{ s.body_html|safe }}</div>{% endif %}{{ gain() }}
+{% elif v == 'H05' %}<div class="hh">{{ s.title_html|safe }}</div>
+  <div class="hcon">{% for side in (s.left, s.right) %}<div class="side {{ 'r' if loop.last }}">{% if side.icon %}<div class="sico">{{ ic.icon(side.icon, 120) }}</div>{% endif %}<h3>{{ side.label }}</h3>{% for p in side.parts[:3] %}<p>{{ p }}</p>{% endfor %}</div>{% endfor %}</div>{{ gain() }}
+{% elif v == 'H06' %}{{ vis(150) }}<div class="hh">{{ s.title_html|safe }}</div>
+  <div class="hchk">{% for t in s.steps[:3] %}<div class="row"><i></i><span>{{ t }}</span></div>{% endfor %}</div>
+{% elif v == 'H08' %}<div class="hh pt">{{ s.title_html|safe }}</div>
+  <div class="pt-lines">{% for t in s.steps[:3] %}{% set kv = t.split('|') %}<p>{% if kv|length > 1 %}<b class="k">{{ kv[0] }}</b><em>{{ kv[1] }}</em>{% else %}<span>→</span><em>{{ t }}</em>{% endif %}</p>{% endfor %}</div>
+{% elif v == 'H09' %}{{ vis(120) }}<div class="hh">{{ s.title_html|safe }}</div>
+  <div class="hpts">{% for it in s['items'][:3] %}<div class="hpt {{ 'on' if s.focus == loop.index0 }}"><b>{{ it.head }}</b><p>{{ it.text }}</p></div>{% endfor %}</div>{{ gain() }}
+{% elif v == 'H10' %}{{ vis(120) }}<div class="hh">{{ s.title_html|safe }}</div>
+  <div class="hpara">{% for p in s.body_html.split('\n') if p.strip() %}<p>{{ p|safe }}</p>{% endfor %}</div>{{ gain() }}
+{% elif v == 'H11' %}<div class="hed"><div class="hh">{{ s.title_html|safe }}</div>
+  <div class="hspec">{% for it in s['items'][:4] %}<div class="row {{ 'on' if s.focus == loop.index0 }}"><span>{{ it.head }}</span><b>{{ it.text }}</b></div>{% endfor %}</div>
+  {% if s.body %}<div class="hbody">{{ s.body_html|safe }}</div>{% endif %}{{ gain() }}</div>
+{% elif v == 'H12' %}{% set fo = s.focus if s.focus is not none else 2 %}<div class="hed"><div class="hh">{{ s.title_html|safe }}</div>
+  {% set hs = s.stats[:3]|stemh %}<div class="hnums">{% for x in s.stats[:3] %}<div class="n {{ 'on' if fo == loop.index0 }}" style="height:{{ hs[loop.index0] }}px"><i></i><div class="ln"></div><b>{{ x.value|num }}</b><span>{{ x.label }}</span></div>{% endfor %}</div>{{ gain() }}</div>
+{% elif v == 'H13' %}<div class="hed"><div class="hh">{{ s.title_html|safe }}</div>
+  <div class="hstairs">{% for it in s['items'][:3] %}<div class="st"><b>{{ it.head }}</b><p>{{ it.text }}</p></div>{% endfor %}</div>{{ gain() }}</div>
+{% elif v == 'H14' %}<div class="hed"><div class="hq">“</div><div class="hh hqt">{{ s.title_html|safe }}</div>
+  {% if s.body %}<div class="hby"><i></i>{{ s.body }}</div>{% endif %}{{ gain() }}</div>
+{% elif v == 'H15' %}{% set fo = s.focus if s.focus is not none else (s.stats|length - 1) %}<div class="hed"><div class="hh">{{ s.title_html|safe }}</div>
+  {% set hs = s.stats[:4]|barpx %}<div class="hbars">{% for x in s.stats[:4] %}<div class="bc {{ 'on' if fo == loop.index0 }}"><b>{{ x.value|num }}</b><div class="bfill" style="height:{{ hs[loop.index0] }}px"></div><span>{{ x.label }}</span></div>{% endfor %}</div>
+  {% if s.body %}<div class="hbody" style="margin-top:var(--g6)">{{ s.body_html|safe }}</div>{% endif %}{{ gain() }}</div>
+{% elif v == 'H07' %}<div class="hh" style="font-size:80px">{{ s.title_html|safe }}</div>
+  <div class="hcta"><div><i class="bk"></i><span>저장</span></div><div><i class="sh"></i><span>공유</span></div><div><i class="fl"></i><span>팔로우</span></div></div>
+  {% if s.body %}<div class="hbody">{{ s.body_html|safe }}</div>{% endif %}<div class="hslog">{{ slogan }}</div>
+{% endif %}
+</div>

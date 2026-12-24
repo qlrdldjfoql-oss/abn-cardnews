@@ -1,0 +1,222 @@
+{
+  "series": "news",
+  "segment": "S2",
+  "date": "2026-10-20",
+  "stories": [
+    {
+      "id": "moduai",
+      "title": "정부 '모두의 AI' 비공개 베타 — AI가 대신 전화"
+    },
+    {
+      "id": "localblock",
+      "title": "동네 가게 AI 검색 노출 관리 '로컬블록'"
+    }
+  ],
+  "sources": [
+    {
+      "story": "moduai",
+      "publisher": "한국일보",
+      "trust": 4,
+      "published_at": "2026-10-16",
+      "url": "https://www.hankookilbo.com/news/article/A2026101610520003904",
+      "title": "전 국민 무료 '모두의 AI' 베타테스트 시작… 12월 정식 출시",
+      "summary": "과기정통부 '모두의 AI'가 10월 16일부터 비공개 시범 운영 시작. SK텔레콤·KT·카카오 3개 컨소시엄 참여. 초기 대상은 컨소시엄 참여 기업·공공기관 관계자이고 일반 이용자 확대는 검토 중. 12월부터 일반 국민 대상 정식 서비스 계획."
+    },
+    {
+      "story": "moduai",
+      "publisher": "MTN 머니투데이방송",
+      "trust": 3,
+      "published_at": "2026-10-14",
+      "url": "https://news.mtn.co.kr/article/2026101415373296963",
+      "title": "'모두의 AI' 첫 시험대…SKT·카카오·KT 16일 베타 시작",
+      "summary": "SKT·카카오·KT 3사가 16일 '모두의 AI' 베타 시작."
+    },
+    {
+      "story": "moduai",
+      "publisher": "뉴스웨이",
+      "trust": 3,
+      "published_at": "2026-10-15",
+      "url": "https://newsway.co.kr/news/view?ud=2026101515080970946",
+      "title": "SKT·KT·카카오 '모두의 AI' 베타 돌입···전화·검색·카톡으로 승부수",
+      "summary": "3사가 전화(SKT)·검색·카톡을 앞세워 베타 시작."
+    },
+    {
+      "story": "moduai",
+      "publisher": "데일리안",
+      "trust": 3,
+      "published_at": "2026-09-23",
+      "url": "https://www.dailian.co.kr/news/view/1693733",
+      "title": "\"앱 깔지 마세요, AI가 대신 전화하니까\"…SKT '모두의 AI' 10월 베타 [인터뷰]",
+      "summary": "SKT: API가 없는 매장·관공서에 AI가 직접 전화를 거는 '대신 걸기' 기능 계획, 이용자가 실행 전에 확인·승인하는 방식. 10월 '대신 걸기'·'대신 받기' 시범, 12월 정식 출시 때 완성도를 높인다는 발언(대신 받기 시범 시점은 보도마다 다름)."
+    },
+    {
+      "story": "localblock",
+      "publisher": "뉴스와이어(디케이 비즈웍스 보도자료)",
+      "trust": 5,
+      "published_at": "2026-10-14",
+      "url": "https://www.newswire.co.kr/newsRead.php?no=1044498",
+      "title": "AI에 맛집 묻는 손님 늘자… 동네 가게 AI 검색 노출 서비스 '로컬블록' 출시",
+      "summary": "디케이 비즈웍스가 동네 가게 AI 검색 노출 관리 '로컬블록' 출시. 점주는 네이버 플레이스 링크만 알려주면 되고 계정 아이디·비밀번호는 받지 않음. 매장·업종에 맞춘 질문을 AI에 주기적으로 던지고 질문·날짜·AI 답변 원문·출처 링크를 기록해 매월 말 카카오톡 리포트로 보냄. 가로세로 약 1km 구역에서 같은 세부 업종은 한 곳과만 계약(1구역 1업종). 월 15만 원(부가세 포함), 가입비·약정·위약금 없음, 첫 결제 후 7일 안에 전액 환불. AI 추천에 오르는 것이나 매출 증가는 보장하지 않음."
+    },
+    {
+      "story": "localblock",
+      "publisher": "스페셜타임스",
+      "trust": 3,
+      "published_at": "2026-10-14",
+      "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=473935",
+      "title": "동네 가게 AI 추천 노출 관리 로컬블록, 월 15만원에 7일 환불",
+      "summary": "월 15만 원, 7일 내 전액 환불.",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    },
+    {
+      "story": "localblock",
+      "publisher": "한국데이터경제신문",
+      "trust": 3,
+      "published_at": "2026-10-14",
+      "url": "https://www.dataeconomy.co.kr/news/articleView.html?idxno=43263",
+      "title": "생성형 AI가 상권 지도 다시 그린다…디케이 비즈웍스, 소상공인용 AI 노출 관리 '로컬블록' 공개",
+      "summary": "소상공인용 AI 노출 관리 서비스 공개.",
+      "notes": "게재일 미확인 — 발표·행사일 기준으로 적음"
+    }
+  ],
+  "deck": {
+    "hook_angle": "손님이 AI에게 묻고 AI가 대신 전화하는 흐름 — AI가 읽을 가게 정보부터 채운다",
+    "point": "AI가 읽을 가게 정보부터 채운다",
+    "target_personas": [
+      "P05",
+      "P07",
+      "P04"
+    ],
+    "title": "손님 대신 AI가\n**전화**하는 날 온다",
+    "subtitle": "사장님판 · 정부 '모두의 AI' 12월 정식 출시 목표",
+    "cover_stat": {
+      "value": "12월"
+    },
+    "cover": "C08",
+    "style": "duo",
+    "caption": "손님이 직접 전화하지 않아도, AI가 대신 가게에 전화를 거는 날이 와요 📞\n\n· 정부 '모두의 AI': 10월 16일 비공개 베타 시작, 12월 정식 출시 목표\n· SKT: AI가 매장에 대신 전화하는 '대신 걸기' 준비(실행 전 이용자 승인)\n· AI 답변 속 가게 노출을 관리해 주는 서비스도 등장(업체 발표 기준 월 15만 원, 효과 보장 없음)\n\n돈 내기 전에 챗GPT에 '우리 동네 ○○ 추천'부터 물어보세요. 우리 가게가 AI 추천에 떴는지 댓글로 알려 주세요.\n\n#AI뉴스 #소상공인 #자영업자 #모두의AI #ABNi",
+    "slides": [
+      {
+        "role": "evidence",
+        "layout": "H04",
+        "source": [
+          3,
+          0
+        ],
+        "title": "AI가 대신 거는\n**전화**, 준비 중",
+        "steps": [
+          "손님이 부탁",
+          "AI가 전화",
+          "가게가 응대"
+        ],
+        "icons": [
+          "user",
+          "robot",
+          "store"
+        ],
+        "body": "SKT '대신 걸기' · 실행 전 손님이 승인",
+        "gain": "전화 예약 응대 순서를 정리해 둔다"
+      },
+      {
+        "role": "explain",
+        "layout": "H11",
+        "source": [
+          0,
+          3
+        ],
+        "title": "지금\n**써 볼 수 있나요**?",
+        "items": [
+          {
+            "head": "지금",
+            "text": "참여 기업·공공기관만 비공개 시범"
+          },
+          {
+            "head": "12월",
+            "text": "일반 국민 대상 정식 출시 목표"
+          },
+          {
+            "head": "대신 걸기",
+            "text": "실행 전 이용자 승인 방식"
+          },
+          {
+            "head": "대신 받기",
+            "text": "AI 전화 응대, 시범 시점 보도마다 다름"
+          }
+        ],
+        "focus": 1
+      },
+      {
+        "role": "context",
+        "layout": "H01",
+        "icon": "chat",
+        "source": [
+          0,
+          1
+        ],
+        "title": "가게 찾는 길,\n**AI**가 하나 더 연다",
+        "body": "정부 '모두의 AI' 16일 베타 · 12월 정식",
+        "gain": "손님이 AI에게 묻는 길도 챙긴다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H02",
+        "source": [
+          4,
+          5
+        ],
+        "stats": [
+          {
+            "value": "15만 원"
+          }
+        ],
+        "title": "AI 답변 속 노출,\n관리 **상품**도 나왔다",
+        "body": "로컬블록 · 업체 발표 기준, 효과 보장 없음",
+        "gain": "광고비처럼 AI 노출도 견줘 보고 산다"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "source": [
+          4,
+          5
+        ],
+        "title": "로컬블록,\n**이렇게** 관리한다",
+        "items": [
+          {
+            "head": "시작",
+            "text": "네이버 플레이스 링크만"
+          },
+          {
+            "head": "리포트",
+            "text": "매달 카톡으로 AI 답변 원문"
+          },
+          {
+            "head": "계약",
+            "text": "약 1km 구역에 업종당 한 곳"
+          }
+        ],
+        "focus": 1
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "source": [
+          4,
+          5
+        ],
+        "title": "맡기기 전에\n**직접** 확인한다",
+        "body": "로컬블록은 AI 추천 노출이나 매출 증가를 **약속하지 않아요**. 첫 결제 후 7일 안에는 전액 환불돼요.\n맡기기 전에 챗GPT에 '우리 동네 ○○ 추천'을 직접 물어보세요."
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "AI가 읽을 가게 정보부터 채운다",
+        "steps": [
+          "얻는 것|AI를 거쳐 오는 새 손님",
+          "바꿀 것|플레이스 영업시간·메뉴·가격 최신으로"
+        ]
+      }
+    ]
+  },
+  "research_note": "WebSearch 교차검증(2026-10-17). 각 소식은 서로 다른 매체 2곳 이상에서 확인(공식 발표 포함). 요약은 검색 결과 기준이며 원문 페이지는 이 환경에서 열 수 없었음. 발행일보다 앞서 미리 만든 덱 — 발행 전 최신 상황 재확인 필요."
+}

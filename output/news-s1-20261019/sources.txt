@@ -1,0 +1,7 @@
+OpenAI (Deprecations) · 2026-06-03 · https://developers.openai.com/api/docs/deprecations
+OpenAI Developer Community · 2026-04-22 · https://community.openai.com/t/deprecation-notice-upcoming-model-shutdowns-in-2026/1379553
+Towards AI · 2026-10-07 · https://pub.towardsai.net/langchain-and-llamaindex-still-default-to-gpt-3-5-turbo-openai-turns-it-off-in-16-days-e28456aa7892
+Digital Applied · 2026-10-14 · https://www.digitalapplied.com/blog/gpt-4o-gpt-4-1-api-shutdown-january-2027
+FourWeekMBA · 2026-10-14 · https://fourweekmba.com/ai-openai-retires-gpt-4o-and-gpt-41-points-to-010-luna/
+Apidog · 2026-09-22 · https://apidog.com/kr/blog/what-is-gpt-6-luna
+TheRouter.ai · 2026-06-03 · https://therouter.ai/news/openai-evals-agent-builder-prompts-deprecation-november-2026/

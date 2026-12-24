@@ -1,0 +1,99 @@
+# 주간 인사이트(10월 셋째 주 · 2026. 10. 12 – 10. 18) 12장 — '읽히는' 판(read): 카드뉴스와 기존 리포트의 중간. 주제 하나를 한 흐름으로.
+#   python report/build.py report/topic.yaml   →  output/_report/topic/{report.pdf, pages/*.png, preview.png}
+# 가상 사례 샘플: 가게·숫자·인터뷰는 모두 예시. __굵게__ = 설명글 속 핵심 · **레드** = 장당 한 곳. 줄바꿈은 \n.
+# ABN-i 표지까지 13쪽: python report/build.py report/topic.yaml --cover report/abn_cover.yaml --out output/_report/2026-W42
+# 흐름(보는 사람 기준): 결론 → 어디서 새나 → 얼마나 → 얼마짜리 → 해결 → 방법 → 결과 → 변화 → 목소리 → 인사이트 → 할 일
+# 계산: 못 받은 46통 × 예약 문의 61% = 28통, 그중 다시 안 건 2/3 = 19명 · 19 × 4.5만 원 = 주 85만 원 ≈ 월 340만 원
+#       새 예약 주 17건 × 4.5만 원 × 4주 ≈ 월 300만 원 · 부재중 46 → 9통 ≈ 5분의 1
+# 장 종류(read): cover statement funnel numbers point split steps chart compare quote list closing (+ contents checklist)
+meta:
+  template: read
+  brand: ABN-i
+  title: Weekly AI Insight
+  issue: "2026. 10. 12 – 10. 18"
+
+slides:
+  - type: cover
+    facts:
+      - {label: "이번 주 인사이트", value: "2026. 10. 12 – 10. 18"}
+      - {label: "실험 기간", value: "2026. 9. 7 – 10. 4 (4주)"}
+    title: "광고비 쓰기 전에,\n**전화**부터 받으세요"
+    subtitle: "동네 미용실이 AI 예약 비서를\n4주 써 본 이야기 (가상 사례)"
+    photo: {src: assets/photos/gen/phone_call_shop_2.jpg, mode: duo, focus: [0.3, 0.55]}
+
+  - type: statement
+    tone: paper
+    text: "손님은 이미 왔다.\n다만 **전화에서** 놓쳤다."
+    sub: "광고로 새 손님을 더 데려오기 전에,\n__이미 전화한 손님__부터 받는 게 가장 싼 마케팅이에요."
+
+  - type: funnel
+    title: "손님이 예약하기까지\n네 걸음"
+    body: "사장님이 돈을 쓰는 건 앞의 두 걸음이에요.\n그런데 손님이 가장 많이 빠지는 곳은 __세 번째, 전화__예요."
+    steps:
+      - {head: "검색", text: "지도·SNS에서 찾고"}
+      - {head: "리뷰", text: "사진과 별점을 보고"}
+      - {head: "전화", text: "열에 넷이 여기서 끊긴다", focus: true}
+      - {head: "예약", text: "시술 날짜를 잡는다"}
+
+  - type: numbers
+    title: "한 주에 열아홉 명이\n다른 가게로 갔다"
+    body: "실험 직전 한 주(8월 31일~9월 6일)의 기록이에요.\n시술 중엔 전화를 받을 사람이 없었고, __손님은 다음 가게로__ 갔어요."
+    stats:
+      - {value: "46", unit: "통", label: "못 받은 전화"}
+      - {value: "28", unit: "통", label: "그중 예약하려던 전화"}
+      - {value: "19", unit: "명", label: "다시 안 건 손님", focus: true}
+
+  - type: point
+    title: "놓친 전화는\n놓친 **매출**이다"
+    body:
+      - "예약 한 건을 평균 4만 5천 원으로 치면,\n열아홉 명은 __한 주 약 85만 원__이에요."
+      - "한 달이면 __약 340만 원__이\n가게 문 앞에서 돌아간 셈이에요."
+    stat: {value: "340", unit: "만 원", label: "한 달 동안\n놓친 예약 매출"}
+
+  - type: split
+    title: "바쁠 때만 대신 받는\nAI 직원"
+    groups:
+      - {label: "AI가 받는 전화", focus: true, items: ["예약 잡기·바꾸기", "가격·시간 안내", "위치·주차 안내"]}
+      - {label: "사람이 받는 전화", items: ["시술 상담", "불만·환불", "단골의 안부 전화"]}
+    go: "정해진 답이 있는 전화만 AI에게 맡겼다"
+    photo: {src: assets/photos/gen/phone_ai_chat.jpg, mode: duo, focus: [0.5, 0.5]}
+
+  - type: steps
+    title: "4주, 이렇게 시작했다"
+    steps:
+      - {when: "1주 차", date: "9. 7 – 9. 13", head: "가게 정보 한 장", text: "__메뉴·가격·시술 시간·휴무일__을 정리해 AI에게 알려 줬어요."}
+      - {when: "2~3주 차", date: "9. 14 – 9. 27", head: "바쁜 시간만 맡기기", text: "__시술 중이거나 문을 닫은 뒤__ 걸려 온 전화만 AI가 받았어요."}
+      - {when: "4주 차", date: "9. 28 – 10. 4", head: "4주 차 숫자 보기", text: "__못 받은 전화와 새 예약__, 두 숫자만 실험 직전 한 주와 비교했어요."}
+    go: "처음부터 모든 전화를 맡기지 않은 게 핵심이다"
+
+  - type: chart
+    tone: light
+    title: "못 받은 전화가\n5분의 1로 줄었다"
+    body: "AI가 바쁜 시간 전화를 받자\n한 주 46통이던 부재중이 4주 차에는 __9통__이 됐어요.\n새로 잡힌 예약은 __한 주 17건__이에요."
+    go: "한 달이면 약 300만 원을 되찾은 셈이다"
+    unit: 통
+    bars:
+      - {label: "실험 직전 한 주", date: "8. 31 – 9. 6", value: 46}
+      - {label: "4주 차", date: "9. 28 – 10. 4", value: 9, focus: true}
+
+  - type: compare
+    title: "사장님의 하루가\n이렇게 바뀌었다"
+    left: {label: "AI 쓰기 전", rows: ["시술 중 벨이 울리면 손을 멈춘다", "밤 문의는 다음 날 아침에 본다", "노쇼는 당일에야 안다"]}
+    right: {label: "AI 쓴 뒤", rows: ["시술 중 전화는 AI가 대신 받는다", "밤 문의도 바로 예약까지 간다", "전날 확인 문자로 미리 안다"]}
+
+  - type: quote
+    text: "가위를 든 채로\n**전화** 걱정을 안 하게 됐어요."
+    by: "원장 인터뷰 · 2026년 10월 5일 (가상 인물)"
+
+  - type: list
+    tone: light
+    title: "이번 주\n가져갈 세 가지"
+    rows:
+      - {head: "놓친 손님이 **가장 싸다**", text: "광고는 새 손님을 데려오는 돈,\n전화 응대는 __이미 온 손님을 지키는 일__이에요."}
+      - {head: "정해진 답부터 맡긴다", text: "가격·시간·위치처럼 __매번 같은 답__부터\nAI에게 맡기면 실수가 적어요."}
+      - {head: "AI라고 먼저 밝힌다", text: "낯설어하는 단골도 있어요.\n첫마디에 밝히고, __원하면 바로 사람에게__ 넘기세요."}
+
+  - type: closing
+    title: "오늘부터,\n**부재중 전화**를 세어 보세요"
+    lines: ["어느 요일, 몇 시에 몰리는지만 알아도 __시작할 수 있어요__.", "다음 주에 또 하나의 인사이트로 찾아올게요."]
+    photo: {src: assets/photos/gen/phone_ringing.jpg, mode: duo, focus: [0.5, 0.5]}

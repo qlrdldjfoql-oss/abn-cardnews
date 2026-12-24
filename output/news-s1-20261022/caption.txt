@@ -1,0 +1,11 @@
+AI 가격표에 ‘속도’ 칸이 생겼어요. 빨리 받으려면 6배를 내야 해요 ⚡
+
+· OpenAI GPT-6.1 Sol Ultrafast: 최대 8배 빠르고, 100만 토큰당 입력 $12·출력 $60(표준의 6배)
+· 메타 Muse Wonder API: 입력 $4·출력 $20. 상위 모델 Full은 월 $50 이상 구독에만
+· 미스트랄 Large 4: 1조 파라미터, 10월 말 가중치 공개 예고(27일 보도)
+
+모든 기능을 같은 모델·같은 속도로 돌리고 있다면 원가표를 다시 보세요. 어떤 기능에 빠른 요금을 쓰시겠어요? 댓글로 알려 주세요.
+
+출처: OpenAI Developer Community·OpenAI Developers | MarkTechPost·VentureBeat | The Next Web·바이라인네트워크
+
+#AI뉴스 #LLM #API #AI개발자 #ABNi

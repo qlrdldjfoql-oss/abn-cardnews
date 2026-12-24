@@ -1,0 +1,7 @@
+{% if v == 'N02' %}<h2 style="margin-bottom:30px">{{ s.title_html|safe }}</h2><div class="tri"><div class="tr3"><b>[FACT]</b><p>{{ s.body_html|safe }}</p></div><div class="tr3"><b>[IMPACT]</b><p>{{ s.impact }}</p></div><div class="tr3" style="border-bottom:2px solid var(--line)"><b>[ACTION]</b><p>{{ s.action }}</p></div></div>
+{% elif v == 'N03' %}<h2>{{ s.title_html|safe }}</h2><div class="lst">{% for it in s['items'][:3] %}<div class="li1"><div class="no">{{ loop.index }}</div><div><div class="hd" style="font-size:38px">{{ it.head }}</div><div class="tx">{{ it.text }}</div></div></div>{% endfor %}</div>
+{% elif v == 'N04' %}<h2>{{ s.title_html|safe }}</h2><div class="tl">{% for it in s['items'][:5] %}<div class="ti"><b>{{ it.head }}</b><p>{{ it.text }}</p></div>{% endfor %}</div>
+{% elif v == 'N05' %}<h2 style="font-size:52px">{{ s.title_html|safe }}</h2>
+<div class="split">{% for side in (s.left, s.right) %}{% set st = s.stats[loop.index0] if s.stats|length > loop.index0 else none %}
+<div class="sp"><div class="kick l" style="text-align:left;margin:0 0 12px">[{{ side.label }}]</div><div class="spt"><div><h3>{{ side.word }}</h3><p>{{ side.desc_html|safe }}</p></div>{% if st %}<div class="spv {{ 'red' if loop.index0 == (s.focus or 0) }}">{{ st.value }}<span>{{ st.label }}</span></div>{% endif %}</div></div>{% endfor %}</div>
+{% else %}<div class="ncard"><div class="tag">[{{ s.kicker or 'NEWS' }}]</div><h2>{{ s.title_html|safe }}</h2><div class="rule"></div><div class="body plain" style="font-size:36px">{{ s.body_html|safe }}</div></div>{% endif %}

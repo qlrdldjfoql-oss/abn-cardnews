@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+{{ brand_css }}
+{{ tone_css }}
+{% for w, f in [(300,'Light'),(400,'Regular'),(500,'Medium'),(600,'SemiBold'),(700,'Bold')] %}
+@font-face{font-family:P;font-weight:{{ w }};src:url("{{ fonts }}/Pretendard-{{ f }}.woff2")}{% endfor %}
+{% for fam, w, f in [("Inter",400,"Inter-Regular"),("Inter",500,"Inter-Medium"),("Inter",600,"Inter-SemiBold"),("Inter",700,"Inter-Bold"),("Inter Display",300,"InterDisplay-Light"),("Inter Display",400,"InterDisplay-Regular"),("Inter Display",500,"InterDisplay-Medium"),("Inter Display",600,"InterDisplay-SemiBold"),("Inter Display",700,"InterDisplay-Bold")] %}
+@font-face{font-family:"{{ fam }}";font-weight:{{ w }};src:url("{{ fonts }}/{{ f }}.woff2")}{% endfor %}   /* 라틴 숫자·영문 — 프로젝트에 같이 넣어 어느 PC에서나 같은 모양 */
+@page{size:1920px 1080px;margin:0}
+:root{
+  /* 브랜드 컬러(config.yaml brand.colors) — 카드뉴스와 같은 값 */
+  --ink:var(--c-black);--paper:var(--c-white);--red:var(--c-red);--red-deep:var(--c-deep-red);--mist:var(--c-mist);--gray:var(--c-silver);--mute:var(--c-gray);--line:var(--c-graphite);--panel:var(--c-charcoal);
+  --m:96px;            /* 바깥 여백 */
+  --g1:16px;--g2:24px;--g3:40px;--g4:64px;--g5:96px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--c-charcoal)}
+body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--bg);color:var(--fg)}
+.slide:last-child{page-break-after:auto}
+.latin{font-family:"Inter Display","Inter",P,sans-serif}
+em{font-style:normal;color:var(--red)}
+
+/* ── 공통 메타 줄 (레퍼런스: 위 브랜드·문서명·연도·쪽수 / 아래 두 줄 라벨) ── */
+.top{position:absolute;left:var(--m);right:var(--m);top:52px;display:grid;grid-template-columns:4fr 3fr 3fr 2fr;font:500 19px/1 "Inter",P;letter-spacing:.01em;z-index:5}
+.top b{font-weight:700;font-size:23px;letter-spacing:-.01em}
+.top span:last-child{text-align:right}
+.foot{position:absolute;left:var(--m);right:var(--m);bottom:44px;display:grid;grid-template-columns:2fr 2fr 4fr 1fr;font:500 14px/1.35 "Inter",P;letter-spacing:.04em;text-transform:uppercase;opacity:.85;z-index:5}
+.foot span:last-child{text-align:right}
+.draft{position:absolute;right:var(--m);top:84px;font:700 13px/1 "Inter";letter-spacing:.2em;color:var(--red);z-index:6}
+
+/* ── 사진 ── */
+.ph{position:absolute;overflow:hidden;background:var(--c-black)}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 01 표지 — 검정 + 레드 사진 + 아래로 잘리는 큰 글자 */
+.cover .ph{right:0;top:0;width:760px;height:1080px}
+.cover .kick{position:absolute;left:var(--m);top:200px;font:500 20px/1 "Inter",P;color:var(--sub);letter-spacing:.01em}
+.cover h1{position:absolute;left:var(--m);top:262px;width:1000px;font-weight:500;font-size:128px;line-height:1.1;letter-spacing:-.04em;white-space:pre-line}
+.cover .sub{position:absolute;left:var(--m);top:574px;width:760px;font-weight:400;font-size:28px;line-height:1.5;color:var(--sub2);letter-spacing:-.01em}
+.bigword{position:absolute;left:72px;bottom:-.17em;font-family:"Inter Display","Inter";font-weight:600;font-size:400px;line-height:1;letter-spacing:-.055em;white-space:nowrap;z-index:4;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* 02 목차 */
+.contents h2{position:absolute;left:var(--m);top:150px;font-family:"Inter Display";font-weight:400;font-size:168px;line-height:.9;letter-spacing:-.05em}
+.contents h2 sup{font-size:44px;vertical-align:top;position:relative;top:14px;margin-left:12px;color:var(--red);letter-spacing:-.02em}
+.contents .intro{position:absolute;left:var(--m);bottom:150px;width:520px;font-size:24px;line-height:1.6;color:var(--sub2);letter-spacing:-.01em}
+.toc{position:absolute;left:880px;right:var(--m);top:150px;border-bottom:1.5px solid var(--ink)}
+.toc li{list-style:none;display:grid;grid-template-columns:96px 1fr 120px;align-items:baseline;border-top:1.5px solid var(--ink);padding:30px 0 34px}
+.toc .n{font:500 22px/1 "Inter";color:var(--red)}
+.toc .t{font-weight:500;font-size:46px;letter-spacing:-.03em;line-height:1.1}
+.toc .d{display:block;font-weight:400;font-size:21px;color:var(--mute);margin-top:12px;letter-spacing:-.01em}
+.toc .p{font:500 20px/1 "Inter";text-align:right;color:var(--mute)}
+
+/* 03 섹션 표지 — 'LAYOUTS (.08)' */
+.section .word{position:absolute;right:var(--m);top:118px;text-align:right;font-family:"Inter Display";font-weight:400;font-size:236px;line-height:.86;letter-spacing:-.055em}
+.section .word small{display:block;font-size:236px}
+.section .meta{position:absolute;left:var(--m);bottom:150px;width:720px}
+.section .meta i{display:block;width:120px;height:6px;background:var(--red);margin-bottom:var(--g3)}
+.section .meta h3{font-weight:500;font-size:54px;letter-spacing:-.035em;margin-bottom:var(--g2)}
+.section .meta p{font-size:25px;line-height:1.6;color:var(--sub2);letter-spacing:-.01em}
+
+/* 04 한 문장 — 딥레드 면 */
+.statement .text{position:absolute;left:var(--m);top:150px;width:1500px;font-weight:500;font-size:112px;line-height:1.14;letter-spacing:-.04em;white-space:pre-line}
+.statement .note{position:absolute;right:var(--m);bottom:150px;font:500 20px/1 "Inter",P;opacity:.7}
+
+/* 05 숫자 — 세로선 + 행성 호 */
+.numbers{background:var(--c-black)}
+.numbers .arc{position:absolute;left:50%;top:700px;width:2600px;height:2600px;margin-left:-1300px;border-radius:50%;
+  background:var(--c-charcoal);box-shadow:0 -2px 0 var(--c-red)}
+.nums{position:absolute;left:150px;right:150px;top:150px;display:grid;grid-template-columns:repeat(5,1fr)}
+.nums .c{position:relative;padding-left:34px}
+.nums .c:before{content:"";position:absolute;left:0;top:10px;width:2px;height:var(--h);background:var(--sub2)}
+.nums .c i{position:absolute;left:-6px;width:14px;height:14px;border:2px solid var(--fg);border-radius:50%;background:var(--bg)}
+.nums .c i.a{top:4px}.nums .c i.b{top:calc(var(--h) + 4px)}
+.nums .v{font-family:"Inter Display";font-weight:400;font-size:76px;letter-spacing:-.04em;line-height:1}
+.nums .v u{text-decoration:none;color:var(--red);font-family:P;font-weight:500;font-size:.62em;margin-left:4px;letter-spacing:-.02em}
+.nums .l{font-size:20px;line-height:1.45;color:var(--sub2);margin-top:18px;white-space:pre-line;letter-spacing:-.01em}
+.numbers h2{position:absolute;left:0;right:0;top:820px;text-align:center;font-weight:500;font-size:84px;letter-spacing:-.04em;z-index:2}
+
+/* 06 계단 블록 — 마일스톤 */
+.milestones h2{position:absolute;left:var(--m);top:150px;font-weight:400;font-size:120px;line-height:1.05;letter-spacing:-.05em;white-space:pre-line}
+.milestones .desc{position:absolute;left:var(--m);bottom:150px;width:520px;font-size:24px;line-height:1.6;color:var(--sub2);letter-spacing:-.01em}
+.steps3{position:absolute;right:0;bottom:0;display:flex;align-items:flex-end}
+.steps3 .b{width:352px;padding:42px 40px;display:flex;flex-direction:column;justify-content:space-between}
+.steps3 .b:nth-child(1){height:440px;background:var(--gray);color:var(--ink)}
+.steps3 .b:nth-child(2){height:600px;background:var(--ink);color:var(--paper)}
+.steps3 .b:nth-child(3){height:780px;background:var(--red);color:var(--paper)}
+.steps3 .d{font-family:"Inter Display";font-weight:400;font-size:72px;letter-spacing:-.04em;line-height:1}
+.steps3 .h{font-weight:600;font-size:26px;margin-bottom:12px;letter-spacing:-.02em}
+.steps3 .t{font-size:21px;line-height:1.5;letter-spacing:-.01em;opacity:.9}
+
+/* 07 반쪽 사진 + 큰 글자 — NON-VERB */
+.split .ph{left:0;top:0;width:960px;height:1080px}
+.split .tags{position:absolute;left:var(--m);top:116px;display:flex;gap:64px;font:500 18px/1 "Inter";color:var(--paper);z-index:5}
+.split h2{position:absolute;left:1056px;top:150px;width:768px;font-weight:600;font-size:80px;line-height:1.1;letter-spacing:-.045em;white-space:pre-line}
+.split .body{position:absolute;left:1056px;top:390px;width:690px}
+.split .body p{font-size:24px;line-height:1.65;color:var(--sub2);margin-bottom:var(--g2);letter-spacing:-.01em}
+.split .top b,.split .top span:nth-child(2){color:var(--paper)}   /* 사진 위(왼쪽 절반)는 흰 글씨 */
+
+/* 08 타임라인 — 계단식 레드 선 */
+.timeline h2{position:absolute;left:var(--m);top:150px;font-weight:600;font-size:96px;letter-spacing:-.05em}
+.timeline .desc{position:absolute;left:var(--m);top:290px;width:620px;font-size:24px;line-height:1.6;color:var(--sub2);letter-spacing:-.01em}
+.timeline .note{position:absolute;right:var(--m);top:160px;text-align:right;font-size:22px;line-height:1.5;color:var(--sub2)}
+.timeline .note em{color:var(--ink);font-weight:600;border-bottom:2px solid var(--ink)}
+.cols4{position:absolute;left:var(--m);right:var(--m);top:560px;bottom:120px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--soft)}
+.cols4 .c{position:relative;border-right:1px solid var(--soft);background:var(--surface)}
+.cols4 .c:first-child{border-left:1px solid var(--soft)}
+.cols4 .n{position:absolute;left:24px;top:22px;font:500 16px/1 "Inter";color:var(--sub)}
+.cols4 .fill{position:absolute;left:0;right:0;bottom:0;top:var(--y);background:var(--bg);border-top:6px solid var(--red);padding:30px 24px}
+.cols4 .h{font-weight:600;font-size:30px;letter-spacing:-.03em}
+.cols4 .t{position:absolute;left:24px;bottom:24px;font:500 17px/1 "Inter",P;color:var(--sub2)}
+
+/* 09 세 가지 결론 — 01·02·03 계단 막대 + 사진 */
+.values .label{position:absolute;left:var(--m);top:150px;font:500 20px/1 "Inter",P;letter-spacing:.02em}
+.values h2{position:absolute;left:var(--m);top:196px;font-weight:400;font-size:116px;line-height:1.06;letter-spacing:-.05em;white-space:pre-line}
+.bars3{position:absolute;left:var(--m);top:560px;width:900px}
+.bars3 .r{display:flex;align-items:center;height:118px;padding:0 40px;gap:40px}
+.bars3 .r:nth-child(1){width:900px;background:var(--red);color:var(--paper)}
+.bars3 .r:nth-child(2){width:820px;background:var(--ink);color:var(--paper)}
+.bars3 .r:nth-child(3){width:740px;background:var(--gray);color:var(--ink)}
+.bars3 .n{font-family:"Inter Display";font-weight:400;font-size:54px;letter-spacing:-.03em;width:70px}
+.bars3 .t{font-size:25px;line-height:1.4;letter-spacing:-.02em}
+.values .ph{right:0;top:0;width:720px;height:1080px;background:var(--paper)}
+.values .ph:before{content:"";position:absolute;inset:0;background:var(--red);clip-path:polygon(38% 0,100% 0,100% 100%,0 100%,0 62%);z-index:1}
+.values .ph img{position:relative;z-index:2;mix-blend-mode:multiply;opacity:.9}
+
+/* 10 세 색 패널 — BLACK / CRIMSON / WHITE */
+.tricolor{display:grid;grid-template-columns:2fr 1fr 1fr}
+.tricolor .p{position:relative;overflow:hidden}
+.tricolor .p:nth-child(1){background:var(--ink);color:var(--paper)}.tricolor .p:nth-child(2){background:var(--red);color:var(--paper)}.tricolor .p:nth-child(3){background:var(--paper);color:var(--ink)}
+.tricolor .w{position:absolute;right:52px;top:72px;writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Inter Display";font-weight:700;font-size:150px;line-height:1;letter-spacing:-.03em}
+.tricolor .spec{position:absolute;left:44px;top:420px;font:500 19px/1.55 "Inter",P;white-space:pre}
+.tricolor .ph{left:0;right:0;bottom:0;height:520px;position:absolute}
+.tricolor .box{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(180deg,var(--c-mist),var(--c-silver))}
+.tricolor .box:before{content:"";position:absolute;left:32%;top:12%;width:110%;height:90%;background:linear-gradient(135deg,var(--c-white) 0%,var(--c-mist) 60%,var(--c-silver) 100%);box-shadow:-40px 30px 80px rgba(0,0,0,.12);transform:skewY(-14deg)}
+.tricolor .logo{position:absolute;left:44px;top:44px;width:88px;height:88px;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;font:800 26px/1 "Inter";letter-spacing:-.03em;z-index:3}
+.tricolor .cap{position:absolute;bottom:40px;font:600 19px/1.35 "Inter",P;z-index:3}
+.tricolor .swipe{position:absolute;right:40px;bottom:36px;display:flex;align-items:center;gap:16px;font:600 22px/1 "Inter";z-index:3}
+.tricolor .swipe i{width:52px;height:52px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center}
+.tricolor .swipe i:after{content:"";width:12px;height:12px;border-top:4px solid var(--paper);border-right:4px solid var(--paper);transform:rotate(45deg);margin-left:-5px}
+
+/* 11 이전 / 이후 */
+.compare h2{position:absolute;left:var(--m);top:150px;font-weight:500;font-size:84px;letter-spacing:-.045em}
+.cmp{position:absolute;left:var(--m);right:var(--m);top:340px;bottom:130px;display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+.cmp .s{padding:0 72px 0 0}.cmp .s+.s{padding:0 0 0 72px;border-left:2px solid var(--red)}
+.cmp .lb{font:600 22px/1 "Inter";letter-spacing:.14em;color:var(--sub)}.cmp .s+.s .lb{color:var(--red)}
+.cmp .hd{font-weight:500;font-size:56px;letter-spacing:-.04em;margin:28px 0 44px}
+.cmp li{list-style:none;font-size:28px;letter-spacing:-.02em;padding:24px 0;border-top:1px solid var(--soft);color:var(--sub)}
+.cmp .s+.s li{color:var(--fg)}
+
+/* 12 인용 */
+.quote .mark{position:absolute;left:80px;top:40px;font-family:"Inter Display";font-weight:600;font-size:420px;line-height:1;color:var(--red)}
+.quote .text{position:absolute;left:var(--m);top:330px;width:1400px;font-weight:500;font-size:104px;line-height:1.14;letter-spacing:-.045em;white-space:pre-line}
+.quote .by{position:absolute;left:var(--m);bottom:150px;font-size:24px;color:var(--mute);letter-spacing:-.01em}
+.quote .sq{position:absolute;right:var(--m);bottom:150px;width:150px;height:150px;background:var(--red)}
+
+/* 13 차트 */
+.chart .label{position:absolute;left:var(--m);top:160px;font:500 24px/1 "Inter",P;color:var(--sub)}
+.chart .big{position:absolute;left:80px;top:200px;font-family:"Inter Display";font-weight:400;font-size:380px;line-height:1;letter-spacing:-.06em}
+.chart .big u{text-decoration:none;font-family:P;font-weight:500;font-size:.34em;color:var(--red);letter-spacing:-.02em;margin-left:12px}
+.chart .body{position:absolute;left:var(--m);top:640px;width:640px;font-size:26px;line-height:1.6;color:var(--sub2);letter-spacing:-.01em}
+.bars{position:absolute;left:1000px;right:var(--m);top:180px;bottom:200px;display:flex;align-items:flex-end;gap:56px;border-bottom:2px solid var(--soft)}
+.bars .b{flex:1;position:relative;background:var(--soft);height:var(--h)}
+.bars .b.on{background:var(--red)}
+.bars .b span{position:absolute;left:0;right:0;top:-64px;text-align:center;font-family:"Inter Display";font-size:48px;letter-spacing:-.03em}
+.bars .b em{position:absolute;left:0;right:0;bottom:-56px;text-align:center;color:var(--sub);font-size:22px}
+.chart .unote{position:absolute;right:var(--m);bottom:110px;font-size:18px;color:var(--sub)}
+
+/* 14 체크리스트 카드 */
+.takeaways h2{position:absolute;left:var(--m);top:150px;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-.05em;white-space:pre-line}
+.cards{position:absolute;left:var(--m);right:var(--m);bottom:120px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cards .k{height:420px;background:var(--surface);padding:40px 36px;display:flex;flex-direction:column}
+.cards .k.on{background:var(--hot);color:var(--on-hot)}
+.cards .n{font-family:"Inter Display";font-weight:400;font-size:56px;letter-spacing:-.03em;color:var(--red);line-height:1}
+.cards .k.on .n{color:var(--on-hot)}
+.cards .h{margin-top:auto;font-weight:600;font-size:32px;letter-spacing:-.03em;margin-bottom:16px}
+.cards .t{font-size:21px;line-height:1.55;color:var(--sub2);letter-spacing:-.01em}.cards .k.on .t{color:var(--on-hot)}
+
+/* 브랜드 컬러 가이드 — 세 핵심 색(위) + 보조 색 6(아래) + 사용 비율 */
+.palette{display:grid;grid-template-rows:600px 1fr 96px}
+.palette .core{display:grid;grid-template-columns:2fr 1fr 1fr}
+.palette .pc{position:relative;padding:44px}
+.palette .pw{position:absolute;right:40px;top:44px;writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Inter Display";font-weight:700;font-size:140px;line-height:1;letter-spacing:-.03em}
+.palette .pinfo{position:absolute;left:44px;bottom:40px;font:500 19px/1.6 "Inter",P}
+.palette .pinfo b{display:block;font-family:P;font-weight:600;font-size:26px;letter-spacing:-.02em;margin-bottom:6px}
+.palette .lab{font:600 20px/1.3 "Inter",P;letter-spacing:.01em}
+.palette .lab small{display:block;font-weight:500;font-size:15px;opacity:.6;margin-top:6px;letter-spacing:.04em;text-transform:uppercase}
+.palette .neu{display:grid;grid-template-columns:repeat(6,1fr)}
+.palette .nc{position:relative;padding:32px 28px;display:flex;flex-direction:column;justify-content:space-between}
+.palette .nc .nm{font-family:"Inter Display";font-weight:600;font-size:34px;letter-spacing:-.02em}
+.palette .nc .ko{font-weight:600;font-size:19px;margin-top:8px;letter-spacing:-.01em}
+.palette .nc .rl{font-size:16px;opacity:.75;margin-top:4px;letter-spacing:-.01em}
+.palette .nc .hx{font:500 16px/1.6 "Inter"}
+.palette .ratio{display:flex;font:600 16px/1 "Inter",P;letter-spacing:.02em}
+.palette .ratio span{display:flex;align-items:center;padding:0 24px;border-top:1px solid var(--soft)}
+
+/* 15 마무리 */
+.closing h2{position:absolute;left:var(--m);top:200px;font-weight:500;font-size:104px;line-height:1.1;letter-spacing:-.045em;white-space:pre-line}
+.closing .lines{position:absolute;left:var(--m);top:470px;font-size:24px;line-height:1.9;color:var(--sub);letter-spacing:-.01em}
+.closing .sq{position:absolute;right:var(--m);top:150px;width:280px;height:280px;background:var(--red);padding:32px;display:flex;align-items:flex-end;font:500 30px/1.2 "Inter",P}
+</style></head>
+<body>
+{% macro top(dark=false, n=0) -%}
+<div class="top" {% if dark %}style="color:var(--c-black)"{% endif %}><b>{{ meta.brand }}</b><span>{{ meta.title }}</span><span>{{ meta.issue }}</span><span>{{ '%02d' % n }}</span></div>
+{%- if meta.draft %}<div class="draft">DRAFT</div>{% endif %}
+{%- endmacro %}
+{% macro foot(sec, n) -%}
+<div class="foot"><span>{{ meta.brand }}<br>Insight Report</span><span>{{ meta.issue }}<br>Edition</span><span>{{ sec }}</span><span>{{ '%02d' % n }}</span></div>
+{%- endmacro %}
+
+{% for s in slides %}{% set n = loop.index %}
+{% if s.type == 'cover' %}
+<section class="slide cover">
+  {{ top(false, n) }}
+  <div class="ph"><img src="{{ s.photo_uri }}"></div>
+  <div class="kick">{{ s.kicker }}</div>
+  <h1>{{ s.title | md }}</h1>
+  <p class="sub">{{ s.subtitle }}</p>
+  <div class="bigword" style="background-image:linear-gradient(90deg,var(--red) 0 {{ 1160 - 72 }}px,var(--c-white) {{ 1160 - 72 }}px)">{{ s.word }}</div>
+</section>
+
+{% elif s.type == 'contents' %}
+<section class="slide light contents">
+  {{ top(true, n) }}
+  <h2>{{ s.title }}<sup>(.{{ '%02d' % s['items']|length }})</sup></h2>
+  <p class="intro">{{ s.intro }}</p>
+  <ul class="toc">{% for it in s['items'] %}
+    <li><span class="n">{{ '%02d' % loop.index }}</span><span class="t">{{ it.title }}<span class="d">{{ it.desc }}</span></span><span class="p">p.{{ it.page }}</span></li>{% endfor %}
+  </ul>
+</section>
+
+{% elif s.type == 'section' %}
+<section class="slide section">
+  {{ top(false, n) }}
+  <div class="word">{{ s.word }}<small>(.{{ s.num }})</small></div>
+  <div class="meta"><i></i><h3>{{ s.title }}</h3><p>{{ s.desc }}</p></div>
+  {{ foot('(.' ~ s.num ~ ') ' ~ s.word, n) }}
+</section>
+
+{% elif s.type == 'statement' %}
+<section class="slide deep statement">
+  {{ top(false, n) }}
+  <div class="text">{{ s.text | md }}</div>
+  <div class="note">{{ s.note }}</div>
+  {{ foot('Key message', n) }}
+</section>
+
+{% elif s.type == 'numbers' %}
+<section class="slide numbers">
+  {{ top(false, n) }}
+  <div class="arc"></div>
+  <div class="nums">{% for st in s.stats %}{% set h = [560, 420, 600, 470, 540][loop.index0 % 5] %}
+    <div class="c" style="--h:{{ h }}px"><i class="a"></i><i class="b"></i>
+      <div class="v">{{ st.value }}{% if st.unit %}<u>{{ st.unit }}</u>{% endif %}</div><div class="l">{{ st.label }}</div></div>{% endfor %}
+  </div>
+  <h2>{{ s.title }}</h2>
+</section>
+
+{% elif s.type == 'milestones' %}
+<section class="slide light milestones">
+  {{ top(true, n) }}
+  <h2>{{ s.title }}</h2>
+  <p class="desc">{{ s.desc }}</p>
+  <div class="steps3">{% for b in s.blocks %}
+    <div class="b"><div class="d">{{ b.date }}</div><div><div class="h">{{ b.head }}</div><div class="t">{{ b.text }}</div></div></div>{% endfor %}
+  </div>
+</section>
+
+{% elif s.type == 'split' %}
+<section class="slide split">
+  {{ top(true, n) }}
+  <div class="ph"><img src="{{ s.photo_uri }}"></div>
+  <div class="tags">{% for t in s.tags %}<span>{{ t }}</span>{% endfor %}</div>
+  <h2>{{ s.title | md }}</h2>
+  <div class="body">{% for p in s.body %}<p>{{ p | md }}</p>{% endfor %}</div>
+  <div class="bigword" style="left:40px;background-image:linear-gradient(90deg,var(--c-white) 0 {{ 960 - 40 }}px,var(--red) {{ 960 - 40 }}px)">{{ s.word }}</div>
+</section>
+
+{% elif s.type == 'timeline' %}
+<section class="slide mist timeline">
+  {{ top(true, n) }}
+  <h2>{{ s.title }}</h2>
+  <p class="desc">{{ s.desc }}</p>
+  <div class="note">{{ s.note | md }}</div>
+  <div class="cols4">{% for st in s.steps %}{% set y = [210, 160, 110, 60][loop.index0 % 4] %}
+    <div class="c"><span class="n">{{ '%02d' % loop.index }}</span><div class="fill" style="--y:{{ y }}px"><div class="h">{{ st.head }}</div></div><span class="t">({{ st.time }})</span></div>{% endfor %}
+  </div>
+</section>
+
+{% elif s.type == 'values' %}
+<section class="slide light values">
+  {{ top(true, n) }}
+  <div class="label">{{ s.label }}</div>
+  <h2>{{ s.title }}</h2>
+  <div class="bars3">{% for it in s['items'] %}<div class="r"><span class="n">{{ '%02d' % loop.index }}</span><span class="t">{{ it }}</span></div>{% endfor %}</div>
+  <div class="ph"><img src="{{ s.photo_uri }}"></div>
+</section>
+
+{% elif s.type == 'tricolor' %}
+<section class="slide tricolor">
+  {% for p in s.panels %}
+  <div class="p">
+    {% if loop.first %}<div class="logo">AB</div>{% endif %}
+    {% if loop.last %}<div class="cap" style="left:32px;top:52px;bottom:auto">Project:<br>{{ meta.title }}</div>{% endif %}
+    <div class="w">{{ p.word }}</div>
+    <div class="spec">{{ p.lines | join('\n') }}</div>
+    {% if p.photo_uri %}<div class="ph"><img src="{{ p.photo_uri }}"></div>{% else %}<div class="box"></div>{% endif %}
+    {% if loop.first %}<div class="cap" style="left:44px;color:var(--c-white)">© {{ meta.brand }},<br>{{ meta.title }}</div>{% endif %}
+    {% if loop.index == 2 %}<div class="cap" style="left:32px;color:var(--c-white)">{{ meta.issue }} Edition</div>{% endif %}
+    {% if loop.last %}<div class="swipe">Next<i></i></div>{% endif %}
+  </div>{% endfor %}
+</section>
+
+{% elif s.type == 'compare' %}
+<section class="slide compare">
+  {{ top(false, n) }}
+  <h2>{{ s.title }}</h2>
+  <div class="cmp">{% for side in [s.left, s.right] %}
+    <div class="s"><div class="lb">{{ side.label }}</div><div class="hd">{{ side.head }}</div><ul>{% for r in side.rows %}<li>{{ r }}</li>{% endfor %}</ul></div>{% endfor %}
+  </div>
+  {{ foot('Before / After', n) }}
+</section>
+
+{% elif s.type == 'quote' %}
+<section class="slide light quote">
+  {{ top(true, n) }}
+  <div class="mark">“</div>
+  <div class="text">{{ s.text | md }}</div>
+  <div class="by">{{ s.by }}</div>
+  <div class="sq"></div>
+</section>
+
+{% elif s.type == 'chart' %}
+<section class="slide chart">
+  {{ top(false, n) }}
+  <div class="label">{{ s.label }}</div>
+  <div class="big">{{ s.value }}<u>{{ s.unit }}</u></div>
+  <p class="body">{{ s.body | md }}</p>
+  {% set mx = s.bars | map(attribute='value') | max %}
+  <div class="bars">{% for b in s.bars %}<div class="b {{ 'on' if b.focus }}" style="--h:{{ (b.value / mx * 100) | round(1) }}%"><span>{{ b.value }}</span><em>{{ b.label }}</em></div>{% endfor %}</div>
+  <div class="unote">{{ s.unit_note }}</div>
+</section>
+
+{% elif s.type == 'takeaways' %}
+<section class="slide mist takeaways">
+  {{ top(true, n) }}
+  <h2>{{ s.title }}</h2>
+  <div class="cards">{% for c in s.cards %}<div class="k {{ 'on' if loop.index0 == s.focus }}"><div class="n">{{ '%02d' % loop.index }}</div><div class="h">{{ c.head }}</div><div class="t">{{ c.text }}</div></div>{% endfor %}</div>
+</section>
+
+{% elif s.type == 'palette' %}{% set pal = palette %}
+<section class="slide palette">
+  <div class="core">{% for c in pal[:3] %}
+    <div class="pc" style="background:{{ c.hex }};color:{{ 'var(--c-white)' if c.dark else 'var(--c-black)' }}">
+      {% if loop.first %}<div class="lab">{{ meta.brand }} Brand Colors<small>카드뉴스 · 리포트 공통</small></div>{% endif %}
+      <div class="pw">{{ c.name | upper }}</div>
+      <div class="pinfo"><b>{{ c.ko }} — {{ c.role }}</b>HEX {{ c.hex[1:] }}<br>RGB {{ c.rgb }}</div>
+    </div>{% endfor %}
+  </div>
+  <div class="neu">{% for c in pal[3:] %}
+    <div class="nc" style="background:{{ c.hex }};color:{{ 'var(--c-white)' if c.dark else 'var(--c-black)' }}">
+      <div><div class="nm">{{ c.name }}</div><div class="ko">{{ c.ko }}</div><div class="rl">{{ c.role }}</div></div>
+      <div class="hx">HEX {{ c.hex[1:] }}<br>RGB {{ c.rgb }}</div>
+    </div>{% endfor %}
+  </div>
+  <div class="ratio">{% for k, w, label in [('black', 60, '블랙 60%'), ('white', 25, '화이트 25%'), ('red', 10, '레드 10% · 장당 한 곳'), ('gray', 5, '그레이 5%')] %}{% set c = pal | selectattr('key', 'equalto', k) | first %}
+    <span style="flex:{{ w }};background:{{ c.hex }};color:{{ 'var(--c-white)' if c.dark else 'var(--c-black)' }}">{{ label }}</span>{% endfor %}
+  </div>
+</section>
+
+{% elif s.type == 'closing' %}
+<section class="slide closing">
+  {{ top(false, n) }}
+  <h2>{{ s.title | md }}</h2>
+  <div class="lines">{% for l in s.lines %}{{ l }}<br>{% endfor %}</div>
+  <div class="sq">{{ meta.brand }}</div>
+  <div class="bigword" style="font-size:318px;background-image:linear-gradient(var(--c-white),var(--c-white))">{{ s.word }}</div>
+</section>
+{% endif %}
+{% endfor %}
+</body></html>

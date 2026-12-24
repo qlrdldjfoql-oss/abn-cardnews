@@ -1,0 +1,202 @@
+{
+  "series": "news",
+  "segment": "S1",
+  "date": "2026-10-19",
+  "research_note": "WebSearch 교차검증(2026-10-16). 각 소식은 서로 다른 매체 2곳 이상에서 확인. 요약은 검색 결과 기준이며 원문 페이지는 이 환경에서 열 수 없었음. 발행일보다 앞서 미리 만든 덱 — 발행 전 최신 상황 재확인 필요.",
+  "stories": [
+    {
+      "id": "startups",
+      "title": "앤트로픽 Claude for Startups 확대"
+    },
+    {
+      "id": "kakaoagent",
+      "title": "카카오톡 파트너 AI 에이전트 연결"
+    }
+  ],
+  "sources": [
+    {
+      "story": "startups",
+      "publisher": "TechCrunch",
+      "trust": 4,
+      "published_at": "2026-10-06",
+      "url": "https://techcrunch.com/2026/10/06/anthropic-gives-startups-a-free-year-of-enterprise-service-and-1000-in-token-credits/",
+      "title": "Anthropic is giving startups a free year of Claude Team and $1,000 in credits",
+      "summary": "Announced 2026-10-06: approved startups get one year of Claude Team free for up to 5 Premium seats (only orgs new to Team) and a one-time $1,000 (1,000) API credit for the first-party Claude API; credits expire six months (6 months) after they are granted. Eligibility: founded in the last 5 years or raised funding in the last 2 years."
+    },
+    {
+      "story": "startups",
+      "publisher": "CNBC",
+      "trust": 4,
+      "published_at": "2026-10-06",
+      "url": "https://www.cnbc.com/2026/10/06/anthropic-claude-startups-program.html",
+      "title": "Anthropic expands Claude Startups program in bid to snag founders and fast-growing companies",
+      "summary": "Expanded program launched at SF Tech Week: free year of Claude Team (up to five premium seats) plus $1,000 in API credits."
+    },
+    {
+      "story": "startups",
+      "publisher": "TechRadar",
+      "trust": 3,
+      "published_at": "2026-10-07",
+      "url": "https://techradar.com/pro/anthropic-offers-a-free-year-of-claude-team-and-usd1-000-in-credits-to-startups",
+      "title": "Anthropic is offering startups a free year of Claude Team and $1,000 in credits",
+      "summary": "Claude Startup Stack partner perks up to $45,000 from independent companies; office hours with Anthropic's Applied AI team."
+    },
+    {
+      "story": "kakaoagent",
+      "publisher": "아이티데일리",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://www.itdaily.kr/news/articleView.html?idxno=242144",
+      "title": "[현장] 카카오톡에 직접 만든 AI 에이전트 연결…내년 상반기 공개",
+      "summary": "if(kakao)26(10월 13~14일)에서 파트너와 이용자가 만든 AI 에이전트를 카카오톡에 연결하는 방향 공개. 서비스 직접 연동 방식에 브라우저 실행 경로를 더해 파트너의 개발 부담을 줄일 계획. 메시지 발송과 결제는 이용자 승인을 거침. 내년 상반기 공개."
+    },
+    {
+      "story": "kakaoagent",
+      "publisher": "이코노미트리뷴",
+      "trust": 3,
+      "published_at": "2026-10-14",
+      "url": "https://www.economytribune.co.kr/news/articleView.html?idxno=3903808",
+      "title": "카카오, ‘if(kakao)26’ 개최…사람 잇던 ‘연결’, 이제 AI 서비스 잇는다",
+      "summary": "카카오는 지난해 PlayMCP를 선보여 외부 개발자와 기업이 서비스를 카카오 AI 생태계에 연결할 기반을 마련했고, 이번 행사에서 MCP를 활용한 외부 서비스 연계 전략을 구체화."
+    },
+    {
+      "story": "kakaoagent",
+      "publisher": "AI타임스",
+      "trust": 3,
+      "published_at": "2026-10-13",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=216206",
+      "title": "5000만 사용자 국민 메신저 카톡, AI 에이전트 허브로 진화 조준",
+      "summary": "5000만 사용자 메신저 카카오톡을 AI 에이전트 허브로 만드는 전략."
+    }
+  ],
+  "deck": {
+    "hook_angle": "AI 플랫폼이 빌더를 모시는 중 — 원가 지원(크레딧)과 새 판로(카톡)",
+    "title": "AI 플랫폼이\n**빌더**를 모신다",
+    "subtitle": "빌더판 · 앤트로픽, 스타트업에 API 크레딧 $1,000",
+    "cover_stat": {
+      "value": "$1,000"
+    },
+    "caption": "AI 제품 만드는 분들, 이번 주 '지원'과 '판로'가 같이 열렸어요 👇\n\n· 앤트로픽, 스타트업에 Claude Team 1년 무료(최대 5석) + API 크레딧 $1,000 (10월 6일). 크레딧은 6개월 안에 사용\n· 카카오, 파트너가 만든 AI 에이전트를 카카오톡에 연결하는 방향 공개 (10월 13일). 공개는 내년 상반기\n\n원가는 지금 줄이고, 판로는 미리 준비하세요.\n\n#AI창업 #AI스타트업 #카카오톡 #클로드 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H01",
+        "icon": "spark",
+        "title": "크레딧 주고,\n**판로** 연다",
+        "body": "앤트로픽은 지원금, 카카오는 카톡 문",
+        "gain": "만드는 비용과 파는 길이 같이 열린다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H02",
+        "icon": "coins",
+        "source": [
+          0,
+          1
+        ],
+        "stats": [
+          {
+            "value": "1년"
+          }
+        ],
+        "title": "스타트업에\nTeam 요금제 무료",
+        "body": "최대 5석 · API 크레딧 $1,000 별도",
+        "gain": "초기 팀의 AI 도구값이 0원에 가까워진다"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "source": [
+          0,
+          2
+        ],
+        "title": "받으려면\n**조건**이 있다",
+        "items": [
+          {
+            "head": "대상",
+            "text": "창업 5년 이내, 또는 최근 2년 안에 투자 유치"
+          },
+          {
+            "head": "Team 무료",
+            "text": "Team 요금제를 처음 쓰는 조직만"
+          },
+          {
+            "head": "크레딧",
+            "text": "받은 뒤 6개월 안에 써야 해요"
+          }
+        ]
+      },
+      {
+        "role": "evidence",
+        "layout": "G05",
+        "source": [
+          3,
+          5
+        ],
+        "title": "카톡에 연결되는\n**파트너 에이전트**",
+        "nodes": [
+          "이용자",
+          "카카오톡",
+          "내 에이전트"
+        ],
+        "icons": [
+          "user",
+          "chat",
+          "robot"
+        ],
+        "steps": [],
+        "focus": 2,
+        "body": "카카오 발표 · 내년 상반기 공개 예정",
+        "gain": "5000만 메신저가 새 판로가 될 수 있다"
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "source": [
+          3,
+          4
+        ],
+        "title": "개발 부담은\n줄이겠다고 했다",
+        "body": "카카오는 직접 연동 방식에 **브라우저 실행 경로**를 더해 파트너의 개발 부담을 줄이겠다고 밝혔어요.\n메시지 발송과 결제는 이용자 승인을 거쳐요. 외부 연결의 바탕은 작년에 내놓은 PlayMCP예요."
+      },
+      {
+        "role": "turn",
+        "layout": "H05",
+        "title": "지금 받을 것과\n기다릴 것",
+        "left": {
+          "label": "카톡 에이전트",
+          "icon": "chat",
+          "desc": "내년 상반기|공개 예정"
+        },
+        "right": {
+          "label": "앤트로픽 지원",
+          "icon": "coins",
+          "desc": "지금 신청|Team 1년·크레딧"
+        },
+        "gain": "원가는 지금 줄이고, 판로는 미리 준비"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "지원은 지금 받고,\n판로는 먼저 줄 선다",
+        "steps": [
+          "얻는 것|AI 원가 절감과 카톡이라는 새 판로",
+          "바꿀 것|크레딧 기간 안에 만들 것부터 정하기"
+        ]
+      }
+    ],
+    "target_personas": [
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "cover_icon": "coins",
+    "point": "지원은 지금 받고, 판로는 먼저 줄 선다",
+    "cover_set": [
+      "assets/photos/rocket.jpg",
+      "assets/photos/hubble_deep_field.jpg",
+      "assets/photos/coins.png",
+      "assets/photos/clock_motion.png"
+    ]
+  }
+}

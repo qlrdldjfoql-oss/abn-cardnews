@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>{{ meta.brand }} {{ meta.title }}{% if meta.week %} {{ meta.week }}{% endif %}</title>
+<style>
+{{ brand_css }}
+{{ tone_css }}
+{% for w, f in [(300,'Light'),(400,'Regular'),(500,'Medium'),(600,'SemiBold'),(700,'Bold'),(800,'ExtraBold')] %}
+@font-face{font-family:P;font-weight:{{ w }};src:url("{{ fonts }}/Pretendard-{{ f }}.woff2")}{% endfor %}
+{% for fam, w, f in [("Inter",500,"Inter-Medium"),("Inter",600,"Inter-SemiBold"),("Inter",700,"Inter-Bold"),("Inter Display",500,"InterDisplay-Medium"),("Inter Display",600,"InterDisplay-SemiBold")] %}
+@font-face{font-family:"{{ fam }}";font-weight:{{ w }};src:url("{{ fonts }}/{{ f }}.woff2")}{% endfor %}
+@page{size:1920px 1080px;margin:0}
+/* 읽히는 판 — 카드뉴스(굵은 제목·한 곳 레드·→ 결론 한 줄)와 리포트(16:9·사진 반쪽)의 중간.
+   장마다 메시지 하나: 제목 80px → 본문 34px(한 줄 30자 안팎) → 그림 → 결론 한 줄. 30px 아래 글자는 쓰지 않는다
+   (머리줄 브랜드·쪽수만 예외). 레드는 장당 한 곳 + 결론 화살표. 색은 tone-* 역할 변수만. */
+:root{--m:120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--c-charcoal)}
+body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--bg);color:var(--fg)}
+.slide:last-child{page-break-after:auto}
+em{font-style:normal;color:var(--hot)}
+.num{font-family:"Inter Display","Inter",P;font-variant-numeric:tabular-nums}
+u{text-decoration:none;font-family:P;font-weight:700;font-size:.36em;margin-left:10px;letter-spacing:0}
+
+/* 머리줄: 브랜드만 (쪽수 없음) */
+.hd{position:absolute;left:var(--m);top:60px;font:700 26px/1 Inter;letter-spacing:-.01em;z-index:5}
+
+/* 글 기둥 — 위아래 가운데 */
+.col{position:absolute;left:var(--m);right:var(--m);top:140px;bottom:120px;display:flex;flex-direction:column;justify-content:center}
+h2{font-weight:700;font-size:80px;line-height:1.24;letter-spacing:-.02em;white-space:pre-line}
+.lead{margin-top:40px;max-width:1240px;font-size:36px;line-height:1.6;color:var(--sub2);white-space:pre-line}   /* 줄바꿈은 글에서 직접(\n) */
+.lead+.lead{margin-top:20px}
+.lead b,.steps3 .t b,.rows span b{font-weight:700;color:var(--fg)}   /* 설명글 속 핵심 구절 — 굵게, 본문보다 한 단계 진한 색 */
+.go{margin-top:60px;display:flex;gap:18px;font-weight:700;font-size:36px;line-height:1.4;letter-spacing:-.01em}
+.go i{font:600 36px/1.4 Inter;font-style:normal;color:var(--hot)}
+.box{background:var(--surface);border-radius:28px}
+
+/* 사진 */
+.ph{position:absolute;overflow:hidden;background:var(--c-black)}.ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:.8}   /* 사진은 살짝 눌러 글이 먼저 읽히게 */
+
+/* 표지 */
+.cover .ph{right:0;top:0;width:860px;height:1080px}
+.cover .col{right:auto;width:900px;bottom:300px}
+.eyebrow{display:flex;align-items:center;gap:18px;margin-bottom:52px;font-weight:600;font-size:30px;color:var(--sub2)}
+.eyebrow:before{content:"";width:48px;height:4px;background:var(--fg)}
+.cover h1{font-weight:800;font-size:108px;line-height:1.2;letter-spacing:-.025em;white-space:pre-line}
+.cover .lead{margin-top:48px}
+.facts{position:absolute;left:var(--m);width:820px;bottom:96px;display:flex;gap:80px;padding-top:24px;border-top:1px solid var(--soft)}
+.facts dt{font-weight:500;font-size:19px;color:var(--sub)}
+.facts dd{margin-top:10px;font:500 23px/1 Inter,P;letter-spacing:0;color:var(--sub2)}   /* 표지 정보 줄은 작게 — 제목이 먼저 */
+.teaser{position:absolute;right:0;top:0;width:860px;padding:200px 80px 220px;background:linear-gradient(180deg,rgba(0,0,0,.82) 45%,rgba(0,0,0,0));color:var(--c-white);z-index:3}   /* 사진 위쪽(배경 선반)에 — 아래 전화기는 가리지 않는다 */
+.teaser .v{font-weight:500;font-size:132px;line-height:1;letter-spacing:-.03em}
+.teaser .lb{margin-top:28px;font-size:30px;line-height:1.5;color:var(--c-silver);white-space:pre-line}
+
+/* ABN-i 브랜드 표지 — 큰 워드마크(‘i’만 레드) · 시리즈 이름 · 한 줄 슬로건 */
+.brand .bt{position:absolute;left:var(--m);right:var(--m);top:64px;display:flex;justify-content:space-between;font:600 30px/1 Inter,P;letter-spacing:-.01em}
+.brand .bt span{color:var(--sub2)}
+.brand .tag{position:absolute;left:var(--m);top:250px;font-weight:700;font-size:76px;line-height:1.3;letter-spacing:-.02em;white-space:pre-line}
+.brand .tag+.lead{position:absolute;left:var(--m);top:470px;margin:0}
+.brand .wm{position:absolute;left:92px;bottom:44px;font-family:"Inter Display";font-weight:600;font-size:480px;line-height:.78;letter-spacing:-.055em}
+.brand .full{position:absolute;right:var(--m);bottom:100px;text-align:right;font:500 30px/1.5 Inter;color:var(--sub2);white-space:pre-line}
+/* 브랜드 표지 B2 — 레드 면 가운데 워드마크(‘i’는 검정) */
+.brand.center .c{position:absolute;left:0;right:0;top:50%;transform:translateY(-56%);text-align:center}
+.brand.center .wm{position:static;font-size:340px;line-height:.9}
+.brand.center .full{position:static;margin-top:56px;text-align:center;font-size:34px;color:var(--fg)}
+.brand .bb{position:absolute;left:0;right:0;bottom:84px;text-align:center;font:600 26px/1 Inter;color:var(--sub)}
+/* 브랜드 표지 — 검정 · 가운데 정렬 5종 (stack frame giant slogan symbol) */
+.brand .cc{position:absolute;left:0;right:0;top:0;bottom:0;margin-block:auto;height:fit-content;display:flex;flex-direction:column;align-items:center;text-align:center}
+.brand .cc .wm{position:static}
+.brand .cc .full{position:static;margin-top:40px;text-align:center;font:500 30px/1.4 Inter;color:var(--sub2)}
+.brand.stack .s1{font:600 26px/1 Inter;letter-spacing:.02em;color:var(--sub2)}
+.brand.stack .wm{margin-top:56px;font-size:220px}
+.brand.stack .rule{display:block;width:64px;height:2px;margin-top:64px;background:var(--sub)}
+.brand.stack .s2{margin-top:40px;font:500 26px/1 Inter;color:var(--sub)}
+.brand .frame{position:absolute;inset:56px;border:1px solid var(--soft)}
+.brand.frame .wm{font-size:260px}
+.brand .ft{position:absolute;left:0;right:0;text-align:center;font:600 22px/1 Inter;letter-spacing:.02em;color:var(--sub2)}
+.brand .ft.t{top:104px}.brand .ft.b{bottom:104px;color:var(--sub);font-weight:500}
+.brand.giant .wm{font-size:620px;line-height:.78;letter-spacing:-.06em}
+.brand.giant .full{margin-top:64px}
+.brand.slogan .wm{font-size:72px;letter-spacing:-.04em}
+.brand.slogan .tag{position:static;margin-top:64px;font-size:88px;line-height:1.3;font-weight:800}
+.brand.symbol .dot{display:block;width:140px;height:140px;border-radius:50%;background:var(--hot)}
+.brand.symbol .wm{margin-top:64px;font-size:160px}
+.brand.symbol .full{margin-top:32px;font-size:28px}
+
+/* 브랜드 표지 — 로고 심볼(레드 사자·태양) 3종: emblem(가운데) · emblem_side(왼쪽 심볼) · emblem_bleed(크게 잘린 심볼).
+   심볼이 레드 한 곳이므로 워드마크는 흰색 그대로 */
+.brand .em{display:block}
+.brand.emblem .cc .em{height:500px}
+.brand.emblem .wm{margin-top:52px;font-size:112px;letter-spacing:-.045em}
+.brand.emblem .full{margin-top:28px;font-size:28px}
+.brand .tx{position:absolute;top:0;bottom:0;margin-block:auto;height:fit-content}
+.brand .tx .wm{position:static}
+.brand .tx .full{position:static;margin-top:32px;text-align:left;font:500 32px/1.4 Inter;color:var(--sub2)}
+.brand .tx .ser{margin-top:88px;font:600 24px/1.7 Inter;color:var(--sub)}
+.brand.emblem_side .em{position:absolute;left:200px;top:0;bottom:0;margin-block:auto;height:820px}
+.brand.emblem_side .tx{left:900px}
+.brand.emblem_side .wm{font-size:220px}
+.brand.emblem_bleed .em{position:absolute;right:-70px;top:-110px;height:1300px}
+.brand.emblem_bleed .tx{left:var(--m)}
+.brand.emblem_bleed .wm{font-size:180px}
+
+/* 브랜드 표지 — 크게 잘린 로고(반투명) + 타이틀 3종: bleed_a(에디토리얼) · bleed_b(시리즈 이름이 주인공) · bleed_c(한글 제목 + 정보 줄) */
+.brand .emb{position:absolute;right:-70px;top:-110px;height:1300px;opacity:.5}
+.brand .kk{position:absolute;left:var(--m);top:112px;display:flex;align-items:center;gap:20px;font:600 22px/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--sub2)}
+.brand .kk:before{content:"";width:56px;height:2px;background:var(--fg)}
+.brand.bleed_a .tx{left:var(--m)}
+.brand.bleed_a .wm{font-size:210px}
+.brand.bleed_a .full{margin-top:40px;font-size:34px}
+.brand .dt{position:absolute;left:var(--m);bottom:104px}
+.brand .dt b{display:block;font:600 34px/1 Inter;letter-spacing:-.01em}
+.brand .dt span{display:block;margin-top:16px;font:500 24px/1 Inter,P;color:var(--sub)}
+.brand .wms2{position:absolute;left:var(--m);top:96px;font:600 38px/1 "Inter Display";letter-spacing:-.02em}   /* 작은 크기는 자간을 덜 좁힌다 */
+.brand .ttl{position:absolute;left:var(--m);top:-28px;bottom:0;margin-block:auto;height:fit-content}   /* 시각 중심은 기하 중심보다 14px 위 */
+.brand .ttl h1{font:600 168px/1 "Inter Display";letter-spacing:-.04em;word-spacing:.05em;white-space:pre-line}   /* 줄간: Weekly 의 y 꼬리와 AI 머리 사이 숨 · 단어 사이 AI Insight 조금 벌림 */
+.brand .ttl p{margin-top:56px;font:500 36px/1 Inter;color:var(--sub2)}
+.brand .ttl .tp{margin-top:46px;font:300 50px/1.3 P;letter-spacing:-.018em;color:var(--fg)}   /* 이번 주 주제(한글) — 제목보다 작게 */
+.brand .ttl .tp b{font-weight:700}.brand .ttl .tp em{color:var(--hot)}   /* 얇은 문장 속 핵심은 굵게, 한 단어만 레드 */
+.brand .ttl .tp+p{margin-top:22px;font:400 30px/1 Inter;letter-spacing:.01em}
+.brand .nm{position:absolute;left:var(--m);bottom:96px;font:500 22px/1 Inter;color:var(--sub);letter-spacing:.03em}
+.brand .hrow{position:absolute;left:var(--m);top:64px;display:flex;align-items:baseline;gap:28px;font:700 28px/1 Inter;letter-spacing:-.01em}
+.brand .hrow span{font-weight:500;font-size:24px;color:var(--sub2)}
+.brand .ttl.ko h1{font:800 132px/1.16 P;letter-spacing:-.03em}
+.brand .ttl.ko p{margin-top:44px;font-size:32px}
+.brand .row3{position:absolute;left:var(--m);width:900px;bottom:96px;display:flex;gap:72px;padding-top:24px;border-top:1px solid var(--soft)}
+.brand .row3 dt{font:500 19px/1 P;color:var(--sub)}
+.brand .row3 dd{margin-top:10px;font:500 23px/1 Inter,P;color:var(--sub2)}
+
+/* 로고 효과 5종(bleed 표지의 fx) — fade(가장자리로 스며듦) · glow(태양 뒤 레드 빛) · tone(검정 위 톤온톤 양각) · scan(가로 줄무늬) · focus(태양만 또렷, 아래는 흐림)
+   마스크·그림자는 검정 반투명만, 빛은 브랜드 레드를 color-mix 로 섞는다 */
+.brand .glow{position:absolute;left:1612px;top:202px;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--c-red) 34%,transparent) 0,color-mix(in srgb,var(--c-red) 10%,transparent) 32%,transparent 62%)}
+.fx-fade .emb{opacity:.75;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,1) 46%),linear-gradient(0deg,transparent 0,rgba(0,0,0,1) 55%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,1) 46%),linear-gradient(0deg,transparent 0,rgba(0,0,0,1) 55%);mask-composite:intersect}
+.fx-glow .emb{opacity:.62;filter:drop-shadow(0 0 36px color-mix(in srgb,var(--c-red) 45%,transparent))}
+.fx-tone .emb{opacity:.75;filter:grayscale(1) brightness(.62) contrast(1.2)}
+.fx-scan .emb{opacity:.85;filter:blur(2.5px);-webkit-mask-image:repeating-linear-gradient(0deg,rgba(0,0,0,1) 0 4px,transparent 4px 9px),linear-gradient(90deg,transparent 0,rgba(0,0,0,1) 40%);
+  -webkit-mask-composite:source-in;mask-image:repeating-linear-gradient(0deg,rgba(0,0,0,1) 0 4px,transparent 4px 9px),linear-gradient(90deg,transparent 0,rgba(0,0,0,1) 40%);mask-composite:intersect}   /* 살짝 흐려 태양 동심원과 줄무늬가 겹쳐 생기는 물결(무아레)을 없앤다 */
+.fx-focus .emb{opacity:.32;filter:blur(7px)}
+.fx-focus .emb2{opacity:.8;filter:none;-webkit-mask-image:radial-gradient(circle 560px at 508px 312px,rgba(0,0,0,1) 35%,transparent 100%);mask-image:radial-gradient(circle 560px at 508px 312px,rgba(0,0,0,1) 35%,transparent 100%)}
+
+/* 브랜드 표지 B3 — 흰 면, 슬로건이 주인공 · 작은 워드마크 · 아래 정보 한 줄 */
+.brand.paper .wms{position:absolute;left:var(--m);top:60px;font:600 64px/1 "Inter Display";letter-spacing:-.04em}
+.brand.paper .tag{top:330px;font-size:120px;line-height:1.25;letter-spacing:-.025em;font-weight:800}
+.brand .row{position:absolute;left:var(--m);right:var(--m);bottom:84px;display:flex;justify-content:space-between;padding-top:26px;border-top:1px solid var(--line);font:500 24px/1 Inter;color:var(--sub2)}
+
+/* 심플 표지 3종 — 제목·부제·정보 한 줄만. 정보는 줄 없이 한 줄로 */
+.cover.type .facts,.cover.center .facts,.cover.band .facts{border:0;padding:0;width:auto;gap:56px}
+.cover.type .facts div,.cover.center .facts div,.cover.band .facts div{display:flex;align-items:baseline;gap:14px}
+.cover.type .facts dd,.cover.center .facts dd,.cover.band .facts dd{margin:0}
+/* S1 글자만 (검정) */
+.cover.type .col{width:1500px;bottom:200px}
+.cover.type h1{font-size:128px}
+/* S2 가운데 (흰 면) */
+.cover.center .col{right:var(--m);width:auto;bottom:200px;align-items:center;text-align:center}
+.cover.center h1{font-size:120px}
+.cover.center .facts{left:0;right:0;justify-content:center}
+/* S3 가로 사진 띠 (위 사진 · 아래 글) */
+.cover.band .ph{left:0;top:0;width:1920px;height:560px}
+.cover.band .col{top:620px;bottom:96px;width:1240px;justify-content:flex-end}
+.cover.band h1{font-size:92px}
+.cover.band .lead{margin-top:28px;font-size:32px}
+.cover.band .facts{left:auto;right:var(--m);flex-direction:column;align-items:flex-end;gap:14px}
+
+/* 표지 시안 A — 전면 사진, 글은 오른쪽 (사진 속 주인공은 왼쪽에 남긴다) */
+.cover.full .ph{left:0;width:1920px}
+.cover.full .ph img{opacity:.6}
+.cover.full .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.92) 0,rgba(0,0,0,.7) 42%,rgba(0,0,0,.05) 78%)}
+.cover.full .col{left:1000px;right:var(--m);width:auto;top:auto;bottom:280px}
+.cover.full h1{font-size:96px}
+.cover.full .teaser{left:var(--m);right:auto;top:150px;width:auto;padding:0;background:none}
+.cover.full .teaser .v{font-size:120px}
+.cover.full .facts{left:1000px;width:800px}
+
+/* 표지 시안 B — 숫자가 주인공 (흰 면 · 흑백 사진 띠) */
+.cover.number .ph{width:560px}
+.cover.number .teaser{left:var(--m);right:auto;top:150px;width:auto;padding:0;background:none;color:var(--fg)}
+.cover.number .teaser .v{font-size:260px;letter-spacing:-.045em}
+.cover.number .teaser .lb{margin-top:20px;font-size:32px;color:var(--sub2)}
+.cover.number .col{top:auto;bottom:230px;width:1100px}
+.cover.number .eyebrow,.cover.number .lead{display:none}
+.cover.number h1{font-size:92px}
+.cover.number .facts{width:1080px}
+
+/* 표지 시안 C — 레드 면 + 흑백 사진 + 검정 숫자 상자 */
+.cover.red .ph{width:760px}
+.cover.red .col{width:1000px}
+.cover.red .teaser{top:auto;bottom:0;width:760px;padding:56px 64px 64px;background:var(--c-black)}
+.cover.red .teaser .v{font-size:120px}
+
+/* 한 문장 — 가운데 */
+.statement .col,.quote .col,.closing .col{align-items:center;text-align:center}
+.statement .text{font-weight:800;font-size:104px;line-height:1.26;letter-spacing:-.025em;white-space:pre-line}
+.statement .lead{margin-top:56px;max-width:1160px}
+
+/* 손님 네 걸음 */
+.fun{margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:72px}
+.fun .k{position:relative;padding:48px 44px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
+.fun .k:not(:last-child):after{content:"→";position:absolute;right:-54px;top:50%;transform:translateY(-50%);font:600 40px/1 Inter;color:var(--sub)}
+.fun .k.on{background:var(--hot);color:var(--on-hot)}
+.fun b{font-weight:700;font-size:56px;letter-spacing:-.02em}
+.fun span{font-size:31px;line-height:1.45;color:var(--sub2);white-space:pre-line}
+.fun .k.on span{color:var(--on-hot);font-weight:600}
+
+/* 숫자 세 칸 */
+.cards{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cards .k{height:340px;padding:52px 52px 48px;display:flex;flex-direction:column;justify-content:space-between}
+.cards .k.on{background:var(--hot);color:var(--on-hot)}
+.cards .v{font-weight:500;font-size:150px;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.cards .lb{font-size:32px;color:var(--sub2);white-space:pre-line}
+.numbers.compact .cards .v{font-size:120px}   /* 값이 긴 숫자(7,600원 등) */
+.cards .k.on .lb{color:var(--on-hot);font-weight:600}
+
+/* 글 + 숫자 카드 */
+.point .col{right:auto;width:960px}
+.pt{position:absolute;left:var(--m);right:var(--m);top:140px;bottom:120px;display:grid;grid-template-columns:960px 620px;justify-content:space-between;align-content:center}
+.pt .col,.pt .stat{position:static;width:auto}
+.pt .stat{margin:14px 0 6px}   /* 숫자 상자는 왼쪽 글 묶음 높이를 따라간다 — 위는 제목 글자 윗선, 아래는 마지막 줄 글자 아랫선에 맞춘다 */
+.stat{position:absolute;right:var(--m);top:200px;bottom:200px;width:620px;padding:64px 60px;display:flex;flex-direction:column;justify-content:flex-end}
+.stat .v{font-weight:500;font-size:180px;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.stat .lb{margin-top:40px;font-size:34px;line-height:1.5;color:var(--sub2);white-space:pre-line}
+
+/* 반쪽 사진 + 두 묶음 */
+.split .ph{left:0;top:0;width:860px;height:1080px}
+.split .hd b{color:var(--c-white)}
+.split .col{left:960px}
+.grp{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.grp .gl{display:flex;align-items:center;gap:16px;font-weight:700;font-size:32px;padding-bottom:24px;border-bottom:3px solid var(--line)}
+.grp .gl:before{content:"";width:16px;height:16px;border-radius:50%;background:var(--sub)}
+.grp .gl.on:before{background:var(--hot)}
+.grp li{list-style:none;font-size:33px;line-height:1.4;padding:24px 0;border-bottom:2px solid var(--soft);color:var(--sub2)}
+.grp .g.on li{color:var(--fg);font-weight:600}
+
+/* 단계 세 칸 */
+.steps3{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.steps3 .k{padding:52px 52px 56px}
+.steps3 .n{font-weight:500;font-size:72px;line-height:1;letter-spacing:-.03em;color:var(--sub)}
+.steps3 .when{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:28px;border-bottom:2px solid var(--soft)}
+.steps3 .when b{font-weight:700;font-size:34px}
+.steps3 .when span{font:500 30px/1 Inter,P;color:var(--sub)}
+.steps3 .h{margin-top:48px;font-weight:700;font-size:46px;letter-spacing:-.02em;line-height:1.25}
+.steps3 .t{margin-top:24px;font-size:32px;line-height:1.6;color:var(--sub2);white-space:pre-line}
+
+/* 막대 두 개 */
+.chart .col{right:auto;width:940px}
+.bars{position:absolute;left:1180px;right:var(--m);top:180px;bottom:250px;display:flex;align-items:flex-end;gap:72px;border-bottom:3px solid var(--soft)}
+.bars .b{flex:1;position:relative;background:var(--soft);height:var(--h);border-radius:20px 20px 0 0}
+.bars .b.on{background:var(--hot)}
+.bars .b span{position:absolute;left:0;right:0;bottom:calc(100% + 20px);text-align:center;font-weight:500;font-size:96px;line-height:1;letter-spacing:-.03em}
+.bars .b em{position:absolute;left:-40px;right:-40px;top:calc(100% + 28px);text-align:center;color:var(--sub2);font-size:32px;line-height:1.35}
+.bars .b em small{display:block;margin-top:6px;font:500 28px/1.3 Inter,P;color:var(--sub)}
+.bars .b{min-height:12px}  /* 아주 작은 값도 막대가 보이게 */
+.chart.wide .col{width:780px}  /* 막대 세 개 — 글 칸을 줄이고 막대 칸을 넓힌다 */
+.chart.wide .bars{left:1000px;gap:56px}
+.chart.wide .bars .b span{font-size:76px;white-space:nowrap}
+.chart.wide .bars .b em small{font-size:30px}
+
+/* 전 / 후 */
+.cmp{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.cmp .s{padding:48px 60px 32px}
+.cmp .s.on{background:var(--hot);color:var(--on-hot)}   /* 초점 카드는 어느 장이든 레드 면 */
+.cmp .lb{font-weight:700;font-size:34px;color:var(--sub);padding-bottom:24px}
+.cmp .s.on .lb{color:var(--on-hot)}
+.cmp li{list-style:none;font-size:34px;line-height:1.45;padding:26px 0;border-top:2px solid var(--soft);color:var(--sub2)}
+.cmp .s.on li{color:var(--on-hot);font-weight:600;border-color:color-mix(in srgb,var(--on-hot) 40%,transparent)}
+
+/* 인용 — 레드 면 */
+.quote .mark{font:600 240px/.6 "Inter Display";color:var(--hot);height:110px}
+.quote .text{margin-top:16px;font-weight:700;font-size:92px;line-height:1.3;letter-spacing:-.02em;white-space:pre-line}
+.quote .by{margin-top:60px;font-weight:600;font-size:32px;color:var(--sub)}
+
+/* 세 줄 목록 */
+.rows{margin-top:60px;list-style:none;border-top:3px solid var(--line)}
+.rows li{display:grid;grid-template-columns:120px 560px 1fr;align-items:baseline;padding:36px 0;border-bottom:2px solid var(--soft)}
+.rows .n{font-weight:500;font-size:52px;line-height:1;color:var(--sub);letter-spacing:-.02em}
+.rows li>b{font-weight:700;font-size:42px;letter-spacing:-.02em}
+.rows span{max-width:860px;font-size:32px;line-height:1.55;color:var(--sub2);white-space:pre-line}
+
+/* 마무리 — 전면 사진 */
+.closing .ph{inset:0;width:1920px;height:1080px}
+.closing .ph img{opacity:.6}
+.closing .ph:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 62% at 50% 50%,rgba(0,0,0,.8),rgba(0,0,0,.2))}
+.closing h2{font-weight:800;font-size:100px;line-height:1.24;letter-spacing:-.025em}
+.closing .lead{margin-top:48px;color:var(--sub)}
+/* 행동 촉구(마지막 장) — check: 할 일 3칸 체크 · photo: 전면 사진 + 버튼 · brand: 표지와 짝인 로고 스캔라인 + 큰 숫자 */
+.cta .pl2{font:700 30px/1 Inter,P;letter-spacing:-.01em;color:var(--sub2)}
+.cta h2{font-weight:800;font-size:100px;line-height:1.2;letter-spacing:-.025em;white-space:pre-line}
+.cta .sub{margin-top:36px;font-size:34px;line-height:1.55;color:var(--sub2);white-space:pre-line}
+.cta .foot{position:absolute;left:var(--m);bottom:84px;font-size:30px;color:var(--sub)}
+.cta.check .col{right:auto;width:800px}
+.cta.check .pl2{margin-bottom:40px}
+.todo{position:absolute;left:1000px;right:var(--m);top:0;bottom:0;margin-block:auto;height:fit-content;list-style:none;border-top:3px solid var(--line)}
+.todo li{display:grid;grid-template-columns:76px 150px 1fr;align-items:center;padding:40px 0;border-bottom:2px solid var(--soft)}
+.todo .bx{width:48px;height:48px;border:3px solid var(--fg);border-radius:8px}
+.todo .w{font-weight:600;font-size:30px;color:var(--sub)}
+.todo .t{font-weight:700;font-size:40px;letter-spacing:-.02em}
+.cta.photo .ph{inset:0;width:1920px;height:1080px}
+.cta.photo .ph img{opacity:.7}
+.cta.photo .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0,rgba(0,0,0,.78) 48%,rgba(0,0,0,.15) 100%)}
+.cta.photo .col{right:auto;width:1100px}
+.cta.photo .pl2{margin-bottom:40px}
+.cta .btn{margin-top:56px;align-self:flex-start;display:flex;align-items:center;gap:20px;padding:30px 44px;border-radius:100px;background:var(--fg);color:var(--bg);font-weight:800;font-size:38px;letter-spacing:-.02em}
+.cta .btn i{font:700 38px/1 Inter;font-style:normal}
+.cta .emb{position:absolute;right:-70px;top:-110px;height:1300px}
+.cta.brand .col{right:auto;width:1000px}
+.cta .big{font:600 300px/.9 "Inter Display",Inter,P;letter-spacing:-.05em;margin-top:28px}
+.cta.brand h2{margin-top:8px;font-size:84px}
+.cta .nums{margin-top:56px;list-style:none}
+.cta .nums li{display:flex;gap:28px;align-items:baseline;font-size:34px;line-height:1.9;color:var(--sub2)}
+.cta .nums b{font:600 34px/1 Inter;color:var(--fg);min-width:150px}
+.cta.center .col{align-items:center;text-align:center}
+.cta.center .col.up{bottom:300px}
+.cta.center.bare h2{font-size:120px;line-height:1.17;letter-spacing:-.035em}
+.cta.center.bare .mk{height:200px;margin-bottom:60px}
+.cta.center.bare .col{top:120px;bottom:130px}  /* 머리말이 없는 장: 묶음을 쪽 가운데보다 살짝 위(눈이 느끼는 가운데)에 */
+.cta.center .mk{transform:translateX(-10px)}  /* 엠블럼의 해(시선이 먼저 가는 곳)가 그림 가운데보다 오른쪽에 있어, 해를 글줄 가운데 축에 맞춘다 */
+.hang{display:inline-block;width:0;white-space:nowrap}
+.cta .note{margin-top:52px;font-weight:500;font-size:34px;line-height:1.5;letter-spacing:-.02em}
+.cta.has-bar .col{bottom:220px}
+.cta .bar{position:absolute;left:var(--m);right:var(--m);bottom:76px;display:flex;justify-content:space-between;align-items:baseline;padding-top:28px;border-top:2px solid var(--line);font-weight:500;font-size:30px;letter-spacing:-.01em}
+.cta .bar b{font:700 30px/1 Inter,P;letter-spacing:.01em}
+.cta .mk{display:block;height:200px;margin-bottom:44px}
+.cta.center .row3 div{padding:30px 16px 0;text-align:center}
+.cta.center .pl2{margin-bottom:44px}
+.cta.center h2{font-size:112px}
+.cta .row3{position:absolute;left:var(--m);right:var(--m);bottom:150px;display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--line)}
+.cta .row3 div{padding:30px 32px 0 0}
+.cta .row3 b{display:block;font:600 28px/1 Inter,P;color:var(--sub)}
+.cta .row3 span{display:block;margin-top:16px;font-weight:700;font-size:38px;letter-spacing:-.02em}
+.cta.center .foot{left:0;right:0;text-align:center}
+.cta.brand .emb.dark{opacity:.55;filter:grayscale(1) brightness(.25) contrast(1.4);-webkit-mask-image:none;mask-image:none}
+.tone-red .todo .bx{border-color:var(--fg)}
+
+/* (예비) 목차 · 체크리스트 */
+.contents .col{right:auto;width:600px}
+.toc{position:absolute;left:860px;right:var(--m);top:0;bottom:0;margin-block:auto;height:fit-content;list-style:none;border-top:3px solid var(--line)}
+.toc li{display:grid;grid-template-columns:120px 1fr;align-items:center;padding:36px 0;border-bottom:2px solid var(--soft)}
+.toc .n{font-weight:500;font-size:48px;color:var(--sub)}
+.toc b{display:block;font-weight:700;font-size:46px;letter-spacing:-.02em}
+.toc li div span{display:block;margin-top:12px;font-size:31px;color:var(--sub2)}
+.checklist .col{right:auto;width:600px;top:160px}   /* 왼쪽 글과 카드 묶음의 세로 가운데를 같게(560), 카드 아래 끝은 다른 장과 같은 960 */
+.checks{position:absolute;left:800px;right:var(--m);top:160px;bottom:120px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:28px}
+.checks .k{padding:44px;display:flex;flex-direction:column}
+.checks .k.on{background:var(--hot);color:var(--on-hot)}
+.checks .h{margin-top:auto;font-weight:700;font-size:42px;letter-spacing:-.02em}
+.checks .t{margin-top:16px;min-height:3.1em;font-size:31px;line-height:1.55;color:var(--sub2);white-space:pre-line}
+.checks .k.on .t{color:var(--on-hot)}
+.checks .tag{margin-top:auto;font:600 24px/1.2 Inter,P;color:var(--sub);letter-spacing:.01em}
+.checks .tag+.h{margin-top:12px}
+.checks .k.on .tag{color:var(--on-hot)}
+.checks .t b{font-weight:700;color:var(--fg)}.checks .k.on .t b{color:var(--on-hot)}
+
+/* 아이콘 — 카드뉴스와 같은 선 아이콘(icons.j2), PDF 에선 단색: 레드 포인트 없이 글자색, 초점 카드에선 흰색 */
+.ico{display:block;stroke-width:3.2;color:var(--sub2)}
+.ico .ac{stroke:currentColor}.ico .ac.dot{fill:currentColor;stroke:none}
+.k.on .ico,.kw li.on .ico{color:var(--on-hot)}
+.kw li.on .ico{color:var(--hot)}
+
+/* 제목이 위에 있는 장(비교·숫자·화제 세 장): 제목은 140, 카드 아래 끝은 960 — 장마다 같은 선 */
+.compare .col,.numbers .col,.slide.trio .col{justify-content:flex-start}
+.table .col,.list .col,.funnel .col,.steps .col{justify-content:flex-start}  /* 표·달력 목록·흐름·세 칸도 같은 선 */
+.table .tbl,.list .rows,.funnel .fun,.steps .steps3{margin-top:auto}
+.compare .lead,.numbers .lead{margin-bottom:56px}
+.slide.trio h2{margin-bottom:44px}
+/* 화제 세 장 — 아이콘 · 어디서 · 제목 · 무슨 일 · (줄) · 내게 뜻하는 것 */
+.trio{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.trio .k{padding:44px 48px 40px;display:flex;flex-direction:column}
+.trio .kh{display:flex;align-items:center;gap:20px}   /* 아이콘 옆에 어디서(라벨) — 한 줄로 묶어 카드 높이를 아낀다 */
+.trio .tag{font:600 24px/1.2 Inter,P;color:var(--sub)}
+.trio .h{margin-top:28px;font-weight:700;font-size:40px;line-height:1.25;letter-spacing:-.02em}
+.trio .t{margin:20px 0 32px;font-size:29px;line-height:1.55;color:var(--sub2)}
+.trio .m{margin-top:auto;padding-top:28px;border-top:2px solid var(--soft);font-weight:500;font-size:30px;line-height:1.45}
+.trio .m b{font-weight:800}
+.trio .k{min-height:576px}
+.trio .h,.trio .t,.trio .m{white-space:pre-line}
+
+/* 뉴스 파트 — 파트 표지 · 날짜 목록 · 가격표 · 출처 */
+.part .col{right:auto;width:900px}
+.part .pl{font:600 28px/1 Inter,P;letter-spacing:.03em;color:var(--sub2);margin-bottom:44px}
+.part h2{font-size:96px;font-weight:800;letter-spacing:-.025em}
+/* 세로 가운데는 top:0;bottom:0;margin:auto 로 — top:50% + translateY(-50%) 는 변형 전 위치가 쪽 밖으로 나가 PDF 에서 목록이 잘린다 */
+.kw{position:absolute;left:1100px;right:var(--m);top:0;bottom:0;margin-block:auto;height:fit-content;list-style:none;border-top:3px solid var(--line)}
+.kw li{display:grid;grid-template-columns:104px 1fr;align-items:center;padding:32px 0;border-bottom:2px solid var(--soft)}
+.kw .n{font-weight:500;font-size:40px;color:var(--sub)}
+.kw b{display:block;font-weight:800;font-size:56px;letter-spacing:-.02em}
+.kw li.on b{color:var(--hot)}
+.kw span{display:block;margin-top:12px;font-size:30px;color:var(--sub2)}
+/* 방법 — 상자는 질문 하나뿐. 위: 라벨(레드 한 곳)·제목·쓰는 툴 한 줄 / 아래 왼쪽: 순서 3단계 · 오른쪽: 복사해서 쓰는 질문 */
+.howto .top{position:absolute;left:var(--m);right:var(--m);top:140px}
+.howto .pl{display:flex;align-items:baseline;gap:24px;font:700 30px/1 Inter,P;letter-spacing:-.01em}
+.howto .pl em{color:var(--hot)}
+.howto .pl span{font-weight:600;color:var(--sub)}
+.howto h2{margin-top:18px;font-size:72px;line-height:1.2}
+.tl{margin-top:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 36px;font-size:32px}
+.tl span{font-size:30px;color:var(--sub)}
+.tl b{font-weight:700;letter-spacing:-.01em}
+.hb{position:absolute;left:var(--m);right:var(--m);top:384px;bottom:52px;display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.hs{list-style:none;display:flex;flex-direction:column;justify-content:space-between;padding:8px 0}
+.hs li{display:grid;grid-template-columns:88px 1fr;align-items:start}
+.hs .ico{margin-top:-4px}
+.hs .n{font:600 40px/1.1 "Inter Display",Inter;color:var(--sub)}
+.hs li>div>b{display:block;font-weight:700;font-size:35px;line-height:1.25;letter-spacing:-.02em}
+.hs li>div>span{display:block;margin-top:10px;font-size:30px;line-height:1.5;color:var(--sub2);white-space:pre-line}
+.hs span b{font-weight:700;color:var(--fg)}
+.tl .ico{display:inline-block;vertical-align:-6px;margin-right:10px;color:var(--fg)}
+.tl .tm{margin-left:24px}
+.howto .why{margin-top:12px;font-size:33px;line-height:1.5;color:var(--sub2);white-space:pre-line}
+.howto .why b{font-weight:700;color:var(--fg)}
+.howto.has-why .hb{top:456px;bottom:120px}
+.hs li.one{grid-template-columns:84px 1fr;align-items:center}
+.hs .nb{width:56px;height:56px;border-radius:50%;background:var(--fg);color:var(--bg);display:flex;align-items:center;justify-content:center;font:700 28px/1 Inter}
+.hs li.one p{font-size:33px;line-height:1.45;font-weight:500;letter-spacing:-.01em;white-space:pre-line}
+.hs li.one p b{font-weight:800}
+.pr{padding:40px 48px;display:flex;flex-direction:column}
+.pr .lb{font-weight:600;font-size:28px;color:var(--sub)}
+.pr p{margin-top:16px;font-size:30px;line-height:1.5;font-weight:500;letter-spacing:-.01em;white-space:pre-line}
+.pr p b{font-weight:700;color:var(--fg)}
+.pr .note{margin-top:auto;padding-top:16px;font-size:26px;line-height:1.4;color:var(--sub)}
+.rows.dated li{grid-template-columns:250px 560px 1fr}
+.rows.dated .n{font:600 40px/1 "Inter Display",Inter;color:var(--fg);letter-spacing:-.02em}
+.rows.keyed li{grid-template-columns:250px 560px 1fr}   /* 앞 칸 = 분야·회사 이름(뉴스는 나온 날짜 대신) */
+.rows.keyed .n{font-weight:600;font-size:32px;color:var(--sub);letter-spacing:-.01em}
+.list.tight .rows{margin-top:48px}.list.tight .rows li{padding:26px 0}
+.tbl{margin-top:44px;width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font:600 30px/1 P;color:var(--sub);padding:0 24px 18px 0;border-bottom:3px solid var(--line)}
+.tbl td{font-size:31px;line-height:1.3;padding:17px 24px 17px 0;border-bottom:2px solid var(--soft);color:var(--sub2);white-space:nowrap}
+.tbl td:first-child{font-weight:700;color:var(--fg)}
+.tbl td.num{font-family:"Inter Display",Inter,P;font-weight:500;font-size:34px;color:var(--fg);font-variant-numeric:tabular-nums}
+.tbl tr.on td.num{color:var(--hot);font-weight:600}
+.tbl tr.on td{color:var(--fg)}.tbl tr.on td:nth-child(2){color:var(--hot);font-weight:700}  /* 초점 줄: 고를 것(둘째 칸)만 레드 */
+.tbl td:last-child{white-space:normal;padding-right:0}
+.table .lead{margin-top:24px}
+.table .go{margin-top:44px}
+.table.roomy .tbl td{font-size:34px;padding-top:24px;padding-bottom:24px}  /* 줄이 적은 표 — 쪽을 채우게 */
+.src{margin-top:44px;columns:2;column-gap:72px}
+.src p{break-inside:avoid;font-size:22px;line-height:1.45;color:var(--sub2);margin-bottom:12px}
+.src b{color:var(--fg);font-weight:700}
+</style></head>
+<body>
+{% from 'icons.j2' import icon %}
+{% set total = slides | length %}
+{% set TONE = {'cta':'dark','howto':'dark','trio':'dark','part':'dark','table':'dark','sources':'paper','brand':'dark','cover':'dark','statement':'paper','funnel':'dark','numbers':'light','point':'dark','split':'paper','steps':'dark',
+               'chart':'dark','compare':'dark','quote':'red','list':'dark','checklist':'light','contents':'paper','closing':'photo'} %}
+{% macro hd(n) -%}<div class="hd"><b>{{ meta.brand }}</b></div>{%- endmacro %}
+{% macro go(s) -%}{% if s.go %}<p class="go"><i>→</i><span>{{ s.go | md }}</span></p>{% endif %}{%- endmacro %}
+{% macro val(v, unit) -%}{{ v }}{% if unit %}<u>{{ unit }}</u>{% endif %}{%- endmacro %}
+
+{% for s in slides %}{% set n = loop.index %}
+<section class="slide tone-{{ s.tone if s.tone_lock else (meta.tone_all or s.tone or TONE[s.type]) }} {{ s.type }} {{ s.layout or '' }} {{ s.layout2 or '' }} {{ 'has-bar' if s.note_style == 'bar' }} {{ ('fx-' ~ s.fx) if s.fx }} {{ 'has-why' if s.why }}">
+{% if s.type == 'cover' %}
+  {% if s.photo_uri %}<div class="ph"><img src="{{ s.photo_uri }}"></div>{% endif %}
+  {{ hd(n) }}
+  {% if s.teaser %}<div class="teaser"><div class="v num">{{ s.teaser.value | md }}</div><div class="lb">{{ s.teaser.label }}</div></div>{% endif %}
+  <div class="col">{% if s.eyebrow %}<div class="eyebrow">{{ s.eyebrow }}</div>{% endif %}<h1>{{ s.title | md }}</h1><p class="lead">{{ s.subtitle }}</p></div>
+  {% if s.facts %}<dl class="facts">{% for f in s.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>{% endif %}
+
+{% elif s.type == 'brand' and s.layout in ('bleed_a', 'bleed_b', 'bleed_c') %}
+  {% if s.fx == 'glow' %}<div class="glow"></div>{% endif %}
+  <img class="emb" src="{{ s.emblem_uri }}" alt="{{ meta.brand }} 로고">
+  {% if s.fx == 'focus' %}<img class="emb emb2" src="{{ s.emblem_uri }}" alt="">{% endif %}
+  {% if s.layout == 'bleed_a' %}
+  <div class="kk">{{ s.series }}</div>
+  <div class="tx"><div class="wm">{{ s.word }}</div><div class="full">{{ s.full }}</div></div>
+  <div class="dt"><b>{{ s.issue }}</b><span>{{ s.week }}</span></div>
+  {% elif s.layout == 'bleed_b' %}
+  <div class="wms2">{{ s.word }}</div>
+  <div class="ttl"><h1>{{ s.title_en }}</h1>{% if s.topic %}<p class="tp">{{ s.topic | md }}</p>{% endif %}<p>{{ s.issue }}</p></div>
+  <div class="nm">{{ s.full }}</div>
+  {% else %}
+  <div class="hrow">{{ s.word }}<span>{{ s.series }}</span></div>
+  <div class="ttl ko"><h1>{{ s.title_ko }}</h1><p>{{ s.full }}</p></div>
+  <dl class="row3">{% for f in s.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>
+  {% endif %}
+
+{% elif s.type == 'brand' and s.layout in ('emblem', 'emblem_side', 'emblem_bleed') %}
+  {% if s.layout == 'emblem' %}
+  <div class="cc"><img class="em" src="{{ s.emblem_uri }}" alt="{{ meta.brand }} 로고"><div class="wm">{{ s.word | replace('**', '') }}</div><div class="full">{{ s.full }}</div></div>
+  <div class="bb">{{ s.series }} · {{ s.issue }}</div>
+  {% else %}
+  <img class="em" src="{{ s.emblem_uri }}" alt="{{ meta.brand }} 로고">
+  <div class="tx"><div class="wm">{{ s.word | replace('**', '') }}</div><div class="full">{{ s.full }}</div><div class="ser">{{ s.series }}<br>{{ s.issue }}</div></div>
+  {% endif %}
+
+{% elif s.type == 'brand' and s.layout in ('stack', 'frame', 'giant', 'slogan', 'symbol') %}
+  {% if s.layout == 'frame' %}<div class="frame"></div><div class="ft t">{{ s.series }}</div><div class="ft b">{{ s.issue }}</div>{% endif %}
+  <div class="cc">
+  {%- if s.layout == 'stack' %}<div class="s1">{{ s.series }}</div><div class="wm">{{ s.word | md }}</div><i class="rule"></i><div class="s2">{{ s.issue }}</div>
+  {%- elif s.layout == 'slogan' %}<div class="wm">{{ s.word | md }}</div><p class="tag">{{ s.tagline | md }}</p>
+  {%- elif s.layout == 'symbol' %}<i class="dot"></i><div class="wm">{{ s.word | replace('**', '') }}</div><div class="full">{{ s.full }}</div>
+  {%- else %}<div class="wm">{{ s.word | md }}</div><div class="full">{{ s.full }}</div>{% endif %}
+  </div>
+  {% if s.layout in ('giant', 'slogan', 'symbol') %}<div class="bb">{{ s.series }} · {{ s.issue }}</div>{% endif %}
+
+{% elif s.type == 'brand' and s.layout == 'center' %}
+  <div class="c"><div class="wm">{{ s.word | md }}</div><div class="full">{{ s.full | replace('\n', ' ') }}</div></div>
+  <div class="bb">{{ s.series }} · {{ s.issue }}</div>
+
+{% elif s.type == 'brand' and s.layout == 'paper' %}
+  <div class="wms">{{ s.word | md }}</div>
+  <p class="tag">{{ s.tagline | md }}</p>
+  <div class="row"><span>{{ s.series }}</span><span>{{ s.full | replace('\n', ' ') }}</span><span>{{ s.issue }}</span></div>
+
+{% elif s.type == 'brand' %}
+  <div class="bt"><b>{{ s.series }}</b><span>{{ s.issue }}</span></div>
+  <p class="tag">{{ s.tagline | md }}</p>{% if s.sub %}<p class="lead">{{ s.sub }}</p>{% endif %}
+  <div class="wm">{{ s.word | md }}</div>
+  <div class="full">{{ s.full }}</div>
+
+{% elif s.type == 'statement' %}
+  {{ hd(n) }}
+  <div class="col"><div class="text">{{ s.text | md | hang }}</div>{% if s.sub %}<p class="lead">{{ s.sub | md | hang }}</p>{% endif %}</div>
+
+{% elif s.type == 'funnel' %}
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2>{% if s.body %}<p class="lead">{{ s.body | md }}</p>{% endif %}
+    <div class="fun">{% for st in s.steps %}<div class="k box {{ 'on' if st.focus }}"><b>{{ st.head }}</b><span>{{ st.text }}</span></div>{% endfor %}</div>
+    {{ go(s) }}</div>
+
+{% elif s.type == 'numbers' %}
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2>{% if s.body %}<p class="lead">{{ s.body | md }}</p>{% endif %}
+    <div class="cards" style="grid-template-columns:repeat({{ s.stats | length }},1fr)">{% for st in s.stats %}<div class="k box {{ 'on' if st.focus }}"><div class="v num">{{ val(st.value, st.unit) }}</div><div class="lb">{{ st.label }}</div></div>{% endfor %}</div>
+    {{ go(s) }}</div>
+
+{% elif s.type == 'point' %}
+  {{ hd(n) }}
+  <div class="{{ 'pt' if s.stat }}"><div class="col"><h2>{{ s.title | md }}</h2>{% for p in s.body %}<p class="lead">{{ p | md }}</p>{% endfor %}{{ go(s) }}</div>
+  {% if s.stat %}<div class="stat box"><div class="v num">{{ val(s.stat.value, s.stat.unit) }}</div><div class="lb">{{ s.stat.label }}</div></div>{% endif %}</div>
+
+{% elif s.type == 'split' %}
+  <div class="ph"><img src="{{ s.photo_uri }}"></div>
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2>
+    <div class="grp">{% for g in s.groups %}<div class="g {{ 'on' if g.focus }}"><div class="gl {{ 'on' if g.focus }}">{{ g.label }}</div><ul>{% for it in g['items'] %}<li>{{ it }}</li>{% endfor %}</ul></div>{% endfor %}</div>
+    {{ go(s) }}</div>
+
+{% elif s.type == 'steps' %}
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2>{% if s.body %}<p class="lead">{{ s.body | md }}</p>{% endif %}
+    <div class="steps3">{% for st in s.steps %}<div class="k box">{% if st.when %}<div class="when"><b>{{ st.when }}</b><span>{{ st.date }}</span></div>{% elif st.icon %}{{ icon(st.icon, 64) }}{% else %}<div class="n num">{{ '%02d' % loop.index }}</div>{% endif %}<div class="h">{{ st.head }}</div><p class="t">{{ st.text | md }}</p></div>{% endfor %}</div>
+    {{ go(s) }}</div>
+
+{% elif s.type == 'chart' %}
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2><p class="lead">{{ s.body | md }}</p>{{ go(s) }}</div>
+  {% set mx = s.bars | map(attribute='value') | max %}
+  <div class="bars">{% for b in s.bars %}<div class="b {{ 'on' if b.focus }}" style="--h:calc((100% - 140px) * {{ (b.value / mx) | round(3) }})"><span class="num">{{ val(b.show or b.value, s.unit) }}</span><em>{{ b.label }}{% if b.date %}<small>{{ b.date }}</small>{% endif %}</em></div>{% endfor %}</div>
+
+{% elif s.type == 'compare' %}
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2>{% if s.body %}<p class="lead">{{ s.body | md }}</p>{% endif %}
+    <div class="cmp">{% for side in [s.left, s.right] %}<div class="s box {{ 'on' if loop.last }}"><div class="lb">{{ side.label }}</div><ul>{% for r in side.rows %}<li>{{ r }}</li>{% endfor %}</ul></div>{% endfor %}</div>
+    {{ go(s) }}</div>
+
+{% elif s.type == 'quote' %}
+  {{ hd(n) }}
+  <div class="col"><span class="mark">“</span><div class="text">{{ s.text | md }}</div><div class="by">{{ s.by }}</div></div>
+
+{% elif s.type == 'list' %}
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2>
+    <ol class="rows {{ 'dated' if s.rows[0].date }} {{ 'keyed' if s.rows[0].key }}">{% for r in s.rows %}<li><span class="n {{ 'num' if not r.key }}">{{ r.key or r.date or ('%02d' % loop.index) }}</span><b>{{ r.head | md }}</b><span>{{ r.text | md }}</span></li>{% endfor %}</ol>
+    {{ go(s) }}</div>
+
+{% elif s.type == 'cta' %}
+  {% if s.layout == 'photo' and s.photo_uri %}<div class="ph"><img src="{{ s.photo_uri }}"></div>{% endif %}
+  {% if s.layout == 'brand' and s.emblem_uri %}<img class="emb {{ s.emblem_style or '' }}" src="{{ s.emblem_uri }}" alt="">{% endif %}
+  {% if not s.no_hd %}{{ hd(n) }}{% endif %}
+  <div class="col {{ 'up' if s.get('items') }}">{% if s.layout == 'center' and s.emblem_uri %}<img class="mk" src="{{ s.emblem_uri }}" alt="{{ meta.brand }} 로고">{% endif %}{% if s.label %}<div class="pl2">{{ s.label }}</div>{% endif %}
+    {% if s.big %}<div class="big">{{ s.big }}</div>{% endif %}<h2>{{ (s.title | md | hang) if s.layout == 'center' else (s.title | md) }}</h2>{% if s.sub %}<p class="sub">{{ s.sub | md }}</p>{% endif %}
+    {% if s.layout == 'brand' and s.get('items') %}<ol class="nums">{% for it in s.get('items', []) %}<li><b>{{ it.when }}</b><span>{{ it.text | md }}</span></li>{% endfor %}</ol>{% endif %}
+    {% if s.button %}<div class="btn">{{ s.button }}<i>→</i></div>{% endif %}
+    {% if s.note and s.note_style != 'bar' %}<p class="note">{{ (s.note | md | hang) if s.layout == 'center' else (s.note | md) }}</p>{% endif %}</div>
+  {% if s.note and s.note_style == 'bar' %}<div class="bar"><span>{{ s.note | md }}</span><b>{{ s.bar_right }}</b></div>{% endif %}
+  {% if s.layout == 'center' and s.get('items') %}<div class="row3">{% for it in s.get('items', []) %}<div><b>{{ it.when }}</b><span>{{ it.text | md }}</span></div>{% endfor %}</div>{% endif %}
+  {% if s.layout == 'check' %}<ol class="todo">{% for it in s.get('items', []) %}<li><span class="bx"></span><span class="w">{{ it.when }}</span><span class="t">{{ it.text | md }}</span></li>{% endfor %}</ol>{% endif %}
+  {% if s.foot %}<div class="foot">{{ s.foot }}</div>{% endif %}
+
+{% elif s.type == 'closing' %}
+  <div class="ph"><img src="{{ s.photo_uri }}"></div>
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2>{% for l in s.lines %}<p class="lead">{{ l | md }}</p>{% endfor %}</div>
+
+{% elif s.type == 'contents' %}
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2>{% if s.intro %}<p class="lead">{{ s.intro }}</p>{% endif %}</div>
+  <ol class="toc">{% for it in s['items'] %}<li><span class="n num">{{ '%02d' % loop.index }}</span><div><b>{{ it.title }}</b><span>{{ it.desc }}</span></div></li>{% endfor %}</ol>
+
+{% elif s.type == 'trio' %}
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2>
+    <div class="trio">{% for c in s.cards %}<div class="k box {{ 'on' if loop.index0 == s.focus }}"><div class="kh">{{ icon(c.icon, 56) }}<div class="tag">{{ c.tag }}</div></div><div class="h">{{ c.head | md }}</div><p class="t">{{ c.text | md }}</p><p class="m">{{ c.mean | md }}</p></div>{% endfor %}</div>
+    {{ go(s) }}</div>
+
+{% elif s.type == 'howto' %}
+  {{ hd(n) }}
+  <div class="top"><div class="pl"><em>{{ s.label }}</em>{% if s.when %}<span>{{ s.when }}</span>{% endif %}</div><h2>{{ s.title | md }}</h2>{% if s.why %}<p class="why">{{ s.why | md }}</p>{% endif %}
+    <div class="tl"><span>{{ s.tools_label or '쓰는 툴' }}</span>{% for t in s.tools %}{% if t is mapping %}<b>{{ icon(t.icon, 40) }}{{ t.name }}</b>{% else %}<b>{{ t }}</b>{% endif %}{% endfor %}{% if s.time %}<span class="tm">걸리는 시간</span><b>{{ s.time }}</b>{% endif %}</div></div>
+  <div class="hb">
+    <ol class="hs">{% for st in s.steps %}{% if st is string %}<li class="one"><span class="nb">{{ loop.index }}</span><p>{{ st | md }}</p></li>{% else %}<li>{% if st.icon %}{{ icon(st.icon, 60) }}{% else %}<span class="n num">{{ loop.index }}</span>{% endif %}<div><b>{{ st.head | md }}</b><span>{{ st.text | md }}</span></div></li>{% endif %}{% endfor %}</ol>
+    <div class="pr box"><div class="lb">{{ s.prompt.label or '복사해서 쓰는 질문' }}</div><p>{{ s.prompt.text | md }}</p>{% if s.prompt.note %}<div class="note">{{ s.prompt.note }}</div>{% endif %}</div>
+  </div>
+
+{% elif s.type == 'part' %}
+  {{ hd(n) }}
+  <div class="col"><div class="pl">{{ s.label }}</div><h2>{{ s.title | md }}</h2>{% if s.sub %}<p class="lead">{{ s.sub | md }}</p>{% endif %}</div>
+  <ol class="kw">{% for k in s.keywords %}<li class="{{ 'on' if k.focus }}">{% if k.icon %}{{ icon(k.icon, 64) }}{% else %}<span class="n num">{{ '%02d' % loop.index }}</span>{% endif %}<div><b>{{ k.head }}</b><span>{{ k.text }}</span></div></li>{% endfor %}</ol>
+
+{% elif s.type == 'table' %}
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2>{% if s.sub %}<p class="lead">{{ s.sub | md }}</p>{% endif %}
+    <table class="tbl"><thead><tr>{% for c in s.cols %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in s.rows %}<tr class="{{ 'on' if r.focus }}">{% for v in r.cells %}<td class="{{ 'num' if loop.index0 in s.num_cols }}">{{ v | md }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+    {{ go(s) }}</div>
+
+{% elif s.type == 'sources' %}
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2>{% if s.sub %}<p class="lead">{{ s.sub }}</p>{% endif %}
+    <div class="src">{% for g in s.groups %}<p><b>{{ g.head }}</b> — {{ g['items'] | join(', ') }}</p>{% endfor %}</div></div>
+
+{% elif s.type == 'checklist' %}
+  {{ hd(n) }}
+  <div class="col"><h2>{{ s.title | md }}</h2>{% if s.desc %}<p class="lead">{{ s.desc | md }}</p>{% endif %}</div>
+  <div class="checks">{% for c in s.cards %}<div class="k box {{ 'on' if loop.index0 == s.focus }}">{% if c.icon %}{{ icon(c.icon, 56) }}{% endif %}{% if c.tag %}<div class="tag">{{ c.tag }}</div>{% endif %}<div class="h">{{ c.head | md }}</div><p class="t">{{ c.text | md }}</p></div>{% endfor %}</div>
+{% endif %}
+</section>
+{% endfor %}
+</body></html>

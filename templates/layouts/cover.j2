@@ -1,0 +1,63 @@
+{% if v == 'C02' %}<div style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:40px"><div class="bar l"></div><h1 class="l" style="font-size:104px">{{ s.title_html|safe }}</h1><div class="sub l" style="margin-top:36px">{{ s.body }}</div></div>
+{% elif v == 'C03' %}<div class="giant">{{ '%02d' % issue_no }}</div><div class="mono red" style="font-size:30px;margin:10px 0 40px">ISSUE / {{ issue }}</div><h1 class="l" style="font-size:78px">{{ s.title_html|safe }}</h1><div class="sub l" style="margin-top:30px">{{ s.body }}</div>
+{% elif v == 'C04' %}<div class="boxed"><i class="tl">+</i><i class="tr">+</i><i class="bl">+</i><i class="br">+</i><div class="bar"></div><h1 style="font-size:84px">{{ s.title_html|safe }}</h1><div class="sub">{{ s.body }}</div></div>
+{% elif v == 'C05' %}<h1 class="l" style="font-size:88px">{{ s.title_html|safe }}</h1><div class="rule"></div><div class="sub l" style="margin-top:0">{{ s.body }}</div><div class="chips">{% for b in s.bullets %}<span>{{ b }}</span>{% endfor %}</div>
+{% elif v == 'C07' %}{% import 'icons.j2' as ic %}<div class="hero cov">{% if s.art_uri %}<div class="hart"><img src="{{ s.art_uri }}" alt="">{% if s.icon %}<div class="hart-ico">{{ ic.icon(s.icon, 150) }}</div>{% endif %}</div>{% elif s.icon %}<div class="hico">{{ ic.icon(s.icon, 220) }}</div>{% endif %}<div class="hcover">{{ s.title_html|safe }}</div>{% if s.body %}<div class="hsub">{{ s.body }}</div>{% endif %}</div>
+{% elif v == 'C08' %}{% import 'icons.j2' as ic %}{% set x = s.stat or {'value':''} %}{% set L = x.value|numlen %}
+<div class="hero cov c08">
+  {% if style == 'icon' and s.icon and not s.art_uri %}<div class="hico ctile">{{ ic.icon(s.icon, 150) }}</div>{% endif %}
+  {% if s.art_uri %}<div class="orb-main">{% if s.art_uri %}<img src="{{ s.art_uri }}" alt="">{% endif %}
+    <div class="orb-core" style="{{ 'width:380px;height:380px' if L >= 5 else '' }}"><span style="font-size:{{ 150 if L <= 3 else (112 if L <= 4.5 else 84) }}px">{{ x.value|num }}</span></div></div>
+  {% else %}<div class="c08-num" style="font-size:{{ 380 if L <= 3 else (300 if L <= 4.5 else 240) }}px">{{ x.value|num }}</div>{% endif %}
+  <div class="hcover" style="font-size:var(--t-display)">{{ s.title_html|safe }}</div>{% if s.body %}<div class="hsub">{{ s.body }}</div>{% endif %}</div>
+{% elif v == 'C09' %}{% import 'icons.j2' as ic %}
+<div class="c09-art deco"><img src="{{ s.art_uri }}" alt=""></div>
+<div class="hero cov c09">{% if s.icon %}<div class="c09-ico">{{ ic.icon(s.icon, 120) }}</div>{% endif %}
+  <div class="hcover">{{ s.title_html|safe }}</div>{% if s.body %}<div class="hsub">{{ s.body }}</div>{% endif %}</div>
+{% elif v == 'C10' %}{% if s.art_uri %}<div class="orb-main c10o deco"><img src="{{ s.art_uri }}" alt=""></div>{% endif %}
+<div class="hero cov c10"><div class="hcover">{{ s.title_html|safe }}</div>{% if s.body %}<div class="hsub">{{ s.body }}</div>{% endif %}</div>
+{% elif v == 'C11' %}
+<div class="hero cov c11">{% if s.art_uri %}<div class="orb-main c11o"><img src="{{ s.art_uri }}" alt=""><div class="orb-core sm"><i></i><i></i><i></i></div></div>{% endif %}
+  <div class="c11-q"><div class="hcover">{{ s.title_html|safe }}</div>
+    <svg class="c11-tail" width="70" height="56" viewBox="0 0 70 56"><path d="M1 0 L1 54 L54 0" style="fill:var(--bg);stroke:var(--line)" stroke-width="1"/></svg></div>
+  {% if not s.art_uri %}<div class="c11-a"><i></i><i></i><i></i></div>{% endif %}
+  {% if s.body %}<div class="hsub">{{ s.body }}</div>{% endif %}</div>
+{% elif v == 'C12' %}{% set x = s.stat or {'value':''} %}{% set L = x.value|numlen %}
+<div class="c12">
+  <div class="c12-t">{{ s.title_html|safe }}</div>{% if s.body %}<div class="c12-s">{{ s.body }}</div>{% endif %}
+  <div class="c12-steps deco"><div class="b1"></div><div class="b2"></div>
+    <div class="b3"><b style="font-size:{{ 150 if L <= 3 else (120 if L <= 4.5 else 96) }}px">{{ x.value|num }}</b></div></div>
+</div>
+{% elif v == 'C13' %}{% set x = s.stat or {'value':''} %}{% set L = x.value|numlen %}
+<div class="c13">
+  <div class="c13-t">{{ s.title_html|safe }}</div>
+  <div class="c13-band"><div class="c13-n" style="font-size:{{ 220 if L <= 3 else (180 if L <= 4.5 else 140) }}px">{{ x.value|num }}</div></div>
+  {% if s.body %}<div class="c13-s">{{ s.body }}</div>{% endif %}
+</div>
+{% elif v == 'C14' %}
+<div class="c14">
+  {% if s.c14_uri %}<div class="c14-ph deco"><img src="{{ s.c14_uri }}" alt=""></div>{% endif %}
+  <div class="c14-t">{{ s.title_html|safe }}</div>{% if s.body %}<div class="c14-s">{{ s.body }}</div>{% endif %}
+</div>
+{% elif v == 'C15' %}{% set x = s.stat or {'value':''} %}{% set L = x.value|numlen %}
+<div class="c15">
+  <div class="c15-n" style="font-size:{{ 330 if L <= 3 else (260 if L <= 4.5 else 200) }}px">{{ x.value|num }}</div>
+  <div class="c15-rule deco"></div>
+  <div class="c15-t">{{ s.title_html|safe }}</div>{% if s.body %}<div class="c15-s">{{ s.body }}</div>{% endif %}
+</div>
+{% elif v == 'C16' %}{% set x = s.stat or {'value':''} %}{% set L = x.value|numlen %}
+<div class="c16">
+  <div class="c16-bg deco"></div>
+  <div class="c16-t">{{ s.title_html|safe }}</div>
+  <div class="c16-n" style="font-size:{{ 300 if L <= 3 else (240 if L <= 4.5 else 190) }}px">{{ x.value|num }}</div>
+  {% if s.body %}<div class="c16-s">{{ s.body }}</div>{% endif %}
+</div>
+{% elif v == 'C17' %}
+<div class="c17">
+  <div class="c17-t">{{ s.title_html|safe }}</div>
+  <div class="c17-card">{% if s.rows_cap %}<div class="c17-cap">{% for c in s.rows_cap[:2] %}<span>{{ c }}</span>{% endfor %}</div>{% endif %}
+    {% for r in (s.rows or [])[:3] %}<div class="c17-row {{ 'on' if r.on }}"><span>{{ r.label }}{% if r.tag %}<i>{{ r.tag }}</i>{% endif %}</span><b>{{ r.value|num }}</b></div>{% endfor %}</div>
+  {% if s.body %}<div class="c17-s">{{ s.body }}</div>{% endif %}
+</div>
+{% elif v == 'C06' %}<div class="circ"><h1 style="font-size:70px">{{ s.title_html|safe }}</h1><div class="sub" style="font-size:32px;margin-top:30px">{{ s.body }}</div></div>
+{% else %}<div class="bar"></div><h1>{{ s.title_html|safe }}</h1><div class="sub">{{ s.body }}</div><div class="kick mono" style="margin-top:60px;color:var(--sub);font-weight:400">{{ issue }}</div>{% endif %}

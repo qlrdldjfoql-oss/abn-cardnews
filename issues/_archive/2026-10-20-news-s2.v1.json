@@ -1,0 +1,209 @@
+{
+  "series": "news",
+  "segment": "S2",
+  "date": "2026-10-20",
+  "research_note": "WebSearch 교차검증(2026-10-16). 각 소식은 서로 다른 매체 2곳 이상에서 확인. 요약은 검색 결과 기준이며 원문 페이지는 이 환경에서 열 수 없었음. 발행일보다 앞서 미리 만든 덱 — 발행 전 최신 상황 재확인 필요.",
+  "stories": [
+    {
+      "id": "naverads",
+      "title": "네이버 AI 광고(애드부스트 스크린·플레이스)"
+    },
+    {
+      "id": "kakaocs",
+      "title": "카카오톡 채널 AI 상담매니저"
+    }
+  ],
+  "sources": [
+    {
+      "story": "naverads",
+      "publisher": "머니투데이",
+      "trust": 4,
+      "published_at": "2026-10-15",
+      "url": "https://www.mt.co.kr/en/tech/2026/10/15/2026101414171549587",
+      "title": "'네이버 AI 제작' 소상공인 광고, TV서 본다",
+      "summary": "광고주가 지역과 예산을 정하면 네이버가 테이블오더·편의점·엘리베이터 대기화면 등 생활밀착형 매체에 예산을 자동 배분. 대표 이미지를 등록하면 AI가 매체에 맞춘 영상 소재를 자동 제작. 전국 2,510개 법정동 약 35만 9,000개(35만9천) 디지털 화면에 노출. IPTV 등 특정 매체를 빼거나 비중을 조정하는 옵션은 없음."
+    },
+    {
+      "story": "naverads",
+      "publisher": "아이보스",
+      "trust": 3,
+      "published_at": "2026-10-14",
+      "url": "https://www.i-boss.co.kr/ab-2877-18239",
+      "title": "네이버 AI 광고, IPTV 지역광고로 2000만 가구 확대",
+      "summary": "애드부스트 스크린이 지난 12일부터 IPTV 3사(B tv·지니 TV·U+tv) 지역 광고 '큐톤 광고'로 노출, 약 2000만 가구 송출 추산. 하이퍼클로바가 문구를 만들고 오토클립 AI가 15초 영상을 자동 생성. 플레이스 사업주(소상공인) 특화 상품."
+    },
+    {
+      "story": "naverads",
+      "publisher": "아이보스",
+      "trust": 3,
+      "published_at": "2026-10-15",
+      "url": "https://www.i-boss.co.kr/ab-2877-18207",
+      "title": "네이버, 스마트플레이스센터 ADVoost 플레이스 도입",
+      "summary": "10월 15일(15일)부터 스마트플레이스센터에서 광고 자동화 'ADVoost 플레이스' 등록 지원. 자동입찰·자동 타겟팅·자동 소재 생성. 스마트플레이스센터에서 만든 광고는 운영 방식이 자동으로 고정돼 수동으로 바꿀 수 없음."
+    },
+    {
+      "story": "kakaocs",
+      "publisher": "스페셜타임스",
+      "trust": 2,
+      "published_at": "2026-09-29",
+      "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=468348",
+      "title": "카카오톡 채널 사장님 AI 상담, 매장·메뉴 정보 자동 반영해 답한다",
+      "summary": "카카오 '카나나 상담매니저' 업데이트: 사전 등록 답변만 쓰던 방식에서 채널에 올린 매장 정보·메뉴·최근 소식을 종합해 생성형 AI가 답변을 만드는 방식으로 변경."
+    },
+    {
+      "story": "kakaocs",
+      "publisher": "파이낸셜포스트",
+      "trust": 2,
+      "published_at": "2026-09-29",
+      "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=277821",
+      "title": "사장님 대신 톡한다…카카오, '카나나 상담매니저' 업데이트",
+      "summary": "생성형 AI 답변과 함께 'AI 답변 미리보기' 기능 추가."
+    }
+  ],
+  "deck": {
+    "hook_angle": "광고 제작과 상담 응대를 AI가 맡기 시작 — 사람 없이 돌리는 동네 가게 마케팅",
+    "title": "사진 한 장으로\n**TV 광고**까지",
+    "subtitle": "사장님판 · 네이버 AI 광고, IPTV 2000만 가구로",
+    "cover_stat": {
+      "value": "2000만"
+    },
+    "caption": "사진 한 장 올리면 AI가 광고 영상을 만들고, TV에도 나가요 📺\n\n· 네이버 애드부스트 스크린: AI가 15초 영상 제작, 12일부터 IPTV 지역 광고로 확대(약 2000만 가구)\n· 15일부터 스마트플레이스센터에서 플레이스 광고 자동화 등록 (수동 전환은 불가)\n· 카카오톡 채널 AI 상담: 매장 정보·메뉴·소식을 보고 답변 작성\n\n매장 정보부터 최신으로 채워 두세요.\n\n#사장님AI #네이버광고 #카카오톡채널 #소상공인 #ABNi",
+    "slides": [
+      {
+        "role": "context",
+        "layout": "H04",
+        "title": "광고와 상담,\nAI가 맡기 시작했다",
+        "steps": [
+          "사진을 올리면",
+          "AI가 광고 제작",
+          "톡 상담도 AI가"
+        ],
+        "icons": [
+          "store",
+          "megaphone",
+          "chat"
+        ],
+        "body": "네이버 광고 자동화 · 카카오 AI 상담",
+        "gain": "사람 없이 돌리는 광고·응대가 가능해진다"
+      },
+      {
+        "role": "evidence",
+        "layout": "H02",
+        "icon": "megaphone",
+        "source": [
+          0,
+          1
+        ],
+        "stats": [
+          {
+            "value": "15초"
+          }
+        ],
+        "title": "이미지 한 장이\n영상 광고가 된다",
+        "body": "네이버 애드부스트 스크린 · AI가 문구·영상 제작",
+        "gain": "촬영·편집 없이 영상 광고를 쓴다"
+      },
+      {
+        "role": "explain",
+        "layout": "H09",
+        "source": [
+          0,
+          1
+        ],
+        "title": "어디에\n**나가나**",
+        "items": [
+          {
+            "head": "TV",
+            "text": "12일부터 IPTV 3사 지역 광고로"
+          },
+          {
+            "head": "생활 화면",
+            "text": "테이블오더·편의점·엘리베이터 화면"
+          },
+          {
+            "head": "범위",
+            "text": "전국 2,510개 동, 약 35만 9,000대 화면"
+          }
+        ]
+      },
+      {
+        "role": "evidence",
+        "layout": "G05",
+        "source": [
+          3,
+          4
+        ],
+        "title": "카톡 채널 문의엔\n**AI**가 먼저 답한다",
+        "nodes": [
+          "손님 문의",
+          "AI 상담",
+          "사장님 확인"
+        ],
+        "icons": [
+          "user",
+          "robot",
+          "store"
+        ],
+        "steps": [],
+        "focus": 1,
+        "body": "카카오 카나나 상담매니저 업데이트",
+        "gain": "반복 문의에 쓰던 시간이 준다"
+      },
+      {
+        "role": "explain",
+        "layout": "H10",
+        "source": [
+          3,
+          4
+        ],
+        "title": "AI 상담,\n이렇게 바뀌었다",
+        "body": "전에는 미리 등록한 답만 보냈어요. 이제는 채널의 **매장 정보·메뉴·최근 소식**을 모아 생성형 AI가 답해요.\n'AI 답변 미리보기' 기능도 함께 들어갔어요."
+      },
+      {
+        "role": "turn",
+        "layout": "H01",
+        "icon": "shield",
+        "source": [
+          0,
+          2
+        ],
+        "title": "단, 맡기면\n**수동**으론 못 바꾼다",
+        "body": "플레이스 자동 광고 15일 도입 · 매체 빼기도 불가",
+        "gain": "어디까지 AI에 맡길지 먼저 정한다"
+      },
+      {
+        "role": "point",
+        "layout": "H08",
+        "title": "광고는 AI가 만들고,\n상담은 AI가 받는다",
+        "steps": [
+          "얻는 것|촬영·응대 없이 돌리는 광고와 상담",
+          "바꿀 것|매장 정보·메뉴를 늘 최신으로"
+        ]
+      }
+    ],
+    "target_personas": [
+      "P05",
+      "P07",
+      "P04"
+    ],
+    "cover_icon": "megaphone",
+    "point": "광고는 AI가 만들고, 상담은 AI가 받는다",
+    "photos": {
+      "1": {
+        "src": "assets/photos/coffee.png",
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "3": {
+        "src": "assets/photos/coffee.png",
+        "focus": [
+          0.42,
+          0.45
+        ],
+        "zoom": 1.7
+      }
+    }
+  }
+}
